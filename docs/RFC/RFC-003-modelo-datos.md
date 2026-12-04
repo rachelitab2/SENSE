@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **ID** | RFC-003 (Issue #16) |
-| **Estado** | Autorizada por chat; pendiente de registro en GitHub |
+| **Estado** | Autorizada |
 | **Solicitante / responsable** | Elian |
 | **Fecha** | 2026-12-04 |
 | **Issue de implementación** | SENSE-04 (#4) |
@@ -33,4 +33,4 @@ Revertir el Pull Request. No hay datos en producción.
 | Rol | Nombre | Decisión | Fecha |
 |---|---|---|---|
 | Solicitante | Elian | | |
-| Revisor | Tomás | Autorizada por chat (informado por Elian) | 2026-12-04 |
+| Revisor | Tomás | [Autorizada](https://github.com/rachelitab2/SENSE/issues/16#issuecomment-7416595959) | 2026-12-04 |
