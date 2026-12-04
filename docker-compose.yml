@@ -1,1 +1,161 @@
+# =============================================================================
+# SENSE — Orquestación de contenedores con Docker Compose
+# Issue: SENSE-07 (#7) · RFC relacionado: RFC-006
+#
+# Uso rápido:
+#   cp .env.example .env            # luego cambiar los valores de ejemplo
+#   docker compose config -q        # validar la configuración
+#   docker compose up -d --build    # frontend + database + ollama
+#
+# Servicios pendientes (activar cuando exista su Dockerfile):
+#   docker compose --profile backend --profile ai-agent up -d --build
+#
+# Documentación: docs/docker-compose.md
+# =============================================================================
 
+name: sense
+
+services:
+  # ---------------------------------------------------------------------------
+  # Frontend: React compilado con Vite y servido por Nginx (frontend/Dockerfile)
+  # ---------------------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: sense/frontend:${SENSE_VERSION:-dev}
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    networks:
+      - sense-network
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # ---------------------------------------------------------------------------
+  # Backend: API ASP.NET Core
+  # PENDIENTE: backend/Dockerfile llega con SENSE-11 (RFC-006). El perfil
+  # "backend" evita que `docker compose up` falle mientras tanto. Cuando el
+  # Dockerfile esté integrado, eliminar la línea `profiles`.
+  # Endpoints de prueba (SENSE-06): /api/health y /api/health/database
+  # ---------------------------------------------------------------------------
+  backend:
+    profiles: ["backend"]
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: sense/backend:${SENSE_VERSION:-dev}
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__Default: "Host=database;Port=5432;Database=${POSTGRES_DB:-sense};Username=${POSTGRES_USER:-sense};Password=${POSTGRES_PASSWORD:?Definir POSTGRES_PASSWORD en .env}"
+      AiAgent__BaseUrl: http://ai-agent:8080
+      Cors__AllowedOrigins: http://localhost:${FRONTEND_PORT:-3000}
+    ports:
+      - "${BACKEND_PORT:-5000}:8080"
+    depends_on:
+      database:
+        condition: service_healthy
+      ai-agent:
+        condition: service_started
+        required: false # el backend puede arrancar sin el agente de IA
+    networks:
+      - sense-network
+
+  # ---------------------------------------------------------------------------
+  # AI Agent: servicio independiente ASP.NET Core que consulta a Ollama
+  # PENDIENTE: ai-agent/Dockerfile aún no existe (perfil "ai-agent").
+  # ---------------------------------------------------------------------------
+  ai-agent:
+    profiles: ["ai-agent"]
+    build:
+      context: ./ai-agent
+      dockerfile: Dockerfile
+    image: sense/ai-agent:${SENSE_VERSION:-dev}
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
+      ASPNETCORE_HTTP_PORTS: "8080"
+      Ollama__BaseUrl: http://ollama:11434
+      Ollama__Model: ${OLLAMA_MODEL:-deepseek-r1:1.5b}
+      Backend__BaseUrl: http://backend:8080
+    ports:
+      - "127.0.0.1:${AI_AGENT_PORT:-5001}:8080"
+    depends_on:
+      ollama:
+        condition: service_healthy
+    networks:
+      - sense-network
+
+  # ---------------------------------------------------------------------------
+  # Ollama: servidor del modelo de lenguaje local (DeepSeek)
+  # Descargar el modelo una vez:
+  #   docker compose exec ollama ollama pull deepseek-r1:1.5b
+  # ---------------------------------------------------------------------------
+  ollama:
+    image: ollama/ollama:${OLLAMA_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      OLLAMA_KEEP_ALIVE: ${OLLAMA_KEEP_ALIVE:-5m}
+    ports:
+      - "127.0.0.1:${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    networks:
+      - sense-network
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    # Opcional: GPU NVIDIA (requiere NVIDIA Container Toolkit)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  # ---------------------------------------------------------------------------
+  # Database: PostgreSQL
+  # ---------------------------------------------------------------------------
+  database:
+    image: postgres:${POSTGRES_IMAGE_TAG:-17-alpine}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sense}
+      POSTGRES_USER: ${POSTGRES_USER:-sense}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Definir POSTGRES_PASSWORD en .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      # Scripts SQL de inicialización (SENSE-04). Solo se ejecutan cuando el
+      # volumen está vacío, es decir, la primera vez que se crea la base.
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      - sense-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+networks:
+  sense-network:
+    name: sense-network
+    driver: bridge
+
+volumes:
+  postgres-data:
+    name: sense-postgres-data
+  ollama-data:
+    name: sense-ollama-data
