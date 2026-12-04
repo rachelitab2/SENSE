@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 |---|---|
-| **ID** | RFC-003 (número propuesto) |
-| **Estado** | Propuesta |
+| **ID** | RFC-003 (Issue #16) |
+| **Estado** | Propuesta, pendiente de autorización |
 | **Solicitante / responsable** | Elian |
 | **Fecha** | 2026-12-04 |
 | **Issue de implementación** | SENSE-04 (#4) |
