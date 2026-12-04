@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **ID** | RFC-004 (Issue #17) |
-| **Estado** | Propuesta, pendiente de autorización |
+| **Estado** | Autorizada por chat; pendiente de registro en GitHub |
 | **Solicitante / responsable** | Elian |
 | **Fecha** | 2026-12-04 |
 | **Issue de implementación** | SENSE-06 (#6) |
@@ -35,4 +35,4 @@ Revertir el Pull Request.
 | Rol | Nombre | Decisión | Fecha |
 |---|---|---|---|
 | Solicitante | Elian | | |
-| Revisor | | | |
+| Revisor | Tomás | Autorizada por chat (informado por Elian) | 2026-12-04 |
