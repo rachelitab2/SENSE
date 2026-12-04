@@ -21,46 +21,64 @@ erDiagram
     ventas ||--o{ detalle_ventas : contiene
     productos ||--o{ detalle_ventas : "se vende en"
 
-    negocios { bigint id PK
-        varchar nombre }
-    usuarios { bigint id PK
+    negocios {
+        bigint id PK
+        varchar nombre
+    }
+    usuarios {
+        bigint id PK
         bigint negocio_id FK
         varchar email
         text password_hash
-        varchar rol }
-    categorias { bigint id PK
+        varchar rol
+    }
+    categorias {
+        bigint id PK
         bigint negocio_id FK
-        varchar nombre }
-    proveedores { bigint id PK
+        varchar nombre
+    }
+    proveedores {
+        bigint id PK
         bigint negocio_id FK
-        varchar nombre }
-    productos { bigint id PK
+        varchar nombre
+    }
+    productos {
+        bigint id PK
         bigint negocio_id FK
         bigint categoria_id FK
         bigint proveedor_id FK
         varchar nombre
-        numeric precio_venta }
-    inventarios { bigint producto_id PK,FK
+        numeric precio_venta
+    }
+    inventarios {
+        bigint producto_id PK,FK
         bigint negocio_id FK
         numeric cantidad
-        numeric stock_minimo }
-    ventas { bigint id PK
+        numeric stock_minimo
+    }
+    ventas {
+        bigint id PK
         bigint negocio_id FK
         bigint usuario_id FK
         timestamptz fecha
-        numeric total }
-    detalle_ventas { bigint id PK
+        numeric total
+    }
+    detalle_ventas {
+        bigint id PK
         bigint negocio_id FK
         bigint venta_id FK
         bigint producto_id FK
         numeric cantidad
-        numeric precio_unitario }
-    gastos { bigint id PK
+        numeric precio_unitario
+    }
+    gastos {
+        bigint id PK
         bigint negocio_id FK
         bigint usuario_id FK
         bigint proveedor_id FK
         numeric monto
-        date fecha }
+        date fecha
+    }
 ```
 
 El diagrama muestra los atributos principales; el script SQL contiene todos.
