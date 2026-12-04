@@ -1,0 +1,190 @@
+# =============================================================================
+# SENSE — Integración continua
+# Issue: SENSE-08 (#8) · RFC relacionado: RFC-006
+# Documentación: docs/ci-github-actions.md
+# =============================================================================
+
+name: CI
+
+on:
+  push:
+    branches: [main, develop, "feature/**"]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Si llega un push nuevo a la misma rama, se cancela la ejecución anterior
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Frontend: instalar dependencias, lint, pruebas (si existen) y build
+  # ---------------------------------------------------------------------------
+  frontend:
+    name: Frontend · lint y build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v7
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Lint (ESLint)
+        run: npm run lint
+
+      - name: Pruebas automatizadas (si existen)
+        run: npm test --if-present
+
+      - name: Compilar
+        run: npm run build
+
+      - name: Publicar build como artefacto
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-dist
+          path: frontend/dist
+          retention-days: 7
+
+  # ---------------------------------------------------------------------------
+  # Componentes .NET: backend y ai-agent
+  # Si la carpeta todavía no tiene proyecto (.sln/.slnx/.csproj) el job se
+  # marca como correcto con un aviso, para no bloquear el flujo de trabajo.
+  # ---------------------------------------------------------------------------
+  dotnet:
+    name: ${{ matrix.component }} · restore, build y test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        component: [backend, ai-agent]
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v7
+
+      - name: Detectar proyecto .NET
+        id: detect
+        env:
+          COMPONENT: ${{ matrix.component }}
+        run: |
+          target=$(find "$COMPONENT" -maxdepth 2 \( -name '*.sln' -o -name '*.slnx' \) | sort | head -n 1)
+          if [ -z "$target" ]; then
+            target=$(find "$COMPONENT" -name '*.csproj' -not -path '*/bin/*' -not -path '*/obj/*' | sort | head -n 1)
+          fi
+          if [ -z "$target" ]; then
+            echo "::notice title=${COMPONENT}::Sin proyecto .NET todavía; se omiten restore, build y test."
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Proyecto detectado: $target"
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "target=$target" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Configurar .NET
+        if: steps.detect.outputs.found == 'true'
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restaurar dependencias
+        if: steps.detect.outputs.found == 'true'
+        run: dotnet restore "${{ steps.detect.outputs.target }}"
+
+      - name: Compilar
+        if: steps.detect.outputs.found == 'true'
+        run: dotnet build "${{ steps.detect.outputs.target }}" --no-restore --configuration Release
+
+      - name: Pruebas automatizadas
+        if: steps.detect.outputs.found == 'true'
+        run: dotnet test "${{ steps.detect.outputs.target }}" --no-build --configuration Release --verbosity normal
+
+  # ---------------------------------------------------------------------------
+  # Docker Compose: validar la configuración, construir imágenes y arrancar
+  # ---------------------------------------------------------------------------
+  docker:
+    name: Docker Compose · validar, construir y arrancar
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v7
+
+      - name: Crear .env a partir de .env.example
+        run: cp .env.example .env
+
+      - name: Validar docker-compose.yml (servicios por defecto)
+        run: |
+          docker compose config --quiet
+          echo "Servicios por defecto:"
+          docker compose config --services
+
+      - name: Validar docker-compose.yml (todos los perfiles)
+        run: |
+          docker compose --profile "*" config --quiet
+          echo "Todos los servicios:"
+          docker compose --profile "*" config --services
+
+      - name: Construir imágenes con Dockerfile disponible
+        run: |
+          for svc in frontend backend ai-agent; do
+            if [ -f "$svc/Dockerfile" ]; then
+              echo "::group::Construyendo $svc"
+              docker compose --profile "*" build "$svc"
+              echo "::endgroup::"
+            else
+              echo "::notice title=$svc::Sin Dockerfile todavía; no se construye la imagen."
+            fi
+          done
+
+      - name: Arrancar frontend y base de datos (prueba de humo)
+        run: docker compose up --detach --wait --wait-timeout 120 frontend database
+
+      - name: Verificar servicios
+        run: |
+          docker compose ps
+          curl --fail --silent --show-error http://localhost:3000/ > /dev/null
+          echo "Frontend responde en http://localhost:3000"
+          docker compose exec -T database sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select 1;"'
+
+      - name: Prueba de humo del backend (si existe su Dockerfile)
+        run: |
+          if [ ! -f backend/Dockerfile ]; then
+            echo "::notice title=backend::Sin Dockerfile todavía (SENSE-11); se omite la prueba."
+            exit 0
+          fi
+          docker compose --profile backend up --detach --no-deps backend
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://localhost:5000/api/health/database; then
+              echo
+              echo "Backend responde y se conecta a PostgreSQL"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error title=backend::/api/health/database no respondió 200 en 60 s"
+          exit 1
+
+      - name: Logs de los contenedores
+        if: always()
+        run: docker compose --profile "*" logs --no-color
+
+      - name: Detener y limpiar
+        if: always()
+        run: docker compose --profile "*" down --volumes
