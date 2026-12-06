@@ -1,0 +1,105 @@
+# RFC-006: Contenedorización completa con Docker Compose
+
+| Campo | Valor |
+|---|---|
+| **ID** | RFC-006 |
+| **Estado** | Propuesta |
+| **Tipo** | Infraestructura · Corrección |
+| **Prioridad** | Alta |
+| **Tamaño estimado** | M |
+| **Requisito que cubre** | Entrega 1: #1 Dockerfile, #2 Docker Compose, #4 Variables de entorno · Entrega 2: #1 Versión funcional |
+| **Solicitante** | Equipo SENSE |
+| **Responsable** | Tomas |
+| **Revisor** | Rachel |
+| **Fecha** | 2026-12-05 |
+| **Fecha objetivo** | 2026-12-06 |
+| **Issues de implementación** | SENSE-07 (#7) ya integrado · SENSE-11 (#11) Dockerfile del backend |
+| **Rama** | `feature/SENSE-11-backend-dockerfile` → `develop` |
+| **Depende de** | RFC-004 (backend base), RFC-009 (convenciones) |
+| **Línea base afectada** | BL-002 (v1.0.0) |
+
+## Motivo
+`docker-compose.yml` (SENSE-07) y `docs/docker-compose.md` citan esta RFC, pero el
+documento no existía. Además:
+- Falta `backend/Dockerfile`, así que el servicio `backend` está desactivado con `profiles`.
+- `.env.example` tiene restos de un conflicto de merge (línea `=======` y la variable
+  `ConnectionStrings__Default` duplicada).
+- El job `docker` del CI falló con `empty compose file`: en al menos una rama,
+  `docker-compose.yml` quedó vacío.
+
+## Alcance
+Incluido:
+- Registrar de forma retroactiva lo que ya hizo SENSE-07 (`docker-compose.yml` y `docs/docker-compose.md`).
+- Crear `backend/Dockerfile` multi-etapa: `mcr.microsoft.com/dotnet/sdk:10.0` para compilar
+  y `mcr.microsoft.com/dotnet/aspnet:10.0` para ejecutar, en el puerto 8080.
+- Crear `backend/.dockerignore` (`bin/`, `obj/`, `.vs/`, `*.user`).
+- Instalar `curl` en la imagen final del backend y agregar en Compose un `healthcheck`
+  contra `/api/health`.
+- Quitar `profiles: ["backend"]` del servicio `backend`.
+- Limpiar `.env.example`: quitar el marcador de conflicto y dejar una sola `ConnectionStrings__Default`.
+- Comprobar que `docker-compose.yml` tenga contenido en `main`, `develop` y las ramas abiertas.
+- Actualizar `docs/docker-compose.md`: el backend ya no está pendiente.
+
+Fuera de alcance:
+- `ai-agent/Dockerfile` (RFC-015).
+- Variables nuevas de autenticación (las agrega RFC-010).
+- Publicar las imágenes en un registro (RFC-017).
+
+## Elementos de configuración afectados
+| Elemento | Ruta | Acción |
+|---|---|---|
+| Dockerfile del backend | `backend/Dockerfile` | Nuevo |
+| Exclusiones de Docker | `backend/.dockerignore` | Nuevo |
+| Orquestación | `docker-compose.yml` | Modificado |
+| Variables de ejemplo | `.env.example` | Corregido |
+| Documentación | `docs/docker-compose.md` | Modificado |
+
+## Impacto
+Con este cambio, `docker compose up -d --build` levanta frontend, backend, base de datos
+y Ollama desde un clon limpio. Es la base para la demostración y para la prueba de humo
+del backend en el CI, que hoy se omite.
+
+## Riesgos
+| Riesgo | Probabilidad | Impacto | Mitigación |
+|---|---|---|---|
+| Otra RFC edita `.env.example` o `docker-compose.yml` a la vez | Alta | Media | Integrar esta RFC primero; las demás hacen rebase sobre `develop` |
+| El backend arranca antes de que PostgreSQL esté listo | Baja | Media | `depends_on` con `service_healthy` (ya configurado) |
+| La imagen final queda grande | Media | Baja | Multi-etapa; solo se copia la salida de `dotnet publish` |
+
+## Plan de implementación
+1. Crear el Issue y la rama desde `develop`.
+2. Corregir `.env.example` en un commit separado: `SENSE-XX: corregir conflicto en .env.example (RFC-006)`.
+3. Crear `backend/Dockerfile` y `backend/.dockerignore`.
+4. Editar `docker-compose.yml` (quitar el perfil y agregar el `healthcheck`).
+5. Probar desde un clon limpio: `cp .env.example .env`, `docker compose up -d --build`.
+6. Si `main` tiene el compose vacío, se corrige al integrar `develop` en `main`, no con un commit directo.
+7. Abrir el PR con `Closes #11` y `RFC-006`.
+
+## Reversión
+Revertir el PR. El servicio `backend` vuelve a quedar detrás de su perfil.
+
+## Pruebas y criterios de aceptación
+- [ ] `.env.example` no contiene marcadores de conflicto (`<<<<<<<`, `=======`, `>>>>>>>`).
+- [ ] `docker compose config -q` pasa sin errores.
+- [ ] `docker compose up -d --build` deja `frontend`, `backend` y `database` en estado `healthy`.
+- [ ] `curl http://localhost:5000/api/health/database` responde 200.
+- [ ] El job `docker` del CI ejecuta la prueba de humo del backend y pasa.
+
+## Evidencia requerida
+Salida de `docker compose ps` y de la prueba de `/api/health/database`, más el enlace a la
+ejecución del CI, en `docs/evidencias/docker/`.
+
+## Trazabilidad
+| Elemento | Referencia |
+|---|---|
+| Issue | SENSE-07 (#7), SENSE-11 (#11) |
+| Pull Request | |
+| Commit de merge | |
+| Ejecución de CI | |
+| Versión / etiqueta | |
+
+## Aprobación
+| Rol | Nombre | Decisión | Fecha |
+|---|---|---|---|
+| Solicitante | | | |
+| Revisor | | | |
