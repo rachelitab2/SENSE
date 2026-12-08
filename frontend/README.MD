@@ -128,7 +128,7 @@ docker rm sense-frontend-test
 
 ## 8. Trazabilidad
 
-- RFC relacionado: RFC-006.
+- RFC relacionado: RFC-005.
 - Issue: SENSE-10.
 - Rama de implementación: `feature/frontend-nginx-rfc006`.
 - Pull Request: pendiente.
