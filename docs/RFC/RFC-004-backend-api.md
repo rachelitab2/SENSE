@@ -34,5 +34,5 @@ Revertir el Pull Request.
 ## Aprobación
 | Rol | Nombre | Decisión | Fecha |
 |---|---|---|---|
-| Solicitante | Elian | | |
+| Solicitante | Elian | Pendiente de confirmación | — |
 | Revisor | Tomás | [Autorizada](https://github.com/rachelitab2/SENSE/issues/17#issuecomment-7416581699) | 2026-12-04 |

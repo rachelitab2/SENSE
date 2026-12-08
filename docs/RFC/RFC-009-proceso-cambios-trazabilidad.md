@@ -13,8 +13,8 @@
 | **Revisor** | Elian |
 | **Fecha** | 2026-12-05 |
 | **Fecha objetivo** | 2026-12-06 |
-| **Issue de implementación** | _Por crear_ |
-| **Rama** | `feature/SENSE-XX-proceso-cambios` → `develop` |
+| **Issue de implementación** | #26 |
+| **Rama** | `feature/SENSE-26-proceso-cambios` → `develop` |
 | **Depende de** | — |
 | **Línea base afectada** | BL-002 (v1.0.0) |
 
@@ -37,7 +37,7 @@ Incluido:
   - Ramas: `feature/SENSE-XX-descripcion`, `fix/SENSE-XX-descripcion`, `release/X.Y.Z`.
   - Commits: `SENSE-XX: descripción en imperativo (RFC-0YY)`.
   - Título del PR: `[RFC-0YY] Descripción`; el cuerpo incluye `Closes #XX`.
-  - Integración: PR obligatorio, 1 aprobación de alguien distinto del autor, CI en verde. Merge commit hacia `main` (como pide BL-001).
+  - Integración: PR obligatorio hacia `develop` durante el desarrollo, 1 aprobación de alguien distinto del autor, CI en verde. Al finalizar el proyecto, integración de `develop` hacia `main` mediante merge commit (como pide BL-001).
   - Flujo de una RFC: Issue de RFC → autorización (comentario en el Issue, como en RFC-003 y RFC-004) → Issue de implementación → rama → PR → merge → completar la tabla de trazabilidad.
 - Crear etiquetas en GitHub (`rfc`, `frontend`, `backend`, `ai-agent`, `database`, `infra`, `docs`) y un tablero de GitHub Projects.
 - Resolver los huecos: registrar RFC-002 en el índice con su estado real (o como "Retirada" si nunca existió). Corregir el nombre `lineas-base.md` en RFC-001 y BL-001, o renombrar el archivo.
@@ -89,7 +89,7 @@ Captura de un PR creado con la plantilla y del tablero del proyecto, en `docs/ev
 ## Trazabilidad
 | Elemento | Referencia |
 |---|---|
-| Issue | |
+| Issue | #26 |
 | Pull Request | |
 | Commit de merge | |
 | Ejecución de CI | |

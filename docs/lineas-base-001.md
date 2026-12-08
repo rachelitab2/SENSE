@@ -41,7 +41,7 @@ No incluye código funcional de la aplicación.
 | Orquestación de contenedores | `docker-compose.yml` | Configuración inicial existente |
 | Variables de entorno | `.env.example` | Variables documentadas, sin secretos |
 | Exclusiones de Git | `.gitignore` | Archivos que no se versionan |
-| Registro de líneas base | `docs/lineas-base.md` | Este documento |
+| Registro de líneas base | `docs/lineas-base-001.md` | Este documento |
 
 ### Procedimiento de aprobación
 1. La RFC-001 está revisada y aprobada por el equipo, con la decisión registrada en su tabla de Aprobación.

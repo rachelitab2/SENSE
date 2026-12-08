@@ -32,5 +32,5 @@ Revertir el Pull Request. No hay datos en producción.
 ## Aprobación
 | Rol | Nombre | Decisión | Fecha |
 |---|---|---|---|
-| Solicitante | Elian | | |
+| Solicitante | Elian | Pendiente de confirmación | — |
 | Revisor | Tomás | [Autorizada](https://github.com/rachelitab2/SENSE/issues/16#issuecomment-7416595959) | 2026-12-04 |

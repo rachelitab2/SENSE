@@ -10,15 +10,15 @@ Formato y campos: [Plantilla-rfc.md](Plantilla-rfc.md) · Convenciones: `CONTRIB
 
 | RFC | Título | Tipo | Tamaño | Estado | Issue | PR | Versión |
 |---|---|---|---|---|---|---|---|
-| [RFC-001](RFC-001-inicializacion-proyecto.md) | Inicialización del proyecto | Proceso | — | Propuesta (aprobación pendiente) | | | v0.1.0 |
-| RFC-002 | _No está en el repositorio: registrar su estado real o marcarla "Retirada"_ | — | — | — | | | — |
+| [RFC-001](RFC-001-inicializacion-proyecto.md) | Inicialización del proyecto | Proceso | — | Autorizada | | | v0.1.0 |
+| RFC-002 | Propuesta no formalizada en el repositorio; retirada del registro activo | — | — | Retirada | — | — | — |
 | [RFC-003](RFC-003-modelo-datos.md) | Modelo inicial de datos | Funcional | — | Autorizada | #16 / SENSE-04 | | v0.2.0 |
 | [RFC-004](RFC-004-backend-api.md) | Proyecto base de la API | Funcional | — | Autorizada | #17 / SENSE-06 | | v0.2.0 |
-| [RFC-005](RFC-005-frontend-base-dockerfile.md) | Frontend base y Dockerfile (regularización) | Regularización | S | Propuesta | | | v0.2.0 |
+| [RFC-005](RFC-005-frontend-base-dockerfile.md) | Frontend base y Dockerfile (regularización) | Regularización | S | En revisión | #12 / SENSE-10 | #25 | v0.2.0 |
 | [RFC-006](RFC-006-contenedorizacion.md) | Contenedorización completa | Infraestructura | M | Propuesta | SENSE-07, SENSE-11 | | v0.2.0 |
 | [RFC-007](RFC-007-integracion-continua.md) | Integración continua (GitHub Actions) | Infraestructura | M | Propuesta | SENSE-08 | | v0.2.0 |
 | [RFC-008](RFC-008-pruebas-automatizadas.md) | Pruebas automatizadas | Infraestructura | M | Propuesta | | | v0.2.0 |
-| [RFC-009](RFC-009-proceso-cambios-trazabilidad.md) | Proceso de cambios y trazabilidad | Proceso | S | Propuesta | | | v0.2.0 |
+| [RFC-009](RFC-009-proceso-cambios-trazabilidad.md) | Proceso de cambios y trazabilidad | Proceso | S | En implementación | #26 | | v0.2.0 |
 | [RFC-010](RFC-010-autenticacion-usuarios-negocios.md) | Autenticación, usuarios y negocios | Funcional | L | Propuesta | | | v0.3.0 |
 | [RFC-011](RFC-011-productos-inventario.md) | Productos, categorías e inventario | Funcional | L | Propuesta | | | v0.3.0 |
 | [RFC-012](RFC-012-ventas.md) | Registro e historial de ventas | Funcional | M | Propuesta | | | v0.3.0 |
