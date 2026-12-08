@@ -1,0 +1,80 @@
+
+name: Propuesta RFC
+description: Registrar una propuesta formal de cambio para SENSE.
+title: "[RFC-XXX] "
+labels: ["rfc"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Completa este formulario para documentar una propuesta de cambio.
+        La propuesta debe revisarse antes de iniciar su implementación.
+
+  - type: input
+    id: rfc_id
+    attributes:
+      label: Identificador RFC
+      description: Ejemplo RFC-009.
+      placeholder: RFC-XXX
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto y problema
+      description: Explica qué situación requiere un cambio.
+      placeholder: Describe el problema...
+    validations:
+      required: true
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objetivo
+      description: ¿Qué se pretende conseguir?
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Alcance
+      description: Indica qué incluye y qué no incluye la propuesta.
+    validations:
+      required: true
+
+  - type: textarea
+    id: technical_proposal
+    attributes:
+      label: Propuesta técnica
+      description: Describe la solución propuesta.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de aceptación
+      description: Enumera resultados verificables.
+      placeholder: |
+        - [ ] Criterio 1
+        - [ ] Criterio 2
+    validations:
+      required: true
+
+  - type: input
+    id: responsible
+    attributes:
+      label: Responsable
+      placeholder: Nombre del responsable
+    validations:
+      required: true
+
+  - type: input
+    id: reviewer
+    attributes:
+      label: Revisor
+      placeholder: Nombre del revisor
+    validations:
+      required: true

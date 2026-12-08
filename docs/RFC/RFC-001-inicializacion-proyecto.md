@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **ID** | RFC-001 |
-| **Estado** | Propuesta |
+| **Estado** | Autorizada |
 | **Tipo** | Cambio inicial |
 | **Prioridad** | Alta |
 | **Solicitante** | Equipo SENSE |
@@ -25,7 +25,7 @@ Incluido:
 - Plantilla de RFC y esta RFC.
 - Archivos de configuración inicial existentes (`.gitignore`, `docker-compose.yml`, `.env.example`).
 - Ramas de trabajo `main` y `develop`, y flujo de Pull Requests.
-- Documento `docs/lineas-base.md` con la línea base BL-001.
+- Documento `docs/lineas-base-001.md` con la línea base BL-001.
 
 Fuera de alcance:
 - Código funcional de la aplicación.
