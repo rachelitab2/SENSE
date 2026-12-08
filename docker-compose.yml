@@ -1,14 +1,14 @@
 # =============================================================================
 # SENSE — Orquestación de contenedores con Docker Compose
-# Issue: SENSE-07 (#7) · RFC relacionado: RFC-006
+# Issues: SENSE-07 (#7), SENSE-11 (#13) · RFC relacionado: RFC-006
 #
 # Uso rápido:
 #   cp .env.example .env            # luego cambiar los valores de ejemplo
 #   docker compose config -q        # validar la configuración
-#   docker compose up -d --build    # frontend + database + ollama
+#   docker compose up -d --build    # frontend + backend + database + ollama
 #
-# Servicios pendientes (activar cuando exista su Dockerfile):
-#   docker compose --profile backend --profile ai-agent up -d --build
+# Servicio pendiente (activar cuando exista su Dockerfile, RFC-015):
+#   docker compose --profile ai-agent up -d --build
 #
 # Documentación: docs/docker-compose.md
 # =============================================================================
@@ -37,14 +37,10 @@ services:
       start_period: 10s
 
   # ---------------------------------------------------------------------------
-  # Backend: API ASP.NET Core
-  # PENDIENTE: backend/Dockerfile llega con SENSE-11 (RFC-006). El perfil
-  # "backend" evita que `docker compose up` falle mientras tanto. Cuando el
-  # Dockerfile esté integrado, eliminar la línea `profiles`.
+  # Backend: API ASP.NET Core (backend/Dockerfile, SENSE-11 · RFC-006)
   # Endpoints de prueba (SENSE-06): /api/health y /api/health/database
   # ---------------------------------------------------------------------------
   backend:
-    profiles: ["backend"]
     build:
       context: ./backend
       dockerfile: Dockerfile
@@ -58,14 +54,19 @@ services:
       Cors__AllowedOrigins: http://localhost:${FRONTEND_PORT:-3000}
     ports:
       - "${BACKEND_PORT:-5000}:8080"
+    # El backend no depende del ai-agent para arrancar: lo llama solo cuando se
+    # usa el asistente. La dependencia, si hace falta, la agrega RFC-015.
     depends_on:
       database:
         condition: service_healthy
-      ai-agent:
-        condition: service_started
-        required: false # el backend puede arrancar sin el agente de IA
     networks:
       - sense-network
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--show-error", "http://localhost:8080/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
 
   # ---------------------------------------------------------------------------
   # AI Agent: servicio independiente ASP.NET Core que consulta a Ollama
