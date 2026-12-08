@@ -1,0 +1,21 @@
+# Archivos que no se envían al contexto de construcción de Docker (RFC-006)
+
+# Salidas de compilación
+**/bin/
+**/obj/
+
+# IDE y archivos de usuario
+**/.vs/
+**/.vscode/
+**/*.user
+**/*.suo
+
+# Configuración local y secretos
+**/.env
+**/appsettings.*.local.json
+**/secrets.json
+
+# Docker y documentación
+Dockerfile
+.dockerignore
+README.md
