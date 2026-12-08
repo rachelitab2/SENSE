@@ -74,12 +74,31 @@ de este pipeline para demostrar sus criterios de aceptación.
 ## Reversión
 Revertir el PR y desactivar la protección de ramas.
 
+## Notas de implementación
+| Punto del alcance | Resultado |
+|---|---|
+| Carpeta `.github/workflows` con `ci.yml` | Ya integrado en `develop` con el PR #22 (SENSE-08); el job `repositorio` comprueba que siga siendo una carpeta |
+| Cabecera de `ci.yml` | Ahora cita RFC-007 |
+| Versiones de las acciones | Verificadas: `checkout@v7`, `setup-node@v7`, `upload-artifact@v7` y `setup-dotnet@v6` existen |
+| Job `repositorio` | Marcadores de conflicto (también con CRLF, con anotación en archivo y línea), `docker-compose.yml` y `.env.example` no vacíos, `services:` definido |
+| Orden de los jobs | `docker` espera a `repositorio` (`needs`), así un fallo de configuración no deja errores en cascada |
+| Prueba de humo del backend | Usa `--wait` con el healthcheck que agrega RFC-006 y luego `/api/health/database` |
+| `docs/ci-github-actions.md` | Reescrito: jobs, cómo leer un fallo y pasos de la protección de ramas |
+| Badge en `README.md` | Estado del CI en `develop` |
+| Evidencia | Estructura y lista en `docs/evidencias/ci/README.md` |
+| Protección de ramas | Se configura en GitHub tras el merge (pasos en `docs/ci-github-actions.md` §5) |
+
+Validación local: el script del job `repositorio` falla sobre `develop` actual
+(`.env.example:40`) y sobre `main` (archivos vacíos), y pasa con RFC-006 aplicada.
+**Por eso esta RFC se integra después de RFC-006.** El CI de `main` seguirá en rojo hasta
+integrar `develop` en `main`.
+
 ## Pruebas y criterios de aceptación
 - [ ] El workflow se ejecuta en push a `develop` y en PR hacia `develop` y `main`.
 - [ ] Los jobs `repositorio`, `frontend`, `dotnet (backend)` y `docker` pasan en verde.
 - [ ] Un commit de prueba con un marcador de conflicto hace fallar el job `repositorio` (se documenta y se revierte).
 - [ ] `main` y `develop` no aceptan merge si el CI falla.
-- [ ] `docs/ci-github-actions.md` existe y explica cada job.
+- [x] `docs/ci-github-actions.md` existe y explica cada job.
 
 ## Evidencia requerida
 En `docs/evidencias/ci/`:
@@ -92,7 +111,7 @@ En `docs/evidencias/ci/`:
 | Elemento | Referencia |
 |---|---|
 | Issue | SENSE-08 (#8) |
-| Pull Request | |
+| Pull Request | #22 (workflow inicial) · _pendiente_ (esta RFC) |
 | Commit de merge | |
 | Ejecución de CI | |
 | Versión / etiqueta | |

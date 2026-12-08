@@ -1,4 +1,7 @@
 # SENSE
+
+[![CI](https://github.com/rachelitab2/SENSE/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/rachelitab2/SENSE/actions/workflows/ci.yml?query=branch%3Adevelop)
+
 ### Plataforma inteligente de gestión y análisis operativo para pequeños negocios
 
 ## Descripción
