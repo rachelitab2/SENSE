@@ -2,35 +2,38 @@
 
 | Campo | Valor |
 |---|---|
-| **Issue** | SENSE-07 (#7) |
+| **Issues** | SENSE-07 (#7) · SENSE-11 (#13) |
 | **RFC relacionado** | RFC-006 |
-| **Rama** | `feature/docker-compose` |
-| **Archivos** | `docker-compose.yml`, `.env.example`, este documento |
+| **Ramas** | `feature/docker-compose` · `feature/SENSE-11-backend-dockerfile` |
+| **Archivos** | `docker-compose.yml`, `.env.example`, `backend/Dockerfile`, `backend/.dockerignore`, este documento |
 
 ## 1. Servicios
 
 | Servicio | Imagen / build | Puerto interno | Puerto en el anfitrión | Estado |
 |---|---|---|---|---|
 | `frontend` | build `./frontend` → `sense/frontend` (Nginx) | 80 | `FRONTEND_PORT` (3000) | Disponible |
-| `backend` | build `./backend` → `sense/backend` (ASP.NET Core) | 8080 | `BACKEND_PORT` (5000) | **Pendiente**: `backend/Dockerfile` llega con SENSE-11 |
-| `ai-agent` | build `./ai-agent` → `sense/ai-agent` (ASP.NET Core) | 8080 | `127.0.0.1:AI_AGENT_PORT` (5001) | **Pendiente**: falta `ai-agent/Dockerfile` |
+| `backend` | build `./backend` → `sense/backend` (ASP.NET Core) | 8080 | `BACKEND_PORT` (5000) Disponible (`backend/Dockerfile`, SENSE-11) |
+| `ai-agent` | build `./ai-agent` → `sense/ai-agent` (ASP.NET Core) | 8080 | `127.0.0.1:AI_AGENT_PORT` (5001) **Pendiente**: falta `ai-agent/Dockerfile` (RFC-015) |
 | `ollama` | `ollama/ollama:${OLLAMA_IMAGE_TAG}` | 11434 | `127.0.0.1:OLLAMA_PORT` (11434) | Disponible |
 | `database` | `postgres:${POSTGRES_IMAGE_TAG}` | 5432 | `127.0.0.1:POSTGRES_PORT` (5432) | Disponible |
 
-Los servicios pendientes están definidos con **perfiles** (`backend` y `ai-agent`),
-así `docker compose up` no falla mientras no existan sus Dockerfiles. Cuando un
-Dockerfile esté listo, se elimina la línea `profiles:` del servicio mediante su
-propio PR.
+El servicio pendiente (`ai-agent`) está definido con el **perfil** `ai-agent`,
+así `docker compose up` no falla mientras no exista su Dockerfile. Cuando esté
+listo, se elimina la línea `profiles:` del servicio mediante su propio PR (RFC-015).
+El backend ya no usa perfil desde SENSE-11.
 
 ### Dependencias
 
 ```
 frontend ──(navegador)──> backend ──> database   (espera a que esté healthy)
-                             └──────> ai-agent ──> ollama (espera a que esté healthy)
+                             ┆
+                             ┆ (HTTP, solo al usar el asistente)
+                             └┄┄┄┄┄> ai-agent ──> ollama (espera a que esté healthy)
 ```
 
-- `backend` depende de `database` (`service_healthy`) y, de forma opcional
-  (`required: false`), de `ai-agent`.
+- `backend` depende de `database` (`service_healthy`). No espera al `ai-agent`:
+  lo llama por HTTP solo cuando se usa el asistente. Si hace falta esa
+  dependencia, la agrega RFC-015.
 - `ai-agent` depende de `ollama` (`service_healthy`).
 - `frontend` no depende de otros contenedores: son archivos estáticos que el
   navegador usa para llamar al backend por `http://localhost:BACKEND_PORT`.
@@ -42,7 +45,7 @@ frontend ──(navegador)──> backend ──> database   (espera a que esté
 | `frontend` | `wget --spider http://localhost/` |
 | `ollama` | `ollama list` |
 | `database` | `pg_isready -U $POSTGRES_USER -d $POSTGRES_DB` |
-| `backend` | Pendiente: expone `/api/health` (SENSE-06), pero la imagen `aspnet` no trae `curl`/`wget`; se añadirá cuando SENSE-11 lo resuelva |
+| `backend` | `curl --fail http://localhost:8080/api/health` (la imagen instala `curl` solo para esto) |
 | `ai-agent` | Pendiente: añadir un endpoint de salud cuando exista el código |
 
 ## 2. Redes y persistencia
@@ -105,12 +108,14 @@ en lugar de usar una contraseña por defecto.
 ```bash
 cp .env.example .env                 # y cambiar POSTGRES_PASSWORD
 docker compose config -q             # validar
-docker compose up -d --build         # frontend, database, ollama
+docker compose up -d --build         # frontend, backend, database, ollama
 docker compose ps                    # estado y healthchecks
 docker compose exec ollama ollama pull deepseek-r1:1.5b   # descargar el modelo (una vez)
 
-# Cuando existan los Dockerfiles de backend y ai-agent:
-docker compose --profile backend --profile ai-agent up -d --build
+curl http://localhost:5000/api/health/database          # backend conectado a PostgreSQL
+
+# Cuando exista el Dockerfile del ai-agent (RFC-015):
+docker compose --profile ai-agent up -d --build
 
 docker compose logs -f <servicio>    # ver logs
 docker compose down                  # detener (conserva volúmenes)
@@ -126,18 +131,20 @@ Acceso: frontend en <http://localhost:3000>, backend en <http://localhost:5000>.
 | Prueba | Comando | Resultado esperado |
 |---|---|---|
 | Sin `.env` | `docker compose config -q` | Falla con `required variable POSTGRES_PASSWORD is missing a value` (esperado) |
-| Servicios por defecto | `docker compose config -q` | OK — `frontend`, `database`, `ollama` |
+| Servicios por defecto | `docker compose config -q` | OK — `frontend`, `backend`, `database`, `ollama` |
 | Todos los perfiles | `docker compose --profile "*" config -q` | OK — los 5 servicios |
 
 El workflow de CI (SENSE-08) repite estas validaciones en cada push y PR, construye
-el frontend y arranca `frontend` + `database` como prueba de humo.
+las imágenes de frontend y backend, arranca `frontend` + `database` y comprueba que
+`/api/health/database` del backend responda 200.
 
 ### Pruebas de ejecución (a completar por el equipo)
 
-Registrar aquí la salida o capturas de:
+Guardar la salida o las capturas en `docs/evidencias/docker/` (RFC-006):
 
-- [ ] `docker compose build frontend`
-- [ ] `docker compose up -d` y `docker compose ps` con `frontend`, `database` y `ollama` en estado *healthy*
+- [ ] `docker compose build frontend backend`
+- [ ] `docker compose up -d` y `docker compose ps` con `frontend`, `backend`, `database` y `ollama` en estado *healthy*
+- [ ] `curl http://localhost:5000/api/health/database` → `{"status":"ok"}` (200)
 - [ ] Frontend accesible en `http://localhost:3000`
 - [ ] Comunicación interna: `docker compose exec frontend wget -qO- http://ollama:11434` → `Ollama is running`
 - [ ] Comunicación con la base de datos: `docker compose exec database psql -U sense -d sense -c "select 1"`
@@ -146,7 +153,6 @@ Registrar aquí la salida o capturas de:
 
 | Pendiente | Responsable | Acción |
 |---|---|---|
-| `backend/Dockerfile` y proyecto ASP.NET Core | Backend | Crear Dockerfile (SDK → `aspnet` runtime, puerto 8080) y quitar `profiles` |
-| `ai-agent/Dockerfile` y proyecto | AI Agent | Igual que el backend |
-| Endpoints `/health` | Backend / AI Agent | Añadir healthchecks en Compose cuando existan |
+| `ai-agent/Dockerfile` y proyecto | AI Agent (RFC-015) | Igual que el backend: SDK → `aspnet`, puerto 8080, quitar `profiles` |
+| Healthcheck del `ai-agent` | AI Agent (RFC-015) | Añadirlo en Compose cuando exista su endpoint de salud |
 | Proxy `/api` y fallback SPA en Nginx | Frontend | Opcional: `nginx.conf` propio en `frontend/` |

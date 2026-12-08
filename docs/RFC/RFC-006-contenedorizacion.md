@@ -13,7 +13,7 @@
 | **Revisor** | Rachel |
 | **Fecha** | 2026-12-05 |
 | **Fecha objetivo** | 2026-12-06 |
-| **Issues de implementación** | SENSE-07 (#7) ya integrado · SENSE-11 (#11) Dockerfile del backend |
+| **Issues de implementación** | SENSE-07 (#7) integrado en el PR #21 · SENSE-11 (#13) Dockerfile del backend |
 | **Rama** | `feature/SENSE-11-backend-dockerfile` → `develop` |
 | **Depende de** | RFC-004 (backend base), RFC-009 (convenciones) |
 | **Línea base afectada** | BL-002 (v1.0.0) |
@@ -73,13 +73,28 @@ del backend en el CI, que hoy se omite.
 4. Editar `docker-compose.yml` (quitar el perfil y agregar el `healthcheck`).
 5. Probar desde un clon limpio: `cp .env.example .env`, `docker compose up -d --build`.
 6. Si `main` tiene el compose vacío, se corrige al integrar `develop` en `main`, no con un commit directo.
-7. Abrir el PR con `Closes #11` y `RFC-006`.
+7. Abrir el PR con `Closes #13` y `RFC-006`.
 
 ## Reversión
 Revertir el PR. El servicio `backend` vuelve a quedar detrás de su perfil.
 
+## Notas de implementación
+- **Estado de `docker-compose.yml` por rama (2026-12-07):** tiene contenido en `develop`
+  y `feature/docker-compose`. En `main` y en las ramas ya integradas sigue el archivo
+  inicial vacío; `main` se corrige al integrar `develop` en `main` (paso 6), sin commit directo.
+- **Dependencia con `ai-agent`:** se quitó `depends_on: ai-agent` del backend. Con el
+  servicio `ai-agent` detrás de su perfil, esa dependencia hacía depender el arranque
+  del backend de un servicio desactivado. El backend llama al agente por HTTP solo
+  cuando se usa el asistente; si RFC-015 necesita la dependencia, la agrega.
+- **Seguridad de la imagen:** se ejecuta con el usuario sin privilegios `app` de la
+  imagen base y la cadena de conexión llega solo por variable de entorno.
+- **Validación local sin Docker:** se ejecutaron los mismos `dotnet restore` y
+  `dotnet publish` del Dockerfile sobre el contexto filtrado por `.dockerignore`, y la
+  API publicada respondió `200` en `/api/health` usando `ASPNETCORE_HTTP_PORTS`.
+  La construcción de la imagen la valida el job `docker` del CI.
+
 ## Pruebas y criterios de aceptación
-- [ ] `.env.example` no contiene marcadores de conflicto (`<<<<<<<`, `=======`, `>>>>>>>`).
+- [x] `.env.example` no contiene marcadores de conflicto (`<<<<<<<`, `=======`, `>>>>>>>`).
 - [ ] `docker compose config -q` pasa sin errores.
 - [ ] `docker compose up -d --build` deja `frontend`, `backend` y `database` en estado `healthy`.
 - [ ] `curl http://localhost:5000/api/health/database` responde 200.
@@ -92,8 +107,8 @@ ejecución del CI, en `docs/evidencias/docker/`.
 ## Trazabilidad
 | Elemento | Referencia |
 |---|---|
-| Issue | SENSE-07 (#7), SENSE-11 (#11) |
-| Pull Request | |
+| Issue | SENSE-07 (#7), SENSE-11 (#13) |
+| Pull Request | #21 (SENSE-07) · _pendiente_ (SENSE-11) |
 | Commit de merge | |
 | Ejecución de CI | |
 | Versión / etiqueta | |
