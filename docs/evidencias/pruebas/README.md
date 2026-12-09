@@ -16,6 +16,16 @@
 
 Los artefactos se conservan 7 días.
 
-## Pendiente
+## Capturas
 
-- [ ] Capturas de ambos runs.
+### Resumen de pruebas en el CI
+
+![Resumen: 3 pruebas del backend superadas](ci-resumen-pruebas.png)
+
+### Run correcto
+
+![Run en verde con todos los jobs](ci-correcto.png)
+
+### Fallo provocado
+
+![Run en rojo: falla el job del backend](ci-fallo-provocado.png)
