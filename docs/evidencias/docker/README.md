@@ -7,7 +7,7 @@ Nombre de cada archivo: `RFC-006_<descripcion>_<AAAA-MM-DD>.<png|txt>`.
 
 | Evidencia | Comando | Archivo | Estado |
 |---|---|---|---|
-| Configuración válida | `docker compose config -q` | `RFC-006_compose-config_<fecha>.txt` | Pendiente |
+| Configuración válida | `docker compose config -q` | [RFC-006_compose-config_2026-12-09.txt](RFC-006_compose-config_2026-12-09.txt) | Completado |
 | Imágenes construidas | `docker compose build frontend backend` | `RFC-006_build_<fecha>.txt` | Pendiente |
 | Servicios en estado *healthy* | `docker compose up -d --build` y `docker compose ps` | `RFC-006_compose-ps_<fecha>.png` | Pendiente |
 | Backend conectado a PostgreSQL | `curl http://localhost:5000/api/health/database` → `{"status":"ok"}` | `RFC-006_health-database_<fecha>.png` | Pendiente |
