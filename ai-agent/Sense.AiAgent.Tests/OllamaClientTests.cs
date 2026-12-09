@@ -125,6 +125,39 @@ public sealed class OllamaClientTests
             client.ConsultarAsync("¿Qué es SENSE?", "Contexto", cts.Token));
     }
 
+    [Fact]
+    public async Task ConsultarAsync_EnviaModeloTemperaturaPreguntaYContexto()
+    {
+        string? capturedBody = null;
+
+        var client = CreateClient(async (request, ct) =>
+        {
+            capturedBody = await request.Content!.ReadAsStringAsync(ct);
+            return new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(
+                    """{"message":{"role":"assistant","content":"Respuesta válida."}}""",
+                    Encoding.UTF8,
+                    "application/json")
+            };
+        });
+
+        await client.ConsultarAsync("¿Qué es SENSE?", "SENSE es una plataforma de gestión.");
+
+        Assert.NotNull(capturedBody);
+        using var doc = System.Text.Json.JsonDocument.Parse(capturedBody);
+        var root = doc.RootElement;
+
+        Assert.Equal("qwen2.5:3b", root.GetProperty("model").GetString());
+        Assert.Equal(0.1, root.GetProperty("options").GetProperty("temperature").GetDouble());
+
+        var messages = root.GetProperty("messages");
+        var userMessage = messages[1].GetProperty("content").GetString();
+        Assert.NotNull(userMessage);
+        Assert.Contains("SENSE es una plataforma de gestión.", userMessage);
+        Assert.Contains("¿Qué es SENSE?", userMessage);
+    }
+
     private sealed class FakeHttpMessageHandler(
         Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> handlerFunc)
         : HttpMessageHandler

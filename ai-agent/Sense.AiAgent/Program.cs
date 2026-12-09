@@ -12,11 +12,11 @@ app.MapGet("/health", () => Results.Ok(new
 }));
 
 app.MapPost("/api/consultas", async (
-    ConsultaRequest request,
+    ConsultaRequest? request,
     OllamaClient ollamaClient,
     CancellationToken cancellationToken) =>
 {
-    if (string.IsNullOrWhiteSpace(request.Pregunta))
+    if (request is null || string.IsNullOrWhiteSpace(request.Pregunta))
     {
         return Results.BadRequest(new { error = "La pregunta es obligatoria." });
     }

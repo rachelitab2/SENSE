@@ -70,21 +70,7 @@ public sealed class OllamaClient
             Stream: false,
             Options: new OllamaGenerationOptions(Temperature: 0.1));
 
-        HttpResponseMessage response;
-        try
-        {
-            response = await _httpClient.PostAsJsonAsync("api/chat", payload, cancellationToken);
-        }
-        catch (HttpRequestException ex)
-        {
-            throw new InvalidOperationException(
-                $"No se pudo conectar con el servicio Ollama en '{_httpClient.BaseAddress}'.", ex);
-        }
-        catch (TaskCanceledException ex) when (!cancellationToken.IsCancellationRequested)
-        {
-            throw new TimeoutException(
-                $"La consulta a Ollama excedió el tiempo límite de {_options.TimeoutSegundos} segundos.", ex);
-        }
+        using var response = await EnviarSolicitudAsync(payload, cancellationToken);
 
         if (!response.IsSuccessStatusCode)
         {
@@ -119,6 +105,26 @@ public sealed class OllamaClient
         }
 
         return cleaned;
+    }
+
+    private async Task<HttpResponseMessage> EnviarSolicitudAsync(
+        OllamaChatRequest payload,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await _httpClient.PostAsJsonAsync("api/chat", payload, cancellationToken);
+        }
+        catch (HttpRequestException ex)
+        {
+            throw new InvalidOperationException(
+                $"No se pudo conectar con el servicio Ollama en '{_httpClient.BaseAddress}'.", ex);
+        }
+        catch (TaskCanceledException ex) when (!cancellationToken.IsCancellationRequested)
+        {
+            throw new TimeoutException(
+                $"La consulta a Ollama excedió el tiempo límite de {_options.TimeoutSegundos} segundos.", ex);
+        }
     }
 
     private static string LimpiarBloquesThink(string content)
