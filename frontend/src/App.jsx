@@ -6,7 +6,9 @@ import { EnConstruccion } from './pages/EnConstruccion.jsx'
 import { Inicio } from './pages/Inicio.jsx'
 import { Login } from './pages/Login.jsx'
 import { NoEncontrada } from './pages/NoEncontrada.jsx'
+import { NuevaVenta } from './pages/NuevaVenta.jsx'
 import { Productos } from './pages/Productos.jsx'
+import { VentasHistorial } from './pages/VentasHistorial.jsx'
 import { Registro } from './pages/Registro.jsx'
 
 function App() {
@@ -21,16 +23,8 @@ function App() {
         <Route element={<Layout />}>
           <Route index element={<Inicio />} />
           <Route path="productos" element={<Productos />} />
-          <Route
-            path="ventas"
-            element={
-              <EnConstruccion
-                titulo="Ventas"
-                descripcion="Registro e historial de ventas."
-                rfc="RFC-012"
-              />
-            }
-          />
+          <Route path="ventas" element={<VentasHistorial />} />
+          <Route path="ventas/nueva" element={<NuevaVenta />} />
           <Route
             path="importar"
             element={
