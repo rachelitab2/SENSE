@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **ID** | RFC-008 |
-| **Estado** | Propuesta |
+| **Estado** | Autorizada |
 | **Tipo** | Infraestructura |
 | **Prioridad** | Alta |
 | **Tamaño estimado** | M |
@@ -13,8 +13,8 @@
 | **Revisor** | Tomas |
 | **Fecha** | 2026-12-05 |
 | **Fecha objetivo** | 2026-12-07 |
-| **Issue de implementación** | _Por crear_ |
-| **Rama** | `feature/SENSE-XX-pruebas` → `develop` |
+| **Issue de implementación** | #29 |
+| **Rama** | `feature/SENSE-29-pruebas` → `develop` |
 | **Depende de** | RFC-007 (CI) |
 | **Línea base afectada** | BL-002 (v1.0.0) |
 
@@ -88,7 +88,7 @@ artefacto de resultados y captura del fallo provocado.
 ## Trazabilidad
 | Elemento | Referencia |
 |---|---|
-| Issue | |
+| Issue | #29 |
 | Pull Request | |
 | Commit de merge | |
 | Ejecución de CI | |
@@ -98,4 +98,4 @@ artefacto de resultados y captura del fallo provocado.
 | Rol | Nombre | Decisión | Fecha |
 |---|---|---|---|
 | Solicitante | | | |
-| Revisor | | | |
+| Revisor | Tomás | [Autorizada](https://github.com/rachelitab2/SENSE/issues/29#issuecomment-7539203521) | 2026-12-08 |
