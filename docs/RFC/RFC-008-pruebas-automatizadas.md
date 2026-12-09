@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **ID** | RFC-008 |
-| **Estado** | Propuesta |
+| **Estado** | Autorizada |
 | **Tipo** | Infraestructura |
 | **Prioridad** | Alta |
 | **Tamaño estimado** | M |
@@ -98,4 +98,4 @@ artefacto de resultados y captura del fallo provocado.
 | Rol | Nombre | Decisión | Fecha |
 |---|---|---|---|
 | Solicitante | | | |
-| Revisor | | | |
+| Revisor | Tomás | [Autorizada](https://github.com/rachelitab2/SENSE/issues/29#issuecomment-7539203521) | 2026-12-08 |
