@@ -23,7 +23,7 @@ public class HealthEndpointTests(WebApplicationFactory<Program> factory)
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var body = await response.Content.ReadFromJsonAsync<HealthResponse>();
-        Assert.Equal(new HealthResponse("ok", "sense-api"), body);
+        Assert.Equal(new HealthResponse("roto", "sense-api"), body);
     }
 
     [Theory]
