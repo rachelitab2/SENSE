@@ -19,7 +19,7 @@ Formato y campos: [Plantilla-rfc.md](Plantilla-rfc.md) · Convenciones: `CONTRIB
 | [RFC-007](RFC-007-integracion-continua.md) | Integración continua (GitHub Actions) | Infraestructura | M | Propuesta | SENSE-08 | | v0.2.0 |
 | [RFC-008](RFC-008-pruebas-automatizadas.md) | Pruebas automatizadas | Infraestructura | M | Integrada | #29 | #30 | Pendiente |
 | [RFC-009](RFC-009-proceso-cambios-trazabilidad.md) | Proceso de cambios y trazabilidad | Proceso | S | Integrada | #26 | #27 | Pendiente |
-| [RFC-010](RFC-010-autenticacion-usuarios-negocios.md) | Autenticación, usuarios y negocios | Funcional | L | Propuesta | | | v0.3.0 |
+| [RFC-010](RFC-010-autenticacion-usuarios-negocios.md) | Autenticación, usuarios y negocios | Funcional | L | Propuesta | #34 | | v0.3.0 |
 | [RFC-011](RFC-011-productos-inventario.md) | Productos, categorías e inventario | Funcional | L | Propuesta | | | v0.3.0 |
 | [RFC-012](RFC-012-ventas.md) | Registro e historial de ventas | Funcional | M | Propuesta | | | v0.3.0 |
 | [RFC-013](RFC-013-dashboard-reportes-alertas.md) | Dashboard, reportes y alertas | Funcional | M | Propuesta | | | v0.3.0 |
