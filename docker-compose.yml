@@ -50,6 +50,10 @@ services:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
       ASPNETCORE_HTTP_PORTS: "8080"
       ConnectionStrings__Default: "Host=database;Port=5432;Database=${POSTGRES_DB:-sense};Username=${POSTGRES_USER:-sense};Password=${POSTGRES_PASSWORD:?Definir POSTGRES_PASSWORD en .env}"
+      # Autenticación JWT (RFC-010): el secreto es obligatorio y solo vive en .env
+      Jwt__Secret: ${JWT_SECRET:?Definir JWT_SECRET en .env}
+      Jwt__Issuer: ${JWT_ISSUER:-sense-api}
+      Jwt__ExpiraHoras: ${JWT_EXPIRA_HORAS:-8}
       AiAgent__BaseUrl: http://ai-agent:8080
       Cors__AllowedOrigins: http://localhost:${FRONTEND_PORT:-3000}
     ports:

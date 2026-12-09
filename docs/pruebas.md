@@ -1,6 +1,6 @@
 # Pruebas automatizadas — SENSE
 
-RFC: RFC-008
+RFC: RFC-008 · Pruebas de autenticación: RFC-010
 
 ## Estrategia
 
@@ -9,8 +9,14 @@ RFC: RFC-008
 | Backend | xUnit y `Microsoft.AspNetCore.Mvc.Testing` | `backend/Sense.Api.Tests/` |
 | Frontend | Vitest, Testing Library y jsdom | junto al componente (`*.test.jsx`) |
 
-Las pruebas no necesitan PostgreSQL. La conexión real con la base de datos la
-comprueba el job de Docker Compose del CI.
+Las pruebas de salud y de configuración no necesitan PostgreSQL. Las de autenticación
+(RFC-010) sí: cada ejecución crea una base de datos vacía con los scripts de
+`database/init` (el mismo esquema que usa Docker Compose) y la borra al terminar.
+
+| Origen de PostgreSQL | Cuándo se usa |
+|---|---|
+| Variable `SENSE_TEST_POSTGRES` | Si está definida: cadena de conexión a un servidor con permiso para crear bases de datos |
+| Contenedor `postgres:17-alpine` (Testcontainers) | Si la variable no existe. Requiere Docker; el runner del CI lo tiene |
 
 ## Qué se prueba
 
@@ -19,6 +25,20 @@ comprueba el job de Docker Compose del CI.
 | `GET /api/health` | 200, `status: ok` |
 | `GET /api/health/database` sin cadena de conexión | 503, `status: not_configured` |
 | `GET /api/health/database` con PostgreSQL inaccesible | 503, `status: unavailable` |
+| Registro | 201 con token; crea el negocio y el usuario `propietario` |
+| Registro con correo repetido (sin distinguir mayúsculas) | 409 y no crea otro negocio |
+| Registro con datos inválidos (4 casos) | 400 con los errores de validación |
+| Contraseña en la base de datos | Se guarda con hash y el hash verifica la contraseña |
+| Login correcto | 200 con token y los datos del usuario |
+| Login con contraseña incorrecta o correo inexistente | 401 con el mismo mensaje |
+| `GET /api/auth/yo` con token | 200 con el usuario y su negocio |
+| Endpoint protegido sin token | 401 |
+| Token firmado con otra clave | 401 |
+| Salud con autenticación activa | `/api/health` y `/api/health/database` siguen siendo públicos |
+| Aislamiento: usuario del negocio A | Solo ve los datos del negocio A |
+| Aislamiento: token válido con el negocio de otro usuario | 401 |
+| Sin `Jwt__Secret` | Login 503 y ningún token es aceptado |
+| Sin base de datos | Login 503 |
 | Renderizado de `App` | muestra el título principal |
 | Contador de `App` | sube de 0 a 1 al hacer clic |
 
@@ -30,6 +50,13 @@ reemplazarla se deben actualizar.
 Backend, desde la raíz del repositorio:
 
 ```
+dotnet test backend/Sense.slnx
+```
+
+Sin Docker, con un PostgreSQL propio (PowerShell):
+
+```
+$env:SENSE_TEST_POSTGRES = "Host=localhost;Port=5432;Username=<usuario>;Password=<contraseña>;Database=postgres"
 dotnet test backend/Sense.slnx
 ```
 

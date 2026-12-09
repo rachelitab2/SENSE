@@ -84,7 +84,10 @@ Se definen en `.env` (copia local de `.env.example`, ignorada por Git).
 | `OLLAMA_IMAGE_TAG` | `latest` | Versión de la imagen de Ollama |
 | `OLLAMA_MODEL` | `deepseek-r1:1.5b` | Modelo que usa el ai-agent |
 | `OLLAMA_KEEP_ALIVE` | `5m` | Tiempo que el modelo queda en memoria |
-| `ConnectionStrings__Default` | `Host=localhost;…` | Solo para ejecutar el backend con `dotnet run` fuera de Docker |
+| `JWT_SECRET` | `cambiar_este_secreto_…` | **Obligatoria.** Secreto para firmar los tokens (mínimo 32 caracteres, RFC-010) |
+| `JWT_ISSUER` | `sense-api` | Emisor de los tokens |
+| `JWT_EXPIRA_HORAS` | `8` | Horas de validez del token |
+| `ConnectionStrings__Default`, `Jwt__Secret` | `Host=localhost;…` | Solo para ejecutar el backend con `dotnet run` fuera de Docker |
 
 Variables que Compose entrega a los servicios .NET (formato `Seccion__Clave`,
 que ASP.NET Core lee como `Seccion:Clave` en `IConfiguration`):
@@ -92,6 +95,7 @@ que ASP.NET Core lee como `Seccion:Clave` en `IConfiguration`):
 | Servicio | Variable | Valor |
 |---|---|---|
 | `backend` | `ConnectionStrings__Default` | `Host=database;Port=5432;Database=…;Username=…;Password=…` (la lee `GetConnectionString("Default")` de SENSE-06) |
+| `backend` | `Jwt__Secret`, `Jwt__Issuer`, `Jwt__ExpiraHoras` | `${JWT_SECRET}`, `${JWT_ISSUER}`, `${JWT_EXPIRA_HORAS}` (RFC-010) |
 | `backend` | `AiAgent__BaseUrl` | `http://ai-agent:8080` |
 | `backend` | `Cors__AllowedOrigins` | `http://localhost:${FRONTEND_PORT}` |
 | `ai-agent` | `Ollama__BaseUrl` | `http://ollama:11434` |
@@ -100,8 +104,8 @@ que ASP.NET Core lee como `Seccion:Clave` en `IConfiguration`):
 | ambos | `ASPNETCORE_HTTP_PORTS` | `8080` |
 
 **Seguridad:** el repositorio solo contiene valores de ejemplo. Si
-`POSTGRES_PASSWORD` no está definida, `docker compose` se detiene con un error
-en lugar de usar una contraseña por defecto.
+`POSTGRES_PASSWORD` o `JWT_SECRET` no están definidas, `docker compose` se detiene con
+un error en lugar de usar un valor por defecto. Cambia ambos valores en tu `.env`.
 
 ## 4. Uso
 
