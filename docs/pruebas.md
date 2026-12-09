@@ -1,6 +1,6 @@
 # Pruebas automatizadas — SENSE
 
-RFC: RFC-008 · Pruebas de autenticación: RFC-010
+RFC: RFC-008 · Pruebas de autenticación: RFC-010 · Pruebas de productos: RFC-011
 
 ## Estrategia
 
@@ -38,6 +38,17 @@ Las pruebas de salud y de configuración no necesitan PostgreSQL. Las de autenti
 | Aislamiento: usuario del negocio A | Solo ve los datos del negocio A |
 | Aislamiento: token válido con el negocio de otro usuario | 401 |
 | Sin `Jwt__Secret` | Login 503 y ningún token es aceptado |
+| Productos y categorías sin token | 401 |
+| Crear producto | 201; crea también su inventario con la cantidad inicial y el mínimo |
+| Obtener, editar y eliminar un producto | 200, 200 y 204; después del borrado responde 404 y no quedan filas |
+| Eliminar un producto con ventas | 204; queda con `activo = false` y su historial intacto |
+| Código repetido | 409 en el mismo negocio; otro negocio puede usarlo. Sin código se pueden repetir |
+| Datos inválidos de producto (5 casos y precio ausente) | 400 y no se crea nada |
+| Categorías | Asignar y filtrar por categoría; categoría de otro negocio: 400; nombre repetido: 409; renombrar y eliminar (los productos quedan sin categoría) |
+| Búsqueda | Por nombre o código, sin distinguir mayúsculas; un `%` no actúa como comodín |
+| Ajustar inventario | Cambia cantidad y mínimo; `bajoStock` si la cantidad es menor o igual al mínimo; cantidad negativa: 400 |
+| Aislamiento de productos y categorías | El negocio B no los ve, edita, ajusta ni elimina (404) y los del negocio A quedan intactos |
+| Frontend: página Productos | Lista y marca el bajo stock, busca y filtra, crea, valida, muestra el código repetido, edita con inventario, confirma antes de eliminar y gestiona categorías |
 | Sin base de datos | Login 503 |
 | Frontend: ruta protegida sin sesión | Redirige a la página de inicio de sesión |
 | Frontend: token guardado y válido | Muestra el layout con el negocio del usuario y envía `Authorization: Bearer` |
