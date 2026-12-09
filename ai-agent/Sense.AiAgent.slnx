@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Sense.AiAgent/Sense.AiAgent.csproj" />
+  <Project Path="Sense.AiAgent.Tests/Sense.AiAgent.Tests.csproj" />
+</Solution>

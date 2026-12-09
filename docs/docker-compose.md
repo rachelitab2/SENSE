@@ -13,7 +13,7 @@
 |---|---|---|---|---|
 | `frontend` | build `./frontend` → `sense/frontend` (Nginx) | 80 | `FRONTEND_PORT` (3000) | Disponible |
 | `backend` | build `./backend` → `sense/backend` (ASP.NET Core) | 8080 | `BACKEND_PORT` (5000) Disponible (`backend/Dockerfile`, SENSE-11) |
-| `ai-agent` | build `./ai-agent` → `sense/ai-agent` (ASP.NET Core) | 8080 | `127.0.0.1:AI_AGENT_PORT` (5001) **Pendiente**: falta `ai-agent/Dockerfile` (RFC-015) |
+| `ai-agent` | build `./ai-agent` → `sense/ai-agent` (ASP.NET Core) | 8080 | `127.0.0.1:AI_AGENT_PORT` (5001) |
 | `ollama` | `ollama/ollama:${OLLAMA_IMAGE_TAG}` | 11434 | `127.0.0.1:OLLAMA_PORT` (11434) | Disponible |
 | `database` | `postgres:${POSTGRES_IMAGE_TAG}` | 5432 | `127.0.0.1:POSTGRES_PORT` (5432) | Disponible |
 
@@ -46,7 +46,7 @@ frontend ──(navegador)──> backend ──> database   (espera a que esté
 | `ollama` | `ollama list` |
 | `database` | `pg_isready -U $POSTGRES_USER -d $POSTGRES_DB` |
 | `backend` | `curl --fail http://localhost:8080/api/health` (la imagen instala `curl` solo para esto) |
-| `ai-agent` | Pendiente: añadir un endpoint de salud cuando exista el código |
+| `ai-agent` | `curl --fail --silent --show-error http://localhost:8080/health` |
 
 ## 2. Redes y persistencia
 
@@ -82,7 +82,8 @@ Se definen en `.env` (copia local de `.env.example`, ignorada por Git).
 | `POSTGRES_USER` | `sense` | Usuario de la base de datos |
 | `POSTGRES_PASSWORD` | `cambiar_esta_clave` | **Obligatoria.** Contraseña de la base de datos |
 | `OLLAMA_IMAGE_TAG` | `latest` | Versión de la imagen de Ollama |
-| `OLLAMA_MODEL` | `deepseek-r1:1.5b` | Modelo que usa el ai-agent |
+| `OLLAMA_MODEL` | `qwen2.5:3b` | Modelo que usa el ai-agent |
+| `OLLAMA_TIMEOUT_SEGUNDOS` | `120` | Tiempo límite de consulta a Ollama (segundos) |
 | `OLLAMA_KEEP_ALIVE` | `5m` | Tiempo que el modelo queda en memoria |
 | `JWT_SECRET` | `cambiar_este_secreto_…` | **Obligatoria.** Secreto para firmar los tokens (mínimo 32 caracteres, RFC-010) |
 | `JWT_ISSUER` | `sense-api` | Emisor de los tokens |
@@ -100,7 +101,7 @@ que ASP.NET Core lee como `Seccion:Clave` en `IConfiguration`):
 | `backend` | `Cors__AllowedOrigins` | `http://localhost:${FRONTEND_PORT}` |
 | `ai-agent` | `Ollama__BaseUrl` | `http://ollama:11434` |
 | `ai-agent` | `Ollama__Model` | `${OLLAMA_MODEL}` |
-| `ai-agent` | `Backend__BaseUrl` | `http://backend:8080` |
+| `ai-agent` | `Ollama__TimeoutSegundos` | `${OLLAMA_TIMEOUT_SEGUNDOS}` |
 | ambos | `ASPNETCORE_HTTP_PORTS` | `8080` |
 
 **Seguridad:** el repositorio solo contiene valores de ejemplo. Si
@@ -114,12 +115,12 @@ cp .env.example .env                 # y cambiar POSTGRES_PASSWORD
 docker compose config -q             # validar
 docker compose up -d --build         # frontend, backend, database, ollama
 docker compose ps                    # estado y healthchecks
-docker compose exec ollama ollama pull deepseek-r1:1.5b   # descargar el modelo (una vez)
+docker compose exec ollama ollama pull qwen2.5:3b       # descargar el modelo (una vez)
 
 curl http://localhost:5000/api/health/database          # backend conectado a PostgreSQL
 
-# Cuando exista el Dockerfile del ai-agent (RFC-015):
-docker compose --profile ai-agent up -d --build
+# Todos los servicios (frontend, backend, ai-agent, database y ollama)
+docker compose up -d --build
 
 docker compose logs -f <servicio>    # ver logs
 docker compose down                  # detener (conserva volúmenes)

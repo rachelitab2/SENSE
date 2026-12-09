@@ -5,10 +5,7 @@
 # Uso rápido:
 #   cp .env.example .env            # luego cambiar los valores de ejemplo
 #   docker compose config -q        # validar la configuración
-#   docker compose up -d --build    # frontend + backend + database + ollama
-#
-# Servicio pendiente (activar cuando exista su Dockerfile, RFC-015):
-#   docker compose --profile ai-agent up -d --build
+#   docker compose up -d --build    # frontend + backend + ai-agent + database + ollama
 #
 # Documentación: docs/docker-compose.md
 # =============================================================================
@@ -74,10 +71,8 @@ services:
 
   # ---------------------------------------------------------------------------
   # AI Agent: servicio independiente ASP.NET Core que consulta a Ollama
-  # PENDIENTE: ai-agent/Dockerfile aún no existe (perfil "ai-agent").
   # ---------------------------------------------------------------------------
   ai-agent:
-    profiles: ["ai-agent"]
     build:
       context: ./ai-agent
       dockerfile: Dockerfile
@@ -87,8 +82,8 @@ services:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
       ASPNETCORE_HTTP_PORTS: "8080"
       Ollama__BaseUrl: http://ollama:11434
-      Ollama__Model: ${OLLAMA_MODEL:-deepseek-r1:1.5b}
-      Backend__BaseUrl: http://backend:8080
+      Ollama__Model: ${OLLAMA_MODEL:-qwen2.5:3b}
+      Ollama__TimeoutSegundos: ${OLLAMA_TIMEOUT_SEGUNDOS:-120}
     ports:
       - "127.0.0.1:${AI_AGENT_PORT:-5001}:8080"
     depends_on:
@@ -96,11 +91,17 @@ services:
         condition: service_healthy
     networks:
       - sense-network
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--show-error", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
 
   # ---------------------------------------------------------------------------
   # Ollama: servidor del modelo de lenguaje local (DeepSeek)
   # Descargar el modelo una vez:
-  #   docker compose exec ollama ollama pull deepseek-r1:1.5b
+  #   docker compose exec ollama ollama pull qwen2.5:3b
   # ---------------------------------------------------------------------------
   ollama:
     image: ollama/ollama:${OLLAMA_IMAGE_TAG:-latest}
