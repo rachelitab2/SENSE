@@ -17,7 +17,7 @@ Formato y campos: [Plantilla-rfc.md](Plantilla-rfc.md) · Convenciones: `CONTRIB
 | [RFC-005](RFC-005-frontend-base-dockerfile.md) | Frontend base y Dockerfile (regularización) | Regularización | S | Integrada | #12 / SENSE-10 | #25 | Pendiente |
 | [RFC-006](RFC-006-contenedorizacion.md) | Contenedorización completa | Infraestructura | M | Propuesta | SENSE-07, SENSE-11 | | v0.2.0 |
 | [RFC-007](RFC-007-integracion-continua.md) | Integración continua (GitHub Actions) | Infraestructura | M | Propuesta | SENSE-08 | | v0.2.0 |
-| [RFC-008](RFC-008-pruebas-automatizadas.md) | Pruebas automatizadas | Infraestructura | M | Autorizada | #29 | | v0.2.0 |
+| [RFC-008](RFC-008-pruebas-automatizadas.md) | Pruebas automatizadas | Infraestructura | M | Integrada | #29 | #30 | Pendiente |
 | [RFC-009](RFC-009-proceso-cambios-trazabilidad.md) | Proceso de cambios y trazabilidad | Proceso | S | Integrada | #26 | #27 | Pendiente |
 | [RFC-010](RFC-010-autenticacion-usuarios-negocios.md) | Autenticación, usuarios y negocios | Funcional | L | Propuesta | | | v0.3.0 |
 | [RFC-011](RFC-011-productos-inventario.md) | Productos, categorías e inventario | Funcional | L | Propuesta | | | v0.3.0 |

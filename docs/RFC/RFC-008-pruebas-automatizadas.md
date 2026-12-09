@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **ID** | RFC-008 |
-| **Estado** | Autorizada |
+| **Estado** | Implementada e integrada |
 | **Tipo** | Infraestructura |
 | **Prioridad** | Alta |
 | **Tamaño estimado** | M |
@@ -75,11 +75,11 @@ añaden sus pruebas sobre esta base.
 Revertir el PR. El CI vuelve a omitir las pruebas.
 
 ## Pruebas y criterios de aceptación
-- [ ] `dotnet test backend/Sense.slnx` ejecuta al menos 2 pruebas y pasan.
-- [ ] `npm test` en `frontend/` ejecuta al menos 1 prueba y pasa.
-- [ ] El log del CI muestra las pruebas ejecutadas, no omitidas.
-- [ ] Una prueba rota a propósito hace fallar el CI (se documenta y se revierte).
-- [ ] Los resultados y la cobertura quedan como artefactos del run.
+- [x] `dotnet test backend/Sense.slnx` ejecuta al menos 2 pruebas y pasan.
+- [x] `npm test` en `frontend/` ejecuta al menos 1 prueba y pasa.
+- [x] El log del CI muestra las pruebas ejecutadas, no omitidas.
+- [x] Una prueba rota a propósito hace fallar el CI (se documenta y se revierte).
+- [x] Los resultados y la cobertura quedan como artefactos del run.
 
 ## Evidencia requerida
 En `docs/evidencias/pruebas/`: captura del resumen de pruebas en el CI, enlace al
@@ -89,10 +89,10 @@ artefacto de resultados y captura del fallo provocado.
 | Elemento | Referencia |
 |---|---|
 | Issue | #29 |
-| Pull Request | |
-| Commit de merge | |
-| Ejecución de CI | |
-| Versión / etiqueta | |
+| Pull Request | #30 |
+| Commit de merge | `077cc58d443b457aa32dc84ac9832a3e92af84b1` |
+| Ejecución de CI | 8/8 comprobaciones aprobadas en PR #30; [run en `develop`](https://github.com/rachelitab2/SENSE/actions/runs/48223122793) en verde |
+| Versión / etiqueta | Pendiente; no existe etiqueta Git |
 
 ## Aprobación
 | Rol | Nombre | Decisión | Fecha |
