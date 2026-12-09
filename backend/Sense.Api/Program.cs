@@ -29,6 +29,7 @@ builder.Services.AddSingleton(_ =>
 builder.Services.AddScoped<UsuarioRepository>();
 builder.Services.AddScoped<CategoriaRepository>();
 builder.Services.AddScoped<ProductoRepository>();
+builder.Services.AddScoped<VentaRepository>();
 
 // Autenticación JWT (RFC-010). El secreto llega por Jwt__Secret; nunca se versiona.
 builder.Services.AddOptions<JwtOptions>().BindConfiguration(JwtOptions.Seccion);
