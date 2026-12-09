@@ -13,8 +13,8 @@
 | **Revisor** | Elian |
 | **Fecha** | 2026-12-05 |
 | **Fecha objetivo** | 2026-12-08 |
-| **Issue de implementación** | _Por crear_ |
-| **Rama** | `feature/SENSE-XX-autenticacion` → `develop` |
+| **Issue de implementación** | SENSE-34 (#34) |
+| **Rama** | `feature/SENSE-34-autenticacion` → `develop` |
 | **Depende de** | RFC-005, RFC-006, RFC-008 |
 | **Línea base afectada** | BL-002 (v1.0.0) |
 
@@ -112,13 +112,33 @@ Decisiones tomadas durante la implementación:
 - **Sin `Jwt__Secret` la API arranca**: los endpoints de salud (y sus pruebas de RFC-008)
   siguen funcionando; la autenticación responde 503 y valida contra una clave aleatoria.
 
-### PR de frontend (pendiente)
-Layout, rutas protegidas, páginas de login y registro, `src/api.js` y proxy `/api` en
-`vite.config.js`.
+### PR de frontend (layout y acceso)
+| Punto del alcance | Resultado |
+|---|---|
+| `src/api.js` | Rutas relativas `/api/...`, token `Bearer`, errores `ProblemDetails` convertidos en mensajes; un 401 con token borra la sesión |
+| Sesión | `AuthProvider` guarda el token en `localStorage` y lo valida con `GET /api/auth/yo` al cargar la página |
+| Rutas | React Router: `/login` y `/registro` públicas; el resto exige sesión y redirige a `/login` recordando la ruta pedida |
+| Layout | Menú lateral con el negocio, las secciones del MVP y cerrar sesión; en móvil pasa a una barra superior |
+| Páginas | Login, registro (validación en el navegador y errores de la API junto a cada campo), dashboard inicial y secciones "En construcción" que citan su RFC |
+| Proxy de desarrollo | `vite.config.js` envía `/api` a `http://localhost:5243` (o a `SENSE_API_URL`), igual que Nginx en Docker |
+| Pruebas | 15 pruebas de Vitest con `fetch` simulado; sustituyen a las de la plantilla |
+
+Decisiones tomadas durante la implementación:
+- **Estilo**: conserva el de la plantilla inicial (acento morado, marco central con bordes
+  finos, marcas en los extremos de las líneas y modo oscuro automático). Se retiraron sus
+  imágenes y el contador.
+- **Token en `localStorage`**: la API usa JWT en la cabecera `Authorization`, no cookies.
+  Caduca a las 8 h y el frontend lo descarta en cuanto la API responde 401.
+- **Un solo PR por parte** en lugar del PR temprano de layout del plan: el backend se
+  terminó primero y el frontend se apoya en sus endpoints reales.
+
+Verificación manual (navegador, `npm run dev` contra la API y PostgreSQL local):
+registro, recarga con sesión, cerrar sesión, contraseña incorrecta (mensaje de la API),
+login correcto, modo claro y oscuro, y vista móvil.
 
 ## Pruebas y criterios de aceptación
-- [ ] Un usuario nuevo se registra, inicia sesión y ve el layout.
-- [ ] Con una contraseña incorrecta, el login responde 401 y la interfaz muestra un mensaje.
+- [x] Un usuario nuevo se registra, inicia sesión y ve el layout.
+- [x] Con una contraseña incorrecta, el login responde 401 y la interfaz muestra un mensaje.
 - [x] Sin token, cualquier endpoint protegido responde 401.
 - [x] Prueba automatizada: un usuario del negocio A no obtiene datos del negocio B.
 - [x] La contraseña se guarda con hash, nunca en texto plano.
@@ -130,8 +150,8 @@ Capturas del registro y del login, y resultado de las pruebas de autenticación,
 ## Trazabilidad
 | Elemento | Referencia |
 |---|---|
-| Issue | |
-| Pull Request | |
+| Issue | SENSE-34 (#34) |
+| Pull Request | _pendiente_ (backend) · _pendiente_ (frontend) |
 | Commit de merge | |
 | Ejecución de CI | |
 | Versión / etiqueta | |

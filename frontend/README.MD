@@ -9,6 +9,7 @@ Actualmente contiene la estructura inicial del proyecto y está preparado para s
 ## 2. Tecnologías
 
 - React 19
+- React Router 7
 - Vite 8
 - JavaScript
 - ESLint
@@ -44,7 +45,17 @@ npm install
 npm run dev
 ```
 
-Inicia el servidor de desarrollo de Vite.
+Inicia el servidor de desarrollo de Vite. Las peticiones a `/api` se reenvían al backend
+en `http://localhost:5243` (`dotnet run --launch-profile http`). Para usar otra dirección,
+define `SENSE_API_URL` en `frontend/.env.local` (no se versiona).
+
+### Pruebas
+
+```bash
+npm test
+```
+
+Ejecuta las pruebas de Vitest. No necesitan el backend: simulan `fetch`.
 
 ### Compilación
 
@@ -132,11 +143,22 @@ docker rm sense-frontend-test
 - Issue: SENSE-10.
 - Rama de implementación: `feature/frontend-nginx-rfc006`.
 - Pull Request: pendiente.
+- Autenticación, layout y rutas: RFC-010 (Issue SENSE-34).
 
-## 9. Estado actual
+## 9. Estructura
+
+| Carpeta o archivo | Contenido |
+|---|---|
+| `src/api.js` | Cliente de la API: token, JSON y errores |
+| `src/auth/` | Sesión del usuario (`AuthProvider`, `useAuth`) |
+| `src/components/` | Layout, rutas protegidas, campos e iconos |
+| `src/pages/` | Pantallas: login, registro, dashboard y secciones |
+| `src/test/` | Utilidades compartidas de las pruebas |
+
+## 10. Estado actual
 
 El proyecto base de React se encuentra creado. Se han realizado pruebas de compilación, validación estática y ejecución mediante Docker.
 
 La imagen de producción `sense-frontend:0.2.1` fue probada mediante un contenedor independiente, verificando el funcionamiento de Nginx y la entrega de la aplicación.
 
-La interfaz actual corresponde a la plantilla inicial de React con Vite. El desarrollo funcional de las pantallas de SENSE se realizará posteriormente.
+Con RFC-010 la plantilla inicial se sustituyó por la aplicación de SENSE: inicio de sesión, registro del negocio, layout con menú y rutas protegidas. Las secciones de productos, ventas, importación y asistente se muestran "En construcción" hasta que lleguen sus RFC (011 a 015).

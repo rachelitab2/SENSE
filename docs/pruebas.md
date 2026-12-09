@@ -39,11 +39,21 @@ Las pruebas de salud y de configuración no necesitan PostgreSQL. Las de autenti
 | Aislamiento: token válido con el negocio de otro usuario | 401 |
 | Sin `Jwt__Secret` | Login 503 y ningún token es aceptado |
 | Sin base de datos | Login 503 |
-| Renderizado de `App` | muestra el título principal |
-| Contador de `App` | sube de 0 a 1 al hacer clic |
+| Frontend: ruta protegida sin sesión | Redirige a la página de inicio de sesión |
+| Frontend: token guardado y válido | Muestra el layout con el negocio del usuario y envía `Authorization: Bearer` |
+| Frontend: token caducado (401 en `/api/auth/yo`) | Borra el token y vuelve al inicio de sesión |
+| Frontend: cerrar sesión | Borra el token y vuelve al inicio de sesión |
+| Frontend: login correcto | Guarda el token y abre la ruta que se había pedido |
+| Frontend: login con contraseña incorrecta | Muestra el mensaje de la API y no guarda token |
+| Frontend: login sin conexión con el servidor | Muestra un aviso |
+| Frontend: registro con campos inválidos | Muestra los errores junto a cada campo sin llamar a la API |
+| Frontend: registro correcto | Entra al dashboard |
+| Frontend: registro con correo en uso (409) | Muestra el error junto al campo de correo |
+| Frontend: cliente `api.js` (5 casos) | Token, cuerpo JSON, 401, errores de validación y 503 |
 
-Las pruebas de `App` corresponden a la pantalla inicial de la plantilla. Al
-reemplazarla se deben actualizar.
+Las pruebas del frontend simulan `fetch` (`src/test/utilidades.jsx`), así que no
+necesitan el backend. Sustituyen a las de la plantilla inicial (título y contador),
+que dejó de existir con RFC-010.
 
 ## Ejecución en local
 
