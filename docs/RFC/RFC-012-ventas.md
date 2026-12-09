@@ -67,10 +67,47 @@ El dashboard (RFC-013) y el asistente (RFC-015) calculan sus indicadores a parti
 ## Reversión
 Revertir el PR.
 
+## Notas de implementación
+### Backend
+| Punto del alcance | Resultado |
+|---|---|
+| `POST /api/ventas` | Recibe `{ lineas: [{ productoId, cantidad }] }`. En una sola transacción descuenta el inventario, inserta la venta y su detalle, calcula el `total` y registra el `usuario_id` del token. Responde 201 con la venta completa |
+| Stock insuficiente | La venta completa se rechaza con 409; el detalle del error nombra el producto (`productoId`, existencias disponibles y solicitadas). No cambia ni el inventario ni las ventas |
+| Producto no vendible | Producto inexistente, de otro negocio o dado de baja: 400 y no se aplica nada |
+| Precio | Se lee de `productos.precio_venta` dentro de la transacción; si el cuerpo trae precios o total, se ignoran |
+| Total | Suma de los subtotales que calcula la base de datos (`cantidad × precio_unitario`, redondeado a 2 decimales) |
+| `GET /api/ventas` | Historial del más reciente al más antiguo. Parámetros: `desde` y `hasta` (fecha y hora ISO 8601, inclusivos), `pagina` (1 o más) y `tamano` (1 a 100, por defecto 20). Responde `items`, `pagina`, `tamanoPagina`, `totalVentas` y `totalPaginas` |
+| `GET /api/ventas/{id}` | La venta con su detalle (producto, cantidad, precio unitario y subtotal); 404 si no es del negocio |
+| Aislamiento | El negocio y el usuario salen del token; un negocio no ve ni vende los productos de otro |
+| Pruebas | 24 pruebas nuevas en `Sense.Api.Tests/VentasTests.cs` sobre PostgreSQL real |
+
+Decisiones tomadas durante la implementación:
+- **Descuento atómico**: cada producto se descuenta con `UPDATE ... SET cantidad = cantidad - @n
+  WHERE cantidad >= @n` dentro de la transacción, como pide el análisis de riesgos. Una prueba
+  lanza 8 ventas simultáneas de la última unidad y comprueba que solo se concretan las que
+  tienen existencias y que el inventario nunca queda negativo.
+- **Sin interbloqueos**: los productos de una venta se procesan ordenados por `id`, de modo
+  que dos ventas simultáneas bloquean las filas siempre en el mismo orden.
+- **Un producto repetido** en la solicitud se suma en una sola línea.
+- **Fechas con hora**: `desde` y `hasta` son instantes ISO 8601. El frontend envía el inicio
+  y el final del día en la hora del navegador, así una venta de las 8 p. m. aparece en su día.
+
+### Frontend
+| Punto del alcance | Resultado |
+|---|---|
+| Nueva venta (`/ventas/nueva`) | Búsqueda de productos, líneas con cantidad editable, subtotal por línea, total y botón «Confirmar venta». Tras registrar muestra el resumen y permite empezar otra venta |
+| Validaciones en pantalla | Un producto agotado no se puede agregar; una cantidad vacía, cero o mayor que la existencia bloquea la confirmación. Si el servidor rechaza la venta (409), muestra su mensaje y conserva las líneas |
+| Historial (`/ventas`) | Tabla con fecha, quién atendió, número de productos y total; filtro «Desde» y «Hasta», paginación y ventana con el detalle de cada venta |
+| Pruebas | 15 pruebas de Vitest con un servidor falso en memoria (`Ventas.test.jsx`) |
+
+Verificación manual con `docker compose up -d --build database backend frontend`: venta de
+dos productos (el inventario bajó en la cantidad vendida), venta rechazada por stock
+insuficiente sin cambios y venta con cantidad decimal (2,5 × 95,50 = 238,75).
+
 ## Pruebas y criterios de aceptación
-- [ ] Se registra una venta de varios productos y el inventario baja en la cantidad vendida.
-- [ ] Una venta sin stock suficiente se rechaza y no cambia nada en la base de datos.
-- [ ] El historial filtra por fechas y muestra el detalle.
+- [x] Se registra una venta de varios productos y el inventario baja en la cantidad vendida.
+- [x] Una venta sin stock suficiente se rechaza y no cambia nada en la base de datos.
+- [x] El historial filtra por fechas y muestra el detalle.
 - [ ] Pruebas automatizadas en verde en el CI.
 
 ## Evidencia requerida
