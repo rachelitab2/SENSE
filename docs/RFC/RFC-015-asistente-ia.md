@@ -75,7 +75,7 @@ más visible en la demostración.
 ## Riesgos
 | Riesgo | Probabilidad | Impacto | Mitigación |
 |---|---|---|---|
-| El modelo responde lento en los equipos del equipo | Alta | Media | Modelo pequeño (`deepseek-r1:1.5b`), timeout alto e indicador de espera |
+| El modelo responde lento en los equipos del equipo | Alta | Media | Modelo compacto (`qwen2.5:3b`), timeout alto e indicador de espera |
 | El modelo inventa datos | Media | Media | Prompt restrictivo y contexto con cifras exactas; se documenta como limitación |
 | El modelo no está descargado el día de la demo | Media | Alta | Descargarlo antes; mensaje claro si falta; plan B en RFC-019 |
 
@@ -88,8 +88,41 @@ más visible en la demostración.
 ## Reversión
 Revertir los PR y volver a poner `profiles: ["ai-agent"]` en Compose.
 
+## Notas de implementación (PR 1)
+
+### Decisión del modelo
+- **Modelo inicialmente evaluado:** `deepseek-r1:1.5b`.
+- **Problema detectado:** generaba respuestas que mezclaban español e inglés, incluso tras reforzar el `SystemPrompt`, repetir la instrucción en `userContent` y fijar `temperature: 0.1`.
+- **Decisión:** se adoptó **`qwen2.5:3b`** como modelo predeterminado del proyecto (conservando `deepseek-r1:1.5b` en Ollama).
+- **Resultado:** respuestas coherentes íntegramente en español y cumplimiento estricto de la restricción de contexto en las pruebas realizadas.
+
+### Implementación del AI Agent (`ai-agent/Sense.AiAgent`)
+- ASP.NET Core (.NET 10, Minimal API).
+- `GET /health` para verificación de salud del contenedor.
+- `POST /api/consultas` conectado a `OllamaClient` (`POST /api/chat`, `stream: false`, `temperature: 0.1`).
+- Timeout configurable mediante `Ollama__TimeoutSegundos` (predeterminado `120` s).
+- Limpieza de bloques `<think>…</think>` multilínea en `OllamaClient`.
+- Manejo explícito de errores (`400`, `499` por cancelación del cliente, `503` por servicio no disponible y `504` por timeout).
+- `ai-agent/Dockerfile` multi-etapa (`dotnet/sdk:10.0` → `dotnet/aspnet:10.0` con `curl`) y `ai-agent/.dockerignore`.
+
+### Infraestructura
+- Servicio `ai-agent` activo por defecto en `docker-compose.yml` (se eliminó `profiles: ["ai-agent"]` y `Backend__BaseUrl`).
+- `healthcheck` configurado contra `http://localhost:8080/health`.
+- Variables `OLLAMA_MODEL=qwen2.5:3b` y `OLLAMA_TIMEOUT_SEGUNDOS=120` expuestas en `.env.example` y `docker-compose.yml`.
+
+### Pruebas realizadas (PR 1)
+- **Compilación (`Sense.AiAgent.slnx`):** 0 advertencias y 0 errores.
+- **Pruebas unitarias (`Sense.AiAgent.Tests` con `FakeHttpMessageHandler`):** 7 / 7 aprobadas (respuesta exitosa, error HTTP, JSON inválido, respuesta vacía, limpieza `<think>`, timeout y cancelación).
+- **Prueba funcional (respuesta normal):** aprobada (`"SENSE es una plataforma inteligente de gestión para pequeños negocios."`).
+- **Prueba funcional (información insuficiente):** aprobada (`"No tengo información suficiente en el contexto proporcionado para responder a esa pregunta."`).
+- **Healthcheck y Docker Compose:** `sense-ai-agent-1`, `sense-backend-1`, `sense-frontend-1`, `sense-database-1` y `sense-ollama-1` en estado `healthy`.
+
+### Estado y alcance
+- **PR 1 (AI Agent, Dockerfile, Compose y pruebas unitarias):** implementado y validado; pendiente de revisión e integración en `develop`.
+- **PR 2 (endpoint `AsistenteController.cs` en backend y página `Asistente.jsx` en frontend):** pendiente (se implementa después de `RFC-013`).
+
 ## Pruebas y criterios de aceptación
-- [ ] `docker compose up -d --build` levanta `ai-agent` en estado `healthy`.
+- [x] `docker compose up -d --build` levanta `ai-agent` en estado `healthy`.
 - [ ] Con el modelo descargado, "¿Qué productos tienen poco inventario?" responde con productos reales del negocio.
 - [ ] Una pregunta sobre datos inexistentes responde que no tiene esa información.
 - [ ] Si Ollama está apagado, la interfaz muestra un error comprensible y no se queda colgada.
