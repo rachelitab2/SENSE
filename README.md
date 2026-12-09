@@ -6,59 +6,98 @@
 
 ## Descripción
 
-SENSE es una plataforma orientada a pequeños negocios que busca centralizar su información comercial, facilitar la gestión de sus operaciones y ofrecer análisis mediante inteligencia artificial.
+SENSE es una plataforma web para pequeños negocios que centraliza su información comercial
+(productos, inventario, ventas y gastos), facilita la gestión diaria y ofrece un asistente de
+inteligencia artificial que responde preguntas sobre los datos del propio negocio.
 
-El proyecto pretende ayudar a los propietarios a comprender mejor el comportamiento de sus negocios a partir de información como ventas, inventario, productos y gastos.
+Cada negocio ve únicamente su información: todos los datos se filtran por el negocio del
+usuario autenticado.
 
-## Objetivo
+## Funcionalidades
 
-Desarrollar una solución que permita organizar la información de los pequeños negocios y facilitar la toma de decisiones mediante herramientas de gestión y asistencia inteligente.
+- **Cuentas y negocios:** registro del negocio, inicio de sesión con JWT y aislamiento de datos entre negocios.
+- **Productos e inventario:** productos, categorías, existencias y alerta de bajo stock.
+- **Ventas:** registro e historial de transacciones.
+- **Dashboard, reportes y alertas:** indicadores del negocio y situaciones relevantes.
+- **Centro de datos:** importación de información desde archivos CSV y Excel.
+- **Asistente inteligente:** consultas en lenguaje natural sobre el negocio, con un modelo que se ejecuta de forma local.
 
-## Funcionalidades previstas
+El estado de cada módulo (propuesta, en desarrollo o integrado) está en el
+[índice de RFC](docs/RFC/README.md).
 
-- **Dashboard:** resumen de indicadores y actividad del negocio.
-- **Gestión de inventario:** administración de productos, existencias y precios.
-- **Gestión de ventas:** registro e historial de transacciones.
-- **Centro de datos:** incorporación de información mediante archivos CSV/Excel y registro manual.
-- **Asistente inteligente:** consultas sobre la información del negocio.
-- **Reportes y alertas:** identificación de situaciones relevantes, como productos con bajo inventario.
+## Inicio rápido
 
-## Tecnologías seleccionadas
+Requisitos: [Git](https://git-scm.com/) y [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+
+```bash
+git clone https://github.com/rachelitab2/SENSE.git
+cd SENSE
+cp .env.example .env              # en PowerShell: Copy-Item .env.example .env
+docker compose up -d --build
+docker compose exec ollama ollama pull qwen2.5:3b    # modelo del asistente (una sola vez)
+```
+
+Luego abre http://localhost:3000 y registra tu negocio. Antes de usarlo fuera de una prueba
+local, cambia en `.env` los valores de ejemplo de `POSTGRES_PASSWORD` y `JWT_SECRET`.
+
+La guía completa, con la ejecución sin Docker y la solución de problemas, está en
+[`docs/instalacion.md`](docs/instalacion.md).
+
+## Tecnologías
 
 | Área | Tecnología |
 |---|---|
-| Frontend | React, JavaScript y CSS |
-| Backend | C# y ASP.NET Core |
-| Base de datos | PostgreSQL |
-| Inteligencia artificial | Ollama + DeepSeek |
+| Frontend | React 19, Vite y React Router |
+| Backend | C# y ASP.NET Core Web API (.NET 10), Dapper y autenticación JWT |
+| Base de datos | PostgreSQL 17 |
+| Inteligencia artificial | Servicio ASP.NET Core independiente que consulta a Ollama (modelo local) |
 | Contenedores | Docker y Docker Compose |
-| Control de versiones | Git y GitHub |
+| Pruebas | xUnit (con PostgreSQL real mediante Testcontainers) y Vitest con Testing Library |
 | Integración continua | GitHub Actions |
+| Control de versiones | Git y GitHub |
 
-## Arquitectura general
+## Arquitectura
 
-SENSE estará organizado en componentes independientes:
+SENSE está organizado en componentes independientes que se comunican por HTTP:
 
-- `frontend`: interfaz web.
-- `backend`: API y lógica de negocio.
-- `ai-agent`: gestión de consultas y comunicación con el modelo de IA.
-- `database`: almacenamiento de información en PostgreSQL.
+| Carpeta | Componente | Documentación |
+|---|---|---|
+| [`frontend/`](frontend/README.MD) | Interfaz web (React + Nginx en Docker) | [`frontend/README.MD`](frontend/README.MD) |
+| [`backend/`](backend/README.md) | API y lógica de negocio | [`backend/README.md`](backend/README.md) |
+| [`ai-agent/`](ai-agent/README.md) | Servicio que consulta al modelo de IA | [`ai-agent/README.md`](ai-agent/README.md) |
+| [`database/`](database/README.md) | Esquema SQL de PostgreSQL | [`docs/modelo-datos.md`](docs/modelo-datos.md) |
+
+El detalle está en [`docs/arquitectura.md`](docs/arquitectura.md).
+
+## Mapa de la documentación
+
+| Documento | Contenido |
+|---|---|
+| [`docs/instalacion.md`](docs/instalacion.md) | Instalación y ejecución paso a paso |
+| [`docs/configuracion.md`](docs/configuracion.md) | Todas las variables de entorno |
+| [`docs/arquitectura.md`](docs/arquitectura.md) | Componentes y decisiones técnicas |
+| [`docs/modelo-datos.md`](docs/modelo-datos.md) | Modelo de datos |
+| [`docs/alcance-mvp.md`](docs/alcance-mvp.md) | Alcance del producto mínimo viable |
+| [`docs/docker-compose.md`](docs/docker-compose.md) | Servicios, redes y volúmenes de Docker Compose |
+| [`docs/pruebas.md`](docs/pruebas.md) | Estrategia de pruebas automatizadas |
+| [`docs/ci-github-actions.md`](docs/ci-github-actions.md) | Integración continua |
+| [`docs/RFC/`](docs/RFC/README.md) | Solicitudes de cambio (RFC) y su trazabilidad |
+| [`docs/evidencias/`](docs/evidencias) | Evidencias de pruebas, CI y Docker |
+| [`docs/lineas-base-001.md`](docs/lineas-base-001.md) | Líneas base del proyecto |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Flujo de trabajo y convenciones |
 
 ## Gestión de configuración de software (SCM)
 
-El proyecto aplicará prácticas de SCM durante su desarrollo:
+El proyecto aplica prácticas de SCM durante todo su desarrollo:
 
-- Control de versiones mediante Git y GitHub.
-- Organización del trabajo mediante ramas.
-- Registro y seguimiento de tareas con GitHub Issues.
-- Revisión e integración de cambios mediante Pull Requests.
-- Documentación de solicitudes de cambio (RFC).
-- Automatización de validaciones mediante GitHub Actions.
+- Control de versiones con Git y GitHub: `main` (versiones estables), `develop` (integración) y ramas `feature/*`.
+- Seguimiento de tareas con GitHub Issues.
+- Revisión e integración de cambios mediante Pull Requests con al menos una aprobación.
+- Solicitudes de cambio (RFC) con alcance, riesgos, criterios de aceptación y trazabilidad.
+- Validaciones automáticas con GitHub Actions en cada push y Pull Request.
+
+Las reglas completas están en [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Equipo de desarrollo
 
 Proyecto académico desarrollado en equipo para la asignatura Gestión de Configuración de Software.
-
-## Estado del proyecto
-
-**Fase inicial:** configuración del repositorio, organización del equipo, documentación de arquitectura y preparación del entorno de desarrollo.

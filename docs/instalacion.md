@@ -32,9 +32,10 @@ El archivo `.env` guarda las contraseñas y los puertos. No se sube a Git.
 cp .env.example .env          # en PowerShell: Copy-Item .env.example .env
 ```
 
-Abre `.env` y cambia, como mínimo, los valores de ejemplo de las contraseñas
-(`POSTGRES_PASSWORD`). El detalle de cada variable está en
-[`configuracion.md`](configuracion.md).
+Abre `.env` y cambia, como mínimo, los valores de ejemplo de `POSTGRES_PASSWORD` (contraseña
+de la base de datos) y `JWT_SECRET` (secreto que firma los tokens de inicio de sesión, de al
+menos 32 caracteres; puedes generar uno con `openssl rand -base64 48`). El detalle de cada
+variable está en [`configuracion.md`](configuracion.md).
 
 ### Paso 3: validar la configuración
 
@@ -51,8 +52,9 @@ Si no imprime nada, la configuración es correcta. Si imprime un error, consulta
 docker compose up -d --build
 ```
 
-La primera vez tarda varios minutos porque descarga imágenes y compila el frontend y el
-backend. Cuando termine, comprueba que los servicios estén sanos (`healthy`):
+Levanta el frontend, el backend, la base de datos, el `ai-agent` y Ollama. La primera vez tarda
+varios minutos porque descarga imágenes (la de Ollama es grande) y compila el frontend y los
+servicios .NET. Cuando termine, comprueba que los servicios estén sanos (`healthy`):
 
 ```bash
 docker compose ps
@@ -60,17 +62,15 @@ docker compose ps
 
 ### Paso 5: descargar el modelo de IA (una sola vez)
 
-El asistente usa Ollama con el modelo DeepSeek. El modelo no viene incluido en la imagen:
+El asistente usa Ollama con el modelo `qwen2.5:3b` (el que define `OLLAMA_MODEL`). El modelo no
+viene incluido en la imagen:
 
 ```bash
-docker compose exec ollama ollama pull deepseek-r1:1.5b
+docker compose exec ollama ollama pull qwen2.5:3b
 ```
 
 El modelo queda guardado en el volumen `sense-ollama-data`, así que no hay que repetir este
 paso al reiniciar los contenedores.
-
-> El servicio `ai-agent` se activa con su propio perfil cuando esté disponible (RFC-015):
-> `docker compose --profile ai-agent up -d --build`.
 
 ### Paso 6: abrir la aplicación
 
@@ -80,8 +80,12 @@ paso al reiniciar los contenedores.
 | API del backend | http://localhost:5000 |
 | Salud de la API | http://localhost:5000/api/health |
 | Salud de la base de datos | http://localhost:5000/api/health/database |
+| Salud del `ai-agent` | http://localhost:5001/health |
 
-Si cambiaste `FRONTEND_PORT` o `BACKEND_PORT` en `.env`, usa esos puertos.
+Si cambiaste `FRONTEND_PORT`, `BACKEND_PORT` o `AI_AGENT_PORT` en `.env`, usa esos puertos.
+
+En la aplicación, pulsa **Registra tu negocio** y crea tu cuenta: eso crea el negocio y su
+usuario propietario. Desde ahí puedes iniciar sesión cuando quieras.
 
 ### Comandos útiles
 
@@ -108,10 +112,12 @@ En PowerShell, desde la carpeta `backend/`:
 
 ```powershell
 $env:ConnectionStrings__Default = "Host=localhost;Port=5432;Database=sense;Username=sense;Password=<tu POSTGRES_PASSWORD>"
+$env:Jwt__Secret = "<un secreto de al menos 32 caracteres>"
 dotnet run --project Sense.Api --launch-profile http
 ```
 
-Prueba: http://localhost:5243/api/health responde `200`.
+Prueba: http://localhost:5243/api/health responde `200`. Sin `Jwt__Secret` la API arranca, pero
+el registro y el inicio de sesión responden `503`.
 
 ### Frontend (puerto 5173)
 
@@ -121,6 +127,9 @@ Desde la carpeta `frontend/`:
 npm ci
 npm run dev
 ```
+
+`npm run dev` envía las llamadas `/api` al backend en `http://localhost:5243` (puedes cambiarlo
+con la variable `SENSE_API_URL`).
 
 ### Pruebas automatizadas
 
@@ -135,23 +144,25 @@ Más detalle en [`pruebas.md`](pruebas.md).
 
 Los datos de demostración (negocio, productos y ventas de ejemplo) se prepararán en el
 RFC-019. Hasta entonces, la base de datos arranca vacía y se llena registrando un negocio
-desde la aplicación.
+desde la aplicación y creando productos desde la sección **Productos**.
 
 ## 5. Solución de problemas
 
 | Síntoma | Causa probable | Solución |
 |---|---|---|
 | `empty compose file` o `docker-compose.yml` vacío | El archivo quedó vacío por un merge o una descarga incompleta | Restaurarlo con `git checkout -- docker-compose.yml` o volver a clonar el repositorio |
-| `Definir POSTGRES_PASSWORD en .env` | Falta el archivo `.env` o la variable | Ejecutar `cp .env.example .env` y definir `POSTGRES_PASSWORD` |
+| `Definir POSTGRES_PASSWORD en .env` o `Definir JWT_SECRET en .env` | Falta el archivo `.env` o esa variable | Ejecutar `cp .env.example .env` y definir `POSTGRES_PASSWORD` y `JWT_SECRET` |
 | `port is already allocated` o `address already in use` | Otro programa usa ese puerto | Cambiar `FRONTEND_PORT`, `BACKEND_PORT` o `POSTGRES_PORT` en `.env` y repetir `docker compose up -d` |
 | La base de datos no tiene las tablas | El volumen ya existía y los scripts de `database/init` solo corren la primera vez | `docker compose down -v` y luego `docker compose up -d --build` (borra los datos) |
 | `/api/health/database` responde `503` | Falta la cadena de conexión o PostgreSQL no está disponible | Revisar `POSTGRES_PASSWORD`, esperar a que `database` esté `healthy` y mirar `docker compose logs backend` |
-| El asistente no responde o dice que el modelo no existe | El modelo de Ollama no está descargado | `docker compose exec ollama ollama pull deepseek-r1:1.5b` |
+| El registro o el inicio de sesión responden `503` | Falta `JWT_SECRET` o tiene menos de 32 caracteres | Definir un secreto válido en `.env` y ejecutar `docker compose up -d` |
+| Al iniciar sesión aparece «Cargando tu sesión…» o te devuelve al inicio | El token caducó (duran 8 horas) o cambiaste `JWT_SECRET` | Volver a iniciar sesión |
+| El asistente no responde o dice que el modelo no existe | El modelo de Ollama no está descargado | `docker compose exec ollama ollama pull qwen2.5:3b` |
 | El backend no arranca tras cambiar la contraseña de PostgreSQL | La base de datos conserva la contraseña anterior en su volumen | `docker compose down -v` y volver a levantar (borra los datos) |
 | `docker: command not found` o el demonio no responde | Docker Desktop no está abierto | Abrir Docker Desktop y esperar a que indique que está en ejecución |
 
 ## 6. Verificar que todo funciona
 
-1. `docker compose ps` muestra `database`, `backend`, `frontend` y `ollama` en estado `healthy`.
+1. `docker compose ps` muestra `database`, `backend`, `frontend`, `ai-agent` y `ollama` en estado `healthy`.
 2. http://localhost:5000/api/health/database responde `{"status":"ok"}`.
-3. http://localhost:3000 carga la aplicación.
+3. http://localhost:3000 carga la aplicación y permite registrar un negocio.

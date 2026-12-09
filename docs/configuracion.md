@@ -23,9 +23,14 @@ Convención de .NET: la variable `Seccion__Clave` (doble guion bajo) equivale a 
 | `POSTGRES_USER` | database, backend | `sense` | No | Usuario de la base de datos |
 | `POSTGRES_PASSWORD` | database, backend | — | **Sí** | Contraseña de la base de datos. Sin ella, `docker compose` se detiene con un error |
 | `OLLAMA_IMAGE_TAG` | ollama | `latest` | No | Versión de la imagen de Ollama |
-| `OLLAMA_MODEL` | ai-agent | `deepseek-r1:1.5b` | No | Modelo de lenguaje que usa el asistente |
+| `OLLAMA_MODEL` | ai-agent | `qwen2.5:3b` | No | Modelo de lenguaje que usa el asistente (hay que descargarlo con `ollama pull`) |
+| `OLLAMA_TIMEOUT_SEGUNDOS` | ai-agent | `120` | No | Tiempo máximo de espera de una consulta al modelo |
 | `OLLAMA_KEEP_ALIVE` | ollama | `5m` | No | Tiempo que el modelo permanece cargado en memoria tras una consulta |
+| `JWT_SECRET` | backend | — | **Sí** | Secreto que firma los tokens de inicio de sesión: mínimo 32 caracteres. Sin él, `docker compose` se detiene con un error |
+| `JWT_ISSUER` | backend | `sense-api` | No | Emisor que lleva el token |
+| `JWT_EXPIRA_HORAS` | backend | `8` | No | Horas de validez del token de inicio de sesión |
 | `ConnectionStrings__Default` | backend | — | Solo sin Docker | Cadena de conexión a PostgreSQL para `dotnet run`. Dentro de Compose se construye sola |
+| `Jwt__Secret` | backend | — | Solo sin Docker | Secreto JWT para `dotnet run` (equivale a `JWT_SECRET`). Sin él, el registro y el inicio de sesión responden 503 |
 
 ## 2. Variables que Compose entrega a los servicios
 
@@ -34,11 +39,14 @@ No se escriben en `.env`: las arma `docker-compose.yml` a partir de las anterior
 | Servicio | Variable | Valor |
 |---|---|---|
 | backend | `ConnectionStrings__Default` | `Host=database;Port=5432;Database=<POSTGRES_DB>;Username=<POSTGRES_USER>;Password=<POSTGRES_PASSWORD>` |
+| backend | `Jwt__Secret` | Valor de `JWT_SECRET` |
+| backend | `Jwt__Issuer` | Valor de `JWT_ISSUER` |
+| backend | `Jwt__ExpiraHoras` | Valor de `JWT_EXPIRA_HORAS` |
 | backend | `AiAgent__BaseUrl` | `http://ai-agent:8080` |
 | backend | `Cors__AllowedOrigins` | `http://localhost:<FRONTEND_PORT>` |
 | ai-agent | `Ollama__BaseUrl` | `http://ollama:11434` |
 | ai-agent | `Ollama__Model` | Valor de `OLLAMA_MODEL` |
-| ai-agent | `Backend__BaseUrl` | `http://backend:8080` |
+| ai-agent | `Ollama__TimeoutSegundos` | Valor de `OLLAMA_TIMEOUT_SEGUNDOS` |
 | backend, ai-agent | `ASPNETCORE_HTTP_PORTS` | `8080` |
 
 ## 3. Puertos del equipo
