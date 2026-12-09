@@ -92,12 +92,36 @@ cliente `api.js` y el `negocio_id` del token.
 ## Reversión
 Revertir los PR. El backend vuelve a no requerir autenticación.
 
+## Notas de implementación
+### PR de backend (autenticación)
+| Punto del alcance | Resultado |
+|---|---|
+| `POST /api/auth/registro` | Crea negocio y usuario `propietario` en una transacción; 409 si el correo existe (sin distinguir mayúsculas) y no deja un negocio huérfano |
+| `POST /api/auth/login` | JWT de 8 h con `sub`, `negocio_id`, `rol`, `name` y `email`. Mismo mensaje y mismo coste de cálculo para correo inexistente y contraseña incorrecta |
+| `GET /api/auth/yo` | Filtra por usuario **y** negocio del token; un token con un negocio ajeno responde 401 |
+| Contraseñas | `PasswordHasher<T>` (PBKDF2); se vuelve a calcular el hash si el formato queda obsoleto |
+| `[Authorize]` por defecto | Política de reserva (*fallback*) que exige usuario autenticado; salud, registro y login son `[AllowAnonymous]` |
+| Errores | `ProblemDetails`; sin base de datos o sin `Jwt__Secret` responde 503 en lugar de 500 |
+| Configuración | `JWT_SECRET` (obligatoria), `JWT_ISSUER` y `JWT_EXPIRA_HORAS` en `.env.example`; Compose las pasa como `Jwt__*` |
+| Pruebas | 19 pruebas nuevas en `Sense.Api.Tests` sobre PostgreSQL real (Testcontainers o `SENSE_TEST_POSTGRES`) |
+
+Decisiones tomadas durante la implementación:
+- **Dapper sin ORM**, como propone la sección "Decisiones técnicas transversales".
+- **Las pruebas no modifican `ci.yml`**: levantan PostgreSQL con Testcontainers, que usa el
+  Docker del runner. Así no se pisa el PR #32 (RFC-007), que también edita el workflow.
+- **Sin `Jwt__Secret` la API arranca**: los endpoints de salud (y sus pruebas de RFC-008)
+  siguen funcionando; la autenticación responde 503 y valida contra una clave aleatoria.
+
+### PR de frontend (pendiente)
+Layout, rutas protegidas, páginas de login y registro, `src/api.js` y proxy `/api` en
+`vite.config.js`.
+
 ## Pruebas y criterios de aceptación
 - [ ] Un usuario nuevo se registra, inicia sesión y ve el layout.
 - [ ] Con una contraseña incorrecta, el login responde 401 y la interfaz muestra un mensaje.
-- [ ] Sin token, cualquier endpoint protegido responde 401.
-- [ ] Prueba automatizada: un usuario del negocio A no obtiene datos del negocio B.
-- [ ] La contraseña se guarda con hash, nunca en texto plano.
+- [x] Sin token, cualquier endpoint protegido responde 401.
+- [x] Prueba automatizada: un usuario del negocio A no obtiene datos del negocio B.
+- [x] La contraseña se guarda con hash, nunca en texto plano.
 - [ ] El CI pasa.
 
 ## Evidencia requerida
