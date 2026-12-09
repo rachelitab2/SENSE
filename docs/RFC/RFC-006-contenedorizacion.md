@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **ID** | RFC-006 |
-| **Estado** | Propuesta |
+| **Estado** | Implementada e integrada |
 | **Tipo** | Infraestructura · Corrección |
 | **Prioridad** | Alta |
 | **Tamaño estimado** | M |
@@ -95,10 +95,10 @@ Revertir el PR. El servicio `backend` vuelve a quedar detrás de su perfil.
 
 ## Pruebas y criterios de aceptación
 - [x] `.env.example` no contiene marcadores de conflicto (`<<<<<<<`, `=======`, `>>>>>>>`).
-- [ ] `docker compose config -q` pasa sin errores.
-- [ ] `docker compose up -d --build` deja `frontend`, `backend` y `database` en estado `healthy`.
-- [ ] `curl http://localhost:5000/api/health/database` responde 200.
-- [ ] El job `docker` del CI ejecuta la prueba de humo del backend y pasa.
+- [x] `docker compose config -q` pasa sin errores.
+- [x] `docker compose up -d --build` deja los servicios `frontend`, `backend`, `database` y `ollama` en estado `healthy`.
+- [x] `curl.exe http://localhost:5000/api/health/database` responde HTTP 200.
+- [x] El job `docker` del CI ejecuta la prueba de humo del backend y pasa (ejecución #8, commit `ef363ba`).
 
 ## Evidencia requerida
 Salida de `docker compose ps` y de la prueba de `/api/health/database`, más el enlace a la
@@ -108,9 +108,9 @@ ejecución del CI, en `docs/evidencias/docker/`.
 | Elemento | Referencia |
 |---|---|
 | Issue | SENSE-07 (#7), SENSE-11 (#13) |
-| Pull Request | #21 (SENSE-07) · _pendiente_ (SENSE-11) |
-| Commit de merge | |
-| Ejecución de CI | |
+| Pull Request | #21 (SENSE-07) · Sin PR de integración identificado para SENSE-11 (commits directos a `develop`). |
+| Commit de merge | `e185cd6` (PR #21, SENSE-07) |
+| Ejecución de CI | #8 · `ef363ba` · Correcta |
 | Versión / etiqueta | |
 
 ## Aprobación
