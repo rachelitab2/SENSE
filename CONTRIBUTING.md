@@ -92,7 +92,40 @@ Antes de integrar un Pull Request se debe comprobar:
 
 Durante el desarrollo, la integración se realiza en `develop`. La incorporación final a `main` se realizará al completar el proyecto y conforme al proceso de liberación establecido.
 
-## 9. Documentación y evidencias
+## 9. Versiones y releases
+
+SENSE sigue [Versionado Semántico](https://semver.org/lang/es/) (`MAYOR.MENOR.PARCHE`), definido en RFC-017.
+
+| Parte | Se incrementa cuando | Ejemplo |
+| ----- | -------------------- | ------- |
+| `MAYOR` | La versión se entrega como estable o cambia algo incompatible | `0.3.0` → `1.0.0` |
+| `MENOR` | Se integra un grupo de funcionalidades o de infraestructura | `0.2.0` → `0.3.0` |
+| `PARCHE` | Solo hay correcciones sobre una versión publicada | `1.0.0` → `1.0.1` |
+
+Mientras `MAYOR` sea `0`, el proyecto está en desarrollo. Las candidatas se marcan con un sufijo: `1.0.0-rc.1`.
+
+### Reglas
+
+1. Cada versión es una etiqueta anotada `vX.Y.Z` creada sobre un commit integrado mediante Pull Request (un *merge commit* de `develop` o de `main`).
+2. Antes de crear la etiqueta, `CHANGELOG.md` debe tener la sección `## [X.Y.Z] - AAAA-MM-DD` con los cambios, su RFC y su PR.
+3. Al subir la etiqueta, el workflow `release.yml` valida el código, construye las imágenes y crea el GitHub Release con las notas del `CHANGELOG.md`.
+4. Una etiqueta publicada no se mueve ni se borra. Un error se corrige con una nueva versión de parche y su RFC.
+5. Cada versión se registra en `docs/historial-versiones.md`. Las versiones que cierran una línea base se registran además en `docs/lineas-base-001.md`.
+
+### Crear una versión
+
+```bash
+git switch develop
+git pull
+git tag -a vX.Y.Z -m "SENSE vX.Y.Z"
+git push origin vX.Y.Z
+```
+
+### Congelamiento y versión final
+
+Para la versión final se crea `release/X.Y.Z` desde `develop`. Esa rama solo admite correcciones con su RFC o Issue. Se integra a `main` mediante un Pull Request con *merge commit*, se etiqueta sobre ese commit de `main` y después se integra `main` en `develop`.
+
+## 10. Documentación y evidencias
 
 Los cambios relevantes deben mantener actualizados los documentos correspondientes.
 
@@ -100,7 +133,7 @@ Las evidencias del proceso de gestión de configuración se almacenarán en:
 
 `docs/evidencias/scm/`
 
-## 10. Etiquetas de GitHub
+## 11. Etiquetas de GitHub
 
 Se utilizarán etiquetas para clasificar los Issues y facilitar su seguimiento:
 
