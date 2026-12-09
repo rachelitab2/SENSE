@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **ID** | RFC-009 |
-| **Estado** | Propuesta |
+| **Estado** | Implementada e integrada |
 | **Tipo** | Proceso |
 | **Prioridad** | Alta (se integra primero) |
 | **Tamaño estimado** | S |
@@ -90,10 +90,10 @@ Captura de un PR creado con la plantilla y del tablero del proyecto, en `docs/ev
 | Elemento | Referencia |
 |---|---|
 | Issue | #26 |
-| Pull Request | |
-| Commit de merge | |
-| Ejecución de CI | |
-| Versión / etiqueta | |
+| Pull Request | #27 |
+| Commit de merge | `dfd933dbba111d00153d25b4b68d564a32e01e75` |
+| Ejecución de CI | 8/8 comprobaciones aprobadas en PR #27 |
+| Versión / etiqueta | Pendiente; no existe etiqueta Git |
 
 ## Aprobación
 | Rol | Nombre | Decisión | Fecha |

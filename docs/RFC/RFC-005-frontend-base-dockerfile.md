@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **ID** | RFC-005 |
-| **Estado** | Propuesta |
+| **Estado** | Implementada e integrada (regularización) |
 | **Tipo** | Regularización |
 | **Prioridad** | Alta |
 | **Tamaño estimado** | S |
@@ -13,8 +13,8 @@
 | **Revisor** | Elian |
 | **Fecha** | 2026-12-05 |
 | **Fecha objetivo** | 2026-12-06 |
-| **Issue de implementación** | _Por crear_ |
-| **Rama** | `feature/SENSE-XX-frontend-base` → `develop` |
+| **Issue de implementación** | #12 / SENSE-10 |
+| **Rama** | `feature/frontend-nginx-rfc006` → `develop` |
 | **Depende de** | RFC-009 (convenciones) |
 | **Línea base afectada** | BL-002 (v1.0.0) |
 
@@ -88,11 +88,11 @@ a través del puerto 3000, en `docs/evidencias/docker/`.
 ## Trazabilidad
 | Elemento | Referencia |
 |---|---|
-| Issue | |
-| Pull Request | |
-| Commit de merge | |
-| Ejecución de CI | |
-| Versión / etiqueta | |
+| Issue | #12 / SENSE-10 |
+| Pull Request | #25 |
+| Commit de merge | `abba8ac0afc26c1b7ff410823d241b49b6c2ff31` |
+| Ejecución de CI | 8/8 comprobaciones aprobadas en PR #25 |
+| Versión / etiqueta | Pendiente; no existe etiqueta Git |
 
 ## Aprobación
 | Rol | Nombre | Decisión | Fecha |
