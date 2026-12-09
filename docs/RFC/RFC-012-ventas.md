@@ -13,8 +13,8 @@
 | **Revisor** | Tomas |
 | **Fecha** | 2026-12-05 |
 | **Fecha objetivo** | 2026-12-09 |
-| **Issue de implementación** | _Por crear_ |
-| **Rama** | `feature/SENSE-XX-ventas` → `develop` |
+| **Issue de implementación** | SENSE-42 (#42) |
+| **Rama** | `feature/SENSE-42-ventas` → `develop` |
 | **Depende de** | RFC-010, RFC-011 |
 | **Línea base afectada** | BL-002 (v1.0.0) |
 
@@ -116,7 +116,7 @@ Capturas de una venta, del inventario antes y después, y resultados de las prue
 ## Trazabilidad
 | Elemento | Referencia |
 |---|---|
-| Issue | |
+| Issue | SENSE-42 (#42) |
 | Pull Request | |
 | Commit de merge | |
 | Ejecución de CI | |
