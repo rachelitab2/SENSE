@@ -1,8 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Npgsql;
 
 namespace Sense.Api.Controllers;
 
+// Público: lo usan el healthcheck de Docker y el CI sin token (RFC-010).
+[AllowAnonymous]
 [ApiController]
 [Route("api/health")]
 public class HealthController(DatabaseConnection database, ILogger<HealthController> logger) : ControllerBase

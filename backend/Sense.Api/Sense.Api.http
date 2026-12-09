@@ -5,3 +5,32 @@ GET {{host}}/api/health
 ###
 
 GET {{host}}/api/health/database
+
+###
+
+# @name registro
+POST {{host}}/api/auth/registro
+Content-Type: application/json
+
+{
+  "nombreNegocio": "Colmado Ana",
+  "nombre": "Ana Pérez",
+  "email": "ana@ejemplo.com",
+  "password": "Clave-Segura-123"
+}
+
+###
+
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "ana@ejemplo.com",
+  "password": "Clave-Segura-123"
+}
+
+###
+
+GET {{host}}/api/auth/yo
+Authorization: Bearer {{login.response.body.$.token}}
