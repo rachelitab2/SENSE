@@ -2,7 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import './App.css'
 import { Layout } from './components/Layout.jsx'
 import { RutaProtegida, SoloInvitados } from './components/RutaProtegida.jsx'
-import { EnConstruccion } from './pages/EnConstruccion.jsx'
+import { Asistente } from './pages/Asistente.jsx'
 import { Importar } from './pages/Importar.jsx'
 import { Inicio } from './pages/Inicio.jsx'
 import { Login } from './pages/Login.jsx'
@@ -27,16 +27,7 @@ function App() {
           <Route path="ventas" element={<VentasHistorial />} />
           <Route path="ventas/nueva" element={<NuevaVenta />} />
           <Route path="importar" element={<Importar />} />
-          <Route
-            path="asistente"
-            element={
-              <EnConstruccion
-                titulo="Asistente"
-                descripcion="Consultas sobre tu negocio con inteligencia artificial."
-                rfc="RFC-015"
-              />
-            }
-          />
+          <Route path="asistente" element={<Asistente />} />
         </Route>
       </Route>
 
