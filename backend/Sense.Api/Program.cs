@@ -29,6 +29,7 @@ builder.Services.AddSingleton(_ =>
 builder.Services.AddScoped<UsuarioRepository>();
 builder.Services.AddScoped<CategoriaRepository>();
 builder.Services.AddScoped<ProductoRepository>();
+builder.Services.AddScoped<VentaRepository>();
 builder.Services.AddScoped<DashboardRepository>();
 builder.Services.AddScoped<ReportesRepository>();
 
