@@ -22,6 +22,8 @@ mono_crash.*
 [Dd]ebugPublic/
 [Rr]elease/
 [Rr]eleases/
+# Evidencias de versiones (RFC-017): no son resultados de compilación
+!docs/evidencias/release/
 
 [Dd]ebug/x64/
 [Dd]ebugPublic/x64/
