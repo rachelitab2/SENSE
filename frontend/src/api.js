@@ -29,11 +29,13 @@ export function guardarToken(token) {
 
 /** Error de la API con el mensaje listo para mostrar y los errores por campo. */
 export class ApiError extends Error {
-  constructor(status, mensaje, errores = {}) {
+  constructor(status, mensaje, errores = {}, detalle = null) {
     super(mensaje)
     this.name = 'ApiError'
     this.status = status
     this.errores = errores
+    // Cuerpo completo de la respuesta (ProblemDetails), por si trae campos propios como `errores`.
+    this.detalle = detalle
   }
 }
 
@@ -56,7 +58,7 @@ async function crearError(respuesta) {
       ? 'El servidor no está disponible. Inténtalo de nuevo en unos minutos.'
       : 'No se pudo completar la solicitud.')
 
-  return new ApiError(respuesta.status, mensaje, errores)
+  return new ApiError(respuesta.status, mensaje, errores, problema)
 }
 
 /**
@@ -66,7 +68,9 @@ async function crearError(respuesta) {
 export async function api(ruta, { metodo = 'GET', cuerpo } = {}) {
   const token = leerToken()
   const cabeceras = { Accept: 'application/json' }
-  if (cuerpo !== undefined) cabeceras['Content-Type'] = 'application/json'
+  // Un FormData (subida de archivos) lo envía el navegador con su propio Content-Type y frontera.
+  const esFormulario = cuerpo instanceof FormData
+  if (cuerpo !== undefined && !esFormulario) cabeceras['Content-Type'] = 'application/json'
   if (token) cabeceras.Authorization = `Bearer ${token}`
 
   let respuesta
@@ -74,7 +78,7 @@ export async function api(ruta, { metodo = 'GET', cuerpo } = {}) {
     respuesta = await fetch(ruta, {
       method: metodo,
       headers: cabeceras,
-      body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo),
+      body: cuerpo === undefined ? undefined : esFormulario ? cuerpo : JSON.stringify(cuerpo),
     })
   } catch {
     throw new ApiError(0, 'No hay conexión con el servidor.')

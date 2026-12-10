@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **ID** | RFC-017 |
-| **Estado** | Propuesta |
+| **Estado** | En implementación |
 | **Tipo** | Proceso · Infraestructura |
 | **Prioridad** | Alta |
 | **Tamaño estimado** | M |
@@ -13,8 +13,8 @@
 | **Revisor** | Rachel |
 | **Fecha** | 2026-12-05 |
 | **Fecha objetivo** | 2026-12-11 (tags intermedias durante la semana) |
-| **Issue de implementación** | _Por crear_ |
-| **Rama** | `feature/SENSE-XX-versionado` y luego `release/1.0.0` → `main` |
+| **Issue de implementación** | SENSE-38 (#40) |
+| **Rama** | `feature/SENSE-38-versionado` → `develop`; luego `release/1.0.0` → `main` |
 | **Depende de** | RFC-007, RFC-009; para v1.0.0, todas las RFC 005 a 016 |
 | **Línea base afectada** | BL-001 (v0.1.0) se cierra · BL-002 (v1.0.0) se establece |
 
@@ -84,6 +84,37 @@ usa este historial como registro del estado de la configuración.
 ## Reversión
 Una etiqueta publicada no se borra. Si `v1.0.0` tiene un error, se corrige y se publica `v1.0.1` con su RFC.
 
+## Notas de implementación
+### PR 1: política, historial y workflow de release
+| Punto del alcance | Resultado |
+|---|---|
+| Política de versiones | `CONTRIBUTING.md`, sección 9: SemVer, reglas de etiquetado y cómo crear una versión |
+| `CHANGELOG.md` | Formato *Keep a Changelog*; secciones `[0.1.0]` y `[0.2.0]` con la RFC y el PR de cada cambio |
+| `docs/historial-versiones.md` | Versiones publicadas y planificadas, con commit, RFC y enlace al Release |
+| BL-001 | Completada en `docs/lineas-base-001.md` con el commit `0e5a483`; se registra la regularización del procedimiento. BL-002 queda planificada |
+| `release.yml` | Con etiquetas `v*`: valida la etiqueta y extrae sus notas del CHANGELOG, reutiliza `ci.yml`, construye `sense/<servicio>:X.Y.Z` y crea el Release con `frontend-dist` |
+| Cierre de RFC-010 | Estado, PR #35 y #39, commits de merge, CI y evidencias |
+
+Decisiones tomadas durante la implementación:
+- **`ci.yml` como workflow reutilizable** (`workflow_call`): el release ejecuta exactamente las
+  mismas validaciones, sin duplicarlas.
+- **Sin publicar imágenes en GitHub Container Registry**: era opcional. Así el workflow solo
+  necesita `contents: write` en el job que crea el Release.
+- **`v0.1.0` sobre el merge del PR #11** (`0e5a483`), que contiene BL-001. Ese commit no tiene
+  `release.yml`, así que su Release se crea a mano con las notas del CHANGELOG.
+- **`v0.2.0` sobre el último commit de este trabajo** (`f82950d`), para que la etiqueta incluya
+  `release.yml` y sirva de prueba del workflow. Incluye además RFC-010 y el primer PR de RFC-015.
+
+Desviación registrada: los 5 commits del PR 1 llegaron a `develop` sin Pull Request ni
+revisión, porque la rama local seguía a `origin/develop`. El equipo decidió mantenerlos así;
+el CI de ese push ([run](https://github.com/rachelitab2/SENSE/actions/runs/48419359051)) pasó en
+verde. Las referencias a un PR que no existió se corrigieron al registrar `v0.2.0`.
+
+Resultado de `v0.2.0` (2026-12-09): [run de `release.yml`](https://github.com/rachelitab2/SENSE/actions/runs/48450999333) en verde (validación,
+imágenes y publicación, 1 min 53 s) y [Release](https://github.com/rachelitab2/SENSE/releases/tag/v0.2.0)
+creado por `github-actions` con las notas del CHANGELOG y `sense-frontend-dist-0.2.0.zip`.
+Evidencias en `docs/evidencias/release/`.
+
 ## Pruebas y criterios de aceptación
 - [ ] Existen las etiquetas `v0.1.0`, `v0.2.0`, `v0.3.0` y `v1.0.0` en GitHub.
 - [ ] Cada etiqueta tiene su GitHub Release con notas, generado por `release.yml`.
@@ -97,8 +128,8 @@ Capturas de la página de Releases, del run de `release.yml` y de las etiquetas,
 ## Trazabilidad
 | Elemento | Referencia |
 |---|---|
-| Issue | |
-| Pull Request | |
+| Issue | SENSE-38 (#40) |
+| Pull Request | Sin PR: los commits del PR 1 (`3b37028` a `f82950d`) se integraron directamente en `develop` |
 | Commit de merge | |
 | Ejecución de CI | |
 | Versión / etiqueta | v1.0.0 |
