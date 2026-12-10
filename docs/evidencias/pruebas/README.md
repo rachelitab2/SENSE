@@ -30,6 +30,43 @@ Los artefactos se conservan 7 días.
 
 ![Run en rojo: falla el job del backend](ci-fallo-provocado.png)
 
+# Evidencias de autenticación (RFC-010)
+
+## Ejecución local (2026-12-09, sobre `develop` en `2fea9d7`)
+
+| Comando | Resultado |
+|---|---|
+| `dotnet test backend/Sense.slnx` (PostgreSQL local con `SENSE_TEST_POSTGRES`) | 22 pruebas superadas, 0 fallidas |
+| `npm run lint`, `npm test` y `npm run build` (en `frontend/`) | Sin errores; 15 pruebas superadas |
+
+## Ejecución en el CI
+
+| Caso | Resultado | Run |
+|---|---|---|
+| Merge del backend (PR #35) | Todos los jobs en verde | [48371019354](https://github.com/rachelitab2/SENSE/actions/runs/48371019354) |
+| Merge del frontend (PR #39) | Todos los jobs en verde | [48379948483](https://github.com/rachelitab2/SENSE/actions/runs/48379948483) |
+
+## Prueba manual en el navegador
+
+`npm run dev` contra la API (`dotnet run`) y un PostgreSQL local con el esquema de
+`database/init`. Datos de prueba: negocio "Colmado Demo", usuaria "Ana Demo".
+
+### Registro: validación en el navegador
+
+![Formulario de registro con los errores de cada campo](RFC-010_registro-validacion.jpg)
+
+### Dashboard después del registro
+
+![Layout con el menú, el negocio y el usuario](RFC-010_dashboard-tras-registro.jpg)
+
+### Login con contraseña incorrecta
+
+![Mensaje "El correo o la contraseña no son correctos."](RFC-010_login-contrasena-incorrecta.jpg)
+
+### Vista móvil
+
+![Menú como barra superior con el botón de cerrar sesión](RFC-010_vista-movil.png)
+
 ## Productos e inventario (RFC-011)
 
 Pruebas automatizadas: 20 del backend (`ProductosTests.cs`, PostgreSQL real) y 11 del

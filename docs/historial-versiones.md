@@ -1,0 +1,47 @@
+# Historial de versiones — SENSE
+
+RFC: RFC-017 · Política de versiones: `CONTRIBUTING.md`, sección 9 · Detalle de los
+cambios: [`CHANGELOG.md`](../CHANGELOG.md)
+
+Registro de las versiones etiquetadas del proyecto. Cada fila se completa al crear la
+etiqueta y una vez generado su GitHub Release.
+
+## Versiones publicadas
+
+| Versión | Fecha | Commit | Rama | Línea base | RFC incluidas | Release |
+|---|---|---|---|---|---|---|
+| `v0.1.0` | 2026-11-28 | `0e5a483` (merge del PR #11) | `develop` | BL-001 | RFC-001 | [v0.1.0](https://github.com/rachelitab2/SENSE/releases/tag/v0.1.0) |
+| `v0.2.0` | _al etiquetar_ | _merge del PR de RFC-017 (#41)_ | `develop` | — | RFC-002 a RFC-010; RFC-015 (PR 1); RFC-017 (PR 1) | [v0.2.0](https://github.com/rachelitab2/SENSE/releases/tag/v0.2.0) |
+
+## Versiones planificadas
+
+| Versión | Contenido | Cuándo |
+|---|---|---|
+| `v0.3.0` | Funcionalidad del MVP: RFC-011 a RFC-015 | Al integrar las RFC funcionales |
+| `v1.0.0-rc.1` | Candidata con la documentación (RFC-016) | Al congelar en `release/1.0.0` (2026-12-10) |
+| `v1.0.0` | Versión final; establece BL-002 | Tras aprobar el PR `release/1.0.0` → `main` |
+
+## Notas por versión
+
+### v0.1.0
+- Se etiqueta el merge del PR #11, que integró la línea base BL-001 en `develop` el
+  2026-11-28. Ese commit forma parte de `main` desde el PR #22.
+- El commit no contiene `release.yml`, así que el workflow no se ejecuta con esta
+  etiqueta. Su GitHub Release se crea a mano con las notas de la sección `[0.1.0]` del
+  `CHANGELOG.md`.
+
+### v0.2.0
+- Primera versión publicada con `release.yml`; sirve de prueba del workflow (RFC-017,
+  plan de implementación, paso 2).
+- Además de la infraestructura (RFC-003 a RFC-009), incluye RFC-010 completa y el primer
+  PR de RFC-015 (servicio AI Agent), integrados en `develop` antes de etiquetar.
+
+## Cómo comprobar una versión
+
+```bash
+git checkout v0.2.0
+cp .env.example .env    # y definir JWT_SECRET
+docker compose up -d --build
+```
+
+Para comparar dos versiones: `git log v0.1.0..v0.2.0 --oneline` y `git diff v0.1.0 v0.2.0 --stat`.
