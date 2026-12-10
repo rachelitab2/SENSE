@@ -10,13 +10,13 @@ mediante una [RFC](RFC/Plantilla-rfc.md) y un Pull Request.
 | Campo | Valor |
 |---|---|
 | **Identificador** | BL-001 |
-| **Estado** | Establecida (regularizada por RFC-017) |
+| **Estado** | Establecida (regularizada por RFC-017); aprobación pendiente de registrar |
 | **Versión / etiqueta** | `v0.1.0` |
 | **Rama de referencia** | `develop` (el commit forma parte de `main` desde el PR #22) |
 | **Commit aprobado** | `0e5a4834b765288511dfcf0833ebc234315e6d8b` (merge del PR #11) |
-| **Fecha de establecimiento** | 2026-11-28 (integración) · etiqueta `v0.1.0` creada con RFC-017 |
+| **Fecha de establecimiento** | 2026-11-28 (integración) · etiqueta `v0.1.0` creada el 2026-12-09 |
 | **Responsable principal** | Tomás |
-| **Aprobada por** | Tomás (responsable) y Rachel (revisora de RFC-017), con la aprobación del PR #41 |
+| **Aprobada por** | _Pendiente: Rachel (revisora de RFC-017) registra su aprobación en el Issue #40_ |
 | **RFC asociada** | [RFC-001](RFC/RFC-001-inicializacion-proyecto.md) |
 | **Pull Request de integración** | [#11](https://github.com/rachelitab2/SENSE/pull/11) (`baseline` → `develop`) |
 
@@ -60,15 +60,16 @@ El procedimiento no se siguió tal como estaba previsto, y RFC-017 lo regulariza
 - No se creó la etiqueta `v0.1.0`.
 
 Para cerrarla se toma como commit aprobado el merge del PR #11 (`0e5a483`), que contiene
-todos los elementos de la tabla anterior. La aprobación queda registrada en la revisión del
-PR de RFC-017 (#41) y la etiqueta `v0.1.0` se crea sobre ese commit.
+todos los elementos de la tabla anterior. La etiqueta `v0.1.0` se creó sobre ese commit el
+2026-12-09. La aprobación iba a quedar en la revisión del PR de RFC-017, pero esos cambios
+se integraron sin PR; por eso se registra con un comentario de la revisora en el Issue #40.
 
 ### Criterios de aceptación
 - [x] Los elementos incluidos están identificados en este documento.
 - [x] La RFC-001 tiene autorización documentada (tabla de Aprobación de RFC-001).
 - [x] Este documento está incorporado al repositorio.
 - [ ] Existe un Pull Request revisado y aprobado que integra la versión inicial en `main`. _(No existió; ver Regularización.)_
-- [ ] La etiqueta `v0.1.0` apunta al commit aprobado.
+- [x] La etiqueta `v0.1.0` apunta al commit aprobado.
 - [x] Se registraron el commit exacto y los responsables de aprobación.
 - [ ] El equipo conoce el procedimiento para solicitar cambios (sección siguiente).
 

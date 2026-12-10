@@ -11,7 +11,7 @@ etiqueta y una vez generado su GitHub Release.
 | Versión | Fecha | Commit | Rama | Línea base | RFC incluidas | Release |
 |---|---|---|---|---|---|---|
 | `v0.1.0` | 2026-11-28 | `0e5a483` (merge del PR #11) | `develop` | BL-001 | RFC-001 | [v0.1.0](https://github.com/rachelitab2/SENSE/releases/tag/v0.1.0) |
-| `v0.2.0` | _al etiquetar_ | _merge del PR de RFC-017 (#41)_ | `develop` | — | RFC-002 a RFC-010; RFC-015 (PR 1); RFC-017 (PR 1) | [v0.2.0](https://github.com/rachelitab2/SENSE/releases/tag/v0.2.0) |
+| `v0.2.0` | 2026-12-09 | `f82950d` | `develop` | — | RFC-002 a RFC-010; RFC-015 (PR 1); RFC-017 (PR 1) | [v0.2.0](https://github.com/rachelitab2/SENSE/releases/tag/v0.2.0) |
 
 ## Versiones planificadas
 
@@ -29,10 +29,14 @@ etiqueta y una vez generado su GitHub Release.
 - El commit no contiene `release.yml`, así que el workflow no se ejecuta con esta
   etiqueta. Su GitHub Release se crea a mano con las notas de la sección `[0.1.0]` del
   `CHANGELOG.md`.
+- Etiqueta creada el 2026-12-09.
 
 ### v0.2.0
 - Primera versión publicada con `release.yml`; sirve de prueba del workflow (RFC-017,
-  plan de implementación, paso 2).
+  plan de implementación, paso 2). [Run](https://github.com/rachelitab2/SENSE/actions/runs/48450999333) en verde y Release creado por
+  `github-actions` con `sense-frontend-dist-0.2.0.zip`.
+- Se etiqueta `f82950d`, el último commit de RFC-017 (PR 1). Esos commits se integraron
+  directamente en `develop`, sin Pull Request (desviación registrada en RFC-017).
 - Además de la infraestructura (RFC-003 a RFC-009), incluye RFC-010 completa y el primer
   PR de RFC-015 (servicio AI Agent), integrados en `develop` antes de etiquetar.
 
