@@ -11,7 +11,10 @@ de la autenticación y del acceso a PostgreSQL.
 | `Sense.Api/Program.cs` | Arranque, autenticación JWT y registro de servicios |
 | `Sense.Api/Controllers/` | Endpoints |
 | `Sense.Api/Auth/` | Opciones y emisión del JWT, claims y modelos de autenticación |
-| `Sense.Api/Data/` | Acceso a datos con Dapper |
+| `Sense.Api/Catalogo/` | Modelos de categorías y productos (RFC-011) |
+| `Sense.Api/Ventas/` | Modelos y excepciones de ventas (RFC-012) |
+| `Sense.Api/Importacion/` | Lectura de CSV y Excel, validación y plantilla (RFC-014) |
+| `Sense.Api/Data/` | Acceso a datos con Dapper: un repositorio por módulo |
 | `Sense.Api/DatabaseConnection.cs` | Origen de datos de PostgreSQL |
 | `Sense.Api/SenseExceptionHandler.cs` | Errores de dependencias (base de datos, JWT) como `503` |
 | `Sense.Api.Tests/` | Pruebas (ver [docs/pruebas.md](../docs/pruebas.md)) |
@@ -27,18 +30,29 @@ de la autenticación y del acceso a PostgreSQL.
   En los controladores se obtiene con `User.ObtenerNegocioId()`.
 - **Contraseñas:** `PasswordHasher<T>` de ASP.NET Core Identity (PBKDF2). Nunca se guardan en texto plano.
 - **Errores:** formato `ProblemDetails` (`application/problem+json`).
+- **Ventas (RFC-012):** una transacción descuenta el inventario con `UPDATE ... WHERE cantidad >= n`, toma el
+  precio de la base de datos y guarda la venta; si un producto no alcanza, nada se guarda (`409`).
+- **Importación (RFC-014):** se valida todo el archivo antes de escribir; sin errores, se crea o actualiza por
+  `codigo` en una transacción. Librerías: CsvHelper (CSV) y ClosedXML (Excel).
 
 ## Endpoints
 
-| Método y ruta | Autenticación | Respuesta |
-|---|---|---|
-| `GET /api/health` | Pública | `200` si la API responde |
-| `GET /api/health/database` | Pública | `200` si PostgreSQL responde; `503` si no está configurado o disponible |
-| `POST /api/auth/registro` | Pública | `201` con token: crea el negocio y su usuario `propietario`. `400` datos inválidos, `409` correo en uso |
-| `POST /api/auth/login` | Pública | `200` con token. `401` si el correo o la contraseña no son correctos (mismo mensaje en ambos casos) |
-| `GET /api/auth/yo` | Token | `200` con el usuario y su negocio. `401` sin token o con un token no válido |
+La referencia completa (cuerpos, parámetros y respuestas de cada uno) está en [`docs/api.md`](../docs/api.md).
+Resumen:
 
-Cuerpos de ejemplo (ver también `Sense.Api/Sense.Api.http`):
+| Módulo | Endpoints | Autenticación |
+|---|---|---|
+| Salud | `GET /api/health`, `GET /api/health/database` | Pública |
+| Autenticación (RFC-010) | `POST /api/auth/registro`, `POST /api/auth/login` | Pública |
+| | `GET /api/auth/yo` | Token |
+| Categorías (RFC-011) | `GET`, `POST /api/categorias`; `PUT`, `DELETE /api/categorias/{id}` | Token |
+| Productos (RFC-011) | `GET`, `POST /api/productos`; `GET`, `PUT`, `DELETE /api/productos/{id}`; `PUT /api/productos/{id}/inventario` | Token |
+| Ventas (RFC-012) | `POST`, `GET /api/ventas`; `GET /api/ventas/{id}` | Token |
+| Importación (RFC-014) | `POST /api/importaciones/productos` | Token |
+| | `GET /api/importaciones/productos/plantilla` | Pública |
+| Dashboard y reportes (RFC-013) | `GET /api/dashboard/resumen`; `GET /api/reportes/ventas-por-dia` | Token |
+
+Cuerpos de ejemplo de autenticación (ver también `Sense.Api/Sense.Api.http`):
 
 ```json
 // POST /api/auth/registro
@@ -95,5 +109,5 @@ La API queda en `http://localhost:5243`.
 dotnet test Sense.slnx
 ```
 
-Las pruebas de autenticación usan un PostgreSQL real: Docker (Testcontainers) o un servidor
+Las pruebas de autenticación, productos, ventas, importación, dashboard y reportes usan un PostgreSQL real: Docker (Testcontainers) o un servidor
 indicado en `SENSE_TEST_POSTGRES`. Detalles en [docs/pruebas.md](../docs/pruebas.md).

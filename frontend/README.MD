@@ -2,9 +2,10 @@
 
 ## 1. Descripción
 
-Componente frontend de SENSE, desarrollado con React y Vite. Constituye la base de la interfaz de usuario de la plataforma.
-
-Actualmente contiene la estructura inicial del proyecto y está preparado para su ejecución local y mediante Docker.
+Interfaz web de SENSE, desarrollada con React y Vite. Incluye el registro y el inicio de sesión, la gestión de
+productos e inventario, el registro e historial de ventas y la importación de productos desde CSV y Excel.
+Se ejecuta en local con `npm run dev` o en un contenedor con Nginx. La guía de uso para el usuario final está
+en [`docs/manual-usuario.md`](../docs/manual-usuario.md).
 
 ## 2. Tecnologías
 
@@ -149,16 +150,28 @@ docker rm sense-frontend-test
 
 | Carpeta o archivo | Contenido |
 |---|---|
-| `src/api.js` | Cliente de la API: token, JSON y errores |
+| `src/api.js` | Cliente de la API: token, JSON, subida de archivos (`FormData`) y errores (`ApiError`) |
 | `src/auth/` | Sesión del usuario (`AuthProvider`, `useAuth`) |
-| `src/components/` | Layout, rutas protegidas, campos e iconos |
-| `src/pages/` | Pantallas: login, registro, dashboard y secciones |
-| `src/test/` | Utilidades compartidas de las pruebas |
+| `src/components/` | Layout, rutas protegidas, ventanas (`Modal`), formularios de producto y categorías, campos e iconos |
+| `src/pages/` | Pantallas: `Login`, `Registro`, `Inicio`, `Productos`, `NuevaVenta`, `VentasHistorial` e `Importar` |
+| `src/formato.js` | Formato de dinero, cantidades y fechas, y el cálculo del subtotal de una línea |
+| `src/test/` | Utilidades compartidas de las pruebas (`respuestaJson`, `renderizarApp`, ...) |
+| `*.test.jsx` | Pruebas de Vitest junto a cada pantalla (ver [`docs/pruebas.md`](../docs/pruebas.md)) |
+
+Rutas: `/login`, `/registro` (públicas) y `/`, `/productos`, `/ventas`, `/ventas/nueva`, `/importar` y `/asistente`
+(requieren sesión; si el token falta o expira se vuelve al inicio de sesión).
 
 ## 10. Estado actual
 
-El proyecto base de React se encuentra creado. Se han realizado pruebas de compilación, validación estática y ejecución mediante Docker.
+| Pantalla | Estado |
+|---|---|
+| Registro e inicio de sesión (RFC-010) | Integrada |
+| Productos, categorías e inventario (RFC-011) | Integrada |
+| Nueva venta e historial (RFC-012) | Integrada |
+| Importar (RFC-014) | Integrada |
+| Dashboard con indicadores (RFC-013) | Pendiente: `Inicio` muestra los accesos a los módulos; la API ya entrega los datos |
+| Asistente (RFC-015) | Pendiente: muestra «En construcción» |
 
-La imagen de producción `sense-frontend:0.2.1` fue probada mediante un contenedor independiente, verificando el funcionamiento de Nginx y la entrega de la aplicación.
-
-Con RFC-010 la plantilla inicial se sustituyó por la aplicación de SENSE: inicio de sesión, registro del negocio, layout con menú y rutas protegidas. Las secciones de productos, ventas, importación y asistente se muestran "En construcción" hasta que lleguen sus RFC (011 a 015).
+La imagen de producción `sense-frontend:0.2.1` se probó mediante un contenedor independiente, verificando
+el funcionamiento de Nginx y la entrega de la aplicación. Nginx acepta cuerpos de hasta 6 MB en `/api/`
+para la importación de archivos.
