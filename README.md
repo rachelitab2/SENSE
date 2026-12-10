@@ -17,10 +17,10 @@ usuario autenticado.
 
 - **Cuentas y negocios:** registro del negocio, inicio de sesión con JWT y aislamiento de datos entre negocios.
 - **Productos e inventario:** productos, categorías, existencias y alerta de bajo stock.
-- **Ventas:** registro e historial de transacciones.
-- **Dashboard, reportes y alertas:** indicadores del negocio y situaciones relevantes.
-- **Centro de datos:** importación de información desde archivos CSV y Excel.
-- **Asistente inteligente:** consultas en lenguaje natural sobre el negocio, con un modelo que se ejecuta de forma local.
+- **Ventas:** registro de ventas que descuenta el inventario de forma atómica e historial con filtro por fechas.
+- **Dashboard y reportes:** indicadores del negocio y ventas por día (la API está lista; la pantalla está pendiente).
+- **Centro de datos:** importación de productos desde archivos CSV y Excel, con validación previa.
+- **Asistente inteligente:** consultas en lenguaje natural sobre el negocio, con un modelo que se ejecuta de forma local (el servicio de IA está listo; falta conectarlo al backend y a la pantalla).
 
 El estado de cada módulo (propuesta, en desarrollo o integrado) está en el
 [índice de RFC](docs/RFC/README.md).
@@ -75,8 +75,11 @@ El detalle está en [`docs/arquitectura.md`](docs/arquitectura.md).
 |---|---|
 | [`docs/instalacion.md`](docs/instalacion.md) | Instalación y ejecución paso a paso |
 | [`docs/configuracion.md`](docs/configuracion.md) | Todas las variables de entorno |
+| [`docs/manual-usuario.md`](docs/manual-usuario.md) | Guía de uso con capturas de cada pantalla |
+| [`docs/api.md`](docs/api.md) | Referencia de todos los endpoints de la API |
 | [`docs/arquitectura.md`](docs/arquitectura.md) | Componentes y decisiones técnicas |
 | [`docs/modelo-datos.md`](docs/modelo-datos.md) | Modelo de datos |
+| [`docs/plantillas/`](docs/plantillas) | Plantillas CSV y Excel para importar productos |
 | [`docs/alcance-mvp.md`](docs/alcance-mvp.md) | Alcance del producto mínimo viable |
 | [`docs/docker-compose.md`](docs/docker-compose.md) | Servicios, redes y volúmenes de Docker Compose |
 | [`docs/pruebas.md`](docs/pruebas.md) | Estrategia de pruebas automatizadas |

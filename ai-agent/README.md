@@ -8,6 +8,13 @@ Servicio independiente en ASP.NET Core (.NET 10, Minimal API) encargado de consu
 - Docker y Docker Compose
 - Modelo `qwen2.5:3b` descargado en Ollama
 
+## Estado de la integración
+
+El servicio y su conexión con Ollama están terminados y probados. **Falta que el backend lo llame:** el endpoint
+`POST /api/asistente/consultas` del backend (que arma el contexto con los datos del negocio del token) y la
+pantalla del asistente. La red y la variable `AiAgent__BaseUrl` ya están configuradas en `docker-compose.yml`.
+El diseño está en [`docs/arquitectura.md`](../docs/arquitectura.md) y en el RFC-015.
+
 ## Configuración
 
 Variables de entorno principales (definidas en `.env` / `docker-compose.yml` y `appsettings.json`):

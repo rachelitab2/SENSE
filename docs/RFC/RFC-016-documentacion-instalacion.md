@@ -13,8 +13,8 @@
 | **Revisor** | Tomas|
 | **Fecha** | 2026-12-05 |
 | **Fecha objetivo** | 2026-12-11 |
-| **Issue de implementación** | _Por crear_ |
-| **Rama** | `docs/SENSE-XX-documentacion-final` → `develop` |
+| **Issue de implementación** | SENSE-37 (#37) |
+| **Rama** | `docs/SENSE-37-documentacion-final` → `develop` |
 | **Depende de** | RFC-010 a RFC-015 (se empieza en paralelo y se cierra al final) |
 | **Línea base afectada** | BL-002 (v1.0.0) |
 
@@ -78,11 +78,37 @@ Es lo primero que lee el evaluador. Permite que cualquiera instale el proyecto s
 ## Reversión
 Revertir el PR.
 
+## Notas de implementación
+| Documento | Resultado |
+|---|---|
+| `README.md` | Descripción, funcionalidades con su estado, inicio rápido en 5 comandos, tecnologías, componentes, mapa de la documentación y SCM |
+| `docs/instalacion.md` | Requisitos, instalación con Docker Compose (incluida la descarga del modelo), ejecución sin Docker y solución de problemas |
+| `docs/configuracion.md` | Las 18 variables de `.env.example`, con servicio, valor por defecto y si son obligatorias |
+| `docs/api.md` | Los 22 endpoints del backend y los 2 del servicio de IA: autenticación, categorías, productos, ventas, importación, dashboard y reportes |
+| `docs/manual-usuario.md` | Guía de uso con 9 capturas (`docs/img/manual/`): cuenta, productos, ventas, historial e importación |
+| `docs/arquitectura.md` | Estado final: componentes, estado de cada módulo, diagrama de contenedores, flujos (petición, venta, importación y asistente) y decisiones con su RFC |
+| `docs/modelo-datos.md` | Revisado contra `001_esquema.sql`: se añadieron los campos que faltaban en el diagrama y cómo usa cada módulo las tablas |
+| READMEs de componentes | `backend/`, `frontend/`, `database/` y `ai-agent/` al día |
+
+Verificación automática (script que recorre el repositorio):
+- **Enlaces:** 0 enlaces relativos rotos en `README.md`, `CONTRIBUTING.md` y `docs/`.
+- **Variables:** las 18 de `.env.example` aparecen en `docs/configuracion.md`.
+- **Endpoints:** los 22 de los controladores aparecen en `docs/api.md`.
+
+Decisiones tomadas:
+- **Se documenta el estado real.** El dashboard (RFC-013) y el asistente (RFC-015) todavía no tienen pantalla, y el
+  backend no tiene el endpoint del asistente. Los documentos lo dicen de forma explícita en vez de describir
+  pantallas inexistentes. **Cuando esas piezas se integren hay que actualizar** `docs/manual-usuario.md`,
+  `docs/api.md` (agregar `POST /api/asistente/consultas`), `docs/arquitectura.md` (tabla de estado y flujo del
+  asistente) y los README del frontend y del AI Agent.
+- **La prueba de instalación en limpio queda pendiente.** La debe hacer otra persona; la plantilla de la nota
+  está en `docs/evidencias/instalacion.md`.
+
 ## Pruebas y criterios de aceptación
 - [ ] Un integrante distinto del autor clona el repositorio en limpio y levanta la aplicación siguiendo solo `docs/instalacion.md`.
-- [ ] Todas las variables de `.env.example` aparecen en `docs/configuracion.md`.
-- [ ] Todos los endpoints del backend aparecen en `docs/api.md`.
-- [ ] No hay enlaces rotos en `README.md` ni en `docs/`.
+- [x] Todas las variables de `.env.example` aparecen en `docs/configuracion.md`.
+- [x] Todos los endpoints del backend aparecen en `docs/api.md`.
+- [x] No hay enlaces rotos en `README.md` ni en `docs/`.
 
 ## Evidencia requerida
 Nota de la prueba de instalación en limpio (quién, en qué equipo, cuánto tardó y qué problemas hubo),
@@ -91,7 +117,7 @@ en `docs/evidencias/instalacion.md`.
 ## Trazabilidad
 | Elemento | Referencia |
 |---|---|
-| Issue | |
+| Issue | SENSE-37 (#37) |
 | Pull Request | |
 | Commit de merge | |
 | Ejecución de CI | |
