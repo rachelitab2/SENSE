@@ -113,6 +113,8 @@ insuficiente sin cambios y venta con cantidad decimal (2,5 × 95,50 = 238,75).
 ## Evidencia requerida
 Capturas de una venta, del inventario antes y después, y resultados de las pruebas, en `docs/evidencias/pruebas/`.
 
+Entregadas en [`docs/evidencias/pruebas/README.md`](../evidencias/pruebas/README.md#evidencias-de-ventas-rfc-012): venta, inventario antes y después, historial y el rechazo por stock insuficiente (409). Los resultados de las pruebas automatizadas están en [`docs/pruebas.md`](../pruebas.md) y en el CI.
+
 ## Trazabilidad
 | Elemento | Referencia |
 |---|---|

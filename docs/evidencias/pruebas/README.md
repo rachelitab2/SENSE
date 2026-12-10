@@ -100,3 +100,34 @@ nuevo: se actualiza el existente y se crea el otro, sin duplicar.
 
 ![Importación completa: 1 producto nuevo y 1 por actualizar](importacion-correcta.jpg)
 
+# Evidencias de ventas (RFC-012)
+
+Prueba manual del 2026-12-09 sobre `develop` (commit `e8d9a44`), con Docker Compose y un negocio de ejemplo
+("Colmado Doña Rosa", cuenta de dominio `.test`). Existencias iniciales: Arroz 20, Aceite 12, Azúcar 30.
+
+| Paso | Resultado esperado | Resultado obtenido |
+|---|---|---|
+| Vender 2 Arroz y 1 Aceite | Total RD$630.00; el inventario baja | Venta registrada por RD$630.00; Arroz 20→18, Aceite 12→11, Azúcar sin cambios (30) |
+| Vender 15 Aceite con 11 en existencia | Se rechaza y no cambia nada | `409` «Stock insuficiente: disponibles 11, solicitadas 15»; el Aceite siguió en 11 |
+| Abrir el historial | La venta aparece con su total | 1 venta, atendida por Rosa Demo, RD$630.00 |
+
+### 1. Inventario antes
+
+![Productos con Arroz 20, Aceite 12 y Azúcar 30](RFC-012_1-inventario-antes.jpg)
+
+### 2. Venta armada
+
+![Venta de 2 Arroz y 1 Aceite por RD$630.00](RFC-012_2-venta-armada.jpg)
+
+### 3. Venta registrada
+
+![Confirmación: el inventario ya se descontó](RFC-012_3-venta-registrada.jpg)
+
+### 4. Inventario después
+
+![Productos con Arroz 18, Aceite 11 y Azúcar 30](RFC-012_4-inventario-despues.jpg)
+
+### 5. Historial
+
+![Historial con la venta de RD$630.00](RFC-012_5-historial.jpg)
+
