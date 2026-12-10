@@ -157,11 +157,11 @@ services:
 
 networks:
   sense-network:
-    name: sense-network
+    name: ${COMPOSE_PROJECT_NAME:-sense}-network
     driver: bridge
 
 volumes:
   postgres-data:
-    name: sense-postgres-data
+    name: ${COMPOSE_PROJECT_NAME:-sense}-postgres-data
   ollama-data:
-    name: sense-ollama-data
+    name: ${COMPOSE_PROJECT_NAME:-sense}-ollama-data

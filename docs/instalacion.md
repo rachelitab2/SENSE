@@ -82,10 +82,32 @@ paso al reiniciar los contenedores.
 | Salud de la base de datos | http://localhost:5000/api/health/database |
 | Salud del `ai-agent` | http://localhost:5001/health |
 
-Si cambiaste `FRONTEND_PORT`, `BACKEND_PORT` o `AI_AGENT_PORT` en `.env`, usa esos puertos.
+Si cambiaste `FRONTEND_PORT`, `BACKEND_PORT` o `AI_AGENT_PORT` en `.env`, usa esos puertos. Por ejemplo, con
+`FRONTEND_PORT=3100` la aplicación está en http://localhost:3100.
 
 En la aplicación, pulsa **Registra tu negocio** y crea tu cuenta: eso crea el negocio y su
 usuario propietario. Desde ahí puedes iniciar sesión cuando quieras.
+
+### Si ya tienes otra copia de SENSE o los puertos están ocupados
+
+Dos copias de SENSE en el mismo equipo **no pueden compartir** los puertos ni los datos. Para tener una segunda
+copia en otra carpeta:
+
+1. En su `.env`, descomenta `COMPOSE_PROJECT_NAME` y dale un nombre distinto, por ejemplo `COMPOSE_PROJECT_NAME=sense2`.
+   Así la red y los volúmenes (base de datos y modelo de IA) se llaman `sense2-...` y no se mezclan con los de la otra copia.
+2. En el mismo `.env`, cambia los puertos para que no choquen con la otra copia, por ejemplo:
+
+   ```text
+   FRONTEND_PORT=3100
+   BACKEND_PORT=5100
+   AI_AGENT_PORT=5101
+   OLLAMA_PORT=11435
+   POSTGRES_PORT=5433
+   ```
+3. Levanta con `docker compose up -d --build` y entra por el puerto que elegiste (`http://localhost:3100`).
+
+Cada copia descarga su propio modelo de IA, porque el volumen es distinto. Para borrar solo una copia, usa
+`docker compose down -v` dentro de **su** carpeta.
 
 ### Comandos útiles
 
@@ -152,7 +174,8 @@ desde la aplicación y creando productos desde la sección **Productos**.
 |---|---|---|
 | `empty compose file` o `docker-compose.yml` vacío | El archivo quedó vacío por un merge o una descarga incompleta | Restaurarlo con `git checkout -- docker-compose.yml` o volver a clonar el repositorio |
 | `Definir POSTGRES_PASSWORD en .env` o `Definir JWT_SECRET en .env` | Falta el archivo `.env` o esa variable | Ejecutar `cp .env.example .env` y definir `POSTGRES_PASSWORD` y `JWT_SECRET` |
-| `port is already allocated` o `address already in use` | Otro programa usa ese puerto | Cambiar `FRONTEND_PORT`, `BACKEND_PORT` o `POSTGRES_PORT` en `.env` y repetir `docker compose up -d` |
+| `port is already allocated` o `address already in use` | Otro programa o otra copia de SENSE usa ese puerto | Cambiar `FRONTEND_PORT`, `BACKEND_PORT`, `AI_AGENT_PORT`, `OLLAMA_PORT` o `POSTGRES_PORT` en `.env` y repetir `docker compose up -d` (ver «Si ya tienes otra copia de SENSE») |
+| Veo datos de otra copia de SENSE o `down -v` borró los datos de la otra copia | Las dos copias comparten la red y los volúmenes | Dar a cada copia su propio `COMPOSE_PROJECT_NAME` en `.env` (ver «Si ya tienes otra copia de SENSE») |
 | La base de datos no tiene las tablas | El volumen ya existía y los scripts de `database/init` solo corren la primera vez | `docker compose down -v` y luego `docker compose up -d --build` (borra los datos) |
 | `/api/health/database` responde `503` | Falta la cadena de conexión o PostgreSQL no está disponible | Revisar `POSTGRES_PASSWORD`, esperar a que `database` esté `healthy` y mirar `docker compose logs backend` |
 | El registro o el inicio de sesión responden `503` | Falta `JWT_SECRET` o tiene menos de 32 caracteres | Definir un secreto válido en `.env` y ejecutar `docker compose up -d` |
