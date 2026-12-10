@@ -6,6 +6,7 @@ import { EnConstruccion } from './pages/EnConstruccion.jsx'
 import { Inicio } from './pages/Inicio.jsx'
 import { Login } from './pages/Login.jsx'
 import { NoEncontrada } from './pages/NoEncontrada.jsx'
+import { Productos } from './pages/Productos.jsx'
 import { Registro } from './pages/Registro.jsx'
 
 function App() {
@@ -19,16 +20,7 @@ function App() {
       <Route element={<RutaProtegida />}>
         <Route element={<Layout />}>
           <Route index element={<Inicio />} />
-          <Route
-            path="productos"
-            element={
-              <EnConstruccion
-                titulo="Productos"
-                descripcion="Productos, categorías e inventario."
-                rfc="RFC-011"
-              />
-            }
-          />
+          <Route path="productos" element={<Productos />} />
           <Route
             path="ventas"
             element={

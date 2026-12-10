@@ -13,8 +13,8 @@
 | **Revisor** | Rachel |
 | **Fecha** | 2026-12-05 |
 | **Fecha objetivo** | 2026-12-09 |
-| **Issue de implementación** | _Por crear_ |
-| **Rama** | `feature/SENSE-XX-productos-inventario` → `develop` |
+| **Issue de implementación** | SENSE-36 (#36) |
+| **Rama** | `feature/SENSE-36-productos-inventario` → `develop` |
 | **Depende de** | RFC-010 |
 | **Línea base afectada** | BL-002 (v1.0.0) |
 
@@ -68,11 +68,47 @@ Ventas (RFC-012), dashboard (RFC-013), importación (RFC-014) y asistente (RFC-0
 ## Reversión
 Revertir el PR. No hay cambios de esquema.
 
+## Notas de implementación
+### Backend
+| Punto del alcance | Resultado |
+|---|---|
+| `/api/categorias` | `GET`, `POST`, `PUT /{id}` y `DELETE /{id}`. Nombre repetido en el negocio: 409. Al eliminar una categoría, sus productos quedan sin categoría |
+| `/api/productos` | `GET` (activos; `buscar` por nombre o código y `categoriaId`), `GET /{id}`, `POST`, `PUT /{id}` y `DELETE /{id}` |
+| Inventario | Al crear un producto se crea su fila en `inventarios` en la misma transacción. `PUT /api/productos/{id}/inventario` ajusta cantidad y mínimo. La respuesta incluye `bajoStock` (cantidad menor o igual al mínimo) |
+| Eliminar | Con ventas en `detalle_ventas` se marca `activo = false`; sin ventas se borra (el inventario se borra en cascada). Un producto dado de baja deja de aparecer y responde 404 |
+| Validaciones | Nombre obligatorio, precio entre 0 y 9 999 999 999,99, cantidades 0 o más: 400. Código repetido en el negocio: 409. Categoría de otro negocio: 400 |
+| Aislamiento | El `negocio_id` sale del token y toda consulta lo filtra; un producto o categoría de otro negocio responde 404 |
+| Pruebas | 20 pruebas nuevas en `Sense.Api.Tests/ProductosTests.cs` sobre PostgreSQL real |
+
+Decisiones tomadas durante la implementación:
+- **Dos clases de datos para el producto**: crear recibe cantidad inicial y mínimo; editar no
+  toca el inventario, que se ajusta en `/inventario`.
+- **La búsqueda usa `position()` y no `ILIKE`**, para que un `%` o un `_` escritos por el
+  usuario no actúen como comodines.
+- **Códigos opcionales**: varios productos sin código pueden coexistir (la restricción
+  única de la base de datos ignora los valores nulos).
+- **Reutilización por el RFC-014**: el acceso a datos está en `Data/ProductoRepository.cs`
+  para que la importación lo reutilice, como pide el análisis de riesgos.
+
+### Frontend
+| Punto del alcance | Resultado |
+|---|---|
+| Página Productos (`/productos`) | Tabla con código, categoría, precio, existencia, mínimo y estado; búsqueda con espera de 250 ms y filtro por categoría |
+| Bajo stock | Insignia «Bajo stock» y fila resaltada cuando la existencia es menor o igual al mínimo |
+| Crear y editar | Ventana con validación en el navegador y errores de la API junto a cada campo; un código repetido se muestra en el campo Código. Al editar, si cambia la cantidad o el mínimo, se llama también a `/inventario` |
+| Eliminar | Ventana de confirmación que avisa de que un producto con ventas se da de baja |
+| Categorías | Ventana para crear, renombrar y eliminar categorías |
+| Pruebas | 11 pruebas de Vitest con un servidor falso en memoria (`Productos.test.jsx`) |
+
+Verificación manual con `docker compose up -d --build database backend frontend`:
+registro de un negocio, alta de productos, categorías, aviso de bajo stock y código
+repetido (409) a través del proxy de Nginx.
+
 ## Pruebas y criterios de aceptación
-- [ ] Se crea, edita, busca y elimina un producto desde la interfaz.
-- [ ] Los productos se pueden asignar a una categoría y filtrar por ella.
-- [ ] Un producto con cantidad menor o igual a su mínimo aparece marcado.
-- [ ] Un código repetido devuelve un error claro.
+- [x] Se crea, edita, busca y elimina un producto desde la interfaz.
+- [x] Los productos se pueden asignar a una categoría y filtrar por ella.
+- [x] Un producto con cantidad menor o igual a su mínimo aparece marcado.
+- [x] Un código repetido devuelve un error claro.
 - [ ] Pruebas automatizadas de CRUD y de aislamiento en verde en el CI.
 
 ## Evidencia requerida
@@ -81,7 +117,7 @@ Capturas de la pantalla de productos y resultados de las pruebas, en `docs/evide
 ## Trazabilidad
 | Elemento | Referencia |
 |---|---|
-| Issue | |
+| Issue | SENSE-36 (#36) |
 | Pull Request | |
 | Commit de merge | |
 | Ejecución de CI | |

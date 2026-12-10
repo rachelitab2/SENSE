@@ -66,3 +66,15 @@ Los artefactos se conservan 7 días.
 ### Vista móvil
 
 ![Menú como barra superior con el botón de cerrar sesión](RFC-010_vista-movil.png)
+
+## Productos e inventario (RFC-011)
+
+Pruebas automatizadas: 20 del backend (`ProductosTests.cs`, PostgreSQL real) y 11 del
+frontend (`Productos.test.jsx`). El detalle de lo que cubren está en
+[`docs/pruebas.md`](../../pruebas.md).
+
+Verificación manual con `docker compose up -d --build database backend frontend`:
+página **Productos** con un producto en estado «Bajo stock» (existencia 2, mínimo 20)
+y otro «Disponible» (existencia 20, mínimo 5).
+
+![Página Productos con un producto en bajo stock y otro disponible](productos.png)
