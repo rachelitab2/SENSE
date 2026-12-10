@@ -4,7 +4,7 @@ import './Asistente.css'
 
 const SUGERIDAS = [
   '¿Cómo van mis ventas hoy?',
-  '¿Qué productos tienen poco inventario?',
+  '¿Hay productos bajo el stock mínimo?',
   '¿Cuáles son mis productos más vendidos?',
 ]
 

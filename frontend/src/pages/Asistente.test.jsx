@@ -62,7 +62,7 @@ describe('Asistente (RFC-015)', () => {
       respuestaJson(503, { title: 'Servicio no disponible', detail: 'El asistente de IA no está disponible.' }))
     await abrirAsistente()
 
-    fireEvent.click(screen.getByRole('button', { name: '¿Qué productos tienen poco inventario?' }))
+    fireEvent.click(screen.getByRole('button', { name: '¿Hay productos bajo el stock mínimo?' }))
 
     await screen.findByText(/no está disponible/i)
     // El indicador de "pensando" desaparece tras la respuesta.
