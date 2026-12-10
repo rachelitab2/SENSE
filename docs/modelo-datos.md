@@ -1,6 +1,6 @@
 # Modelo inicial de datos de SENSE
 
-SENSE-04 (#4) · RFC-003 · PostgreSQL · Script: [`database/init/001_esquema.sql`](../database/init/001_esquema.sql)
+SENSE-04 (#4) · RFC-003 · Revisado contra el esquema final en RFC-016 · PostgreSQL · Script: [`database/init/001_esquema.sql`](../database/init/001_esquema.sql)
 
 ## Diagrama entidad-relación
 
@@ -47,8 +47,11 @@ erDiagram
         bigint negocio_id FK
         bigint categoria_id FK
         bigint proveedor_id FK
+        varchar codigo "único por negocio"
         varchar nombre
         numeric precio_venta
+        numeric costo
+        boolean activo
     }
     inventarios {
         bigint producto_id PK,FK
@@ -70,12 +73,14 @@ erDiagram
         bigint producto_id FK
         numeric cantidad
         numeric precio_unitario
+        numeric subtotal "calculado"
     }
     gastos {
         bigint id PK
         bigint negocio_id FK
         bigint usuario_id FK
         bigint proveedor_id FK
+        varchar concepto
         numeric monto
         date fecha
     }
@@ -118,11 +123,31 @@ El diagrama muestra los atributos principales; el script SQL contiene todos.
 - Solo se guarda el hash de la contraseña.
 - `proveedores` se incluye porque el Issue pide analizarlo; es opcional en productos y gastos.
 
+## Cómo usa el modelo la API
+
+El esquema no cambió desde RFC-003: los módulos funcionales trabajan sobre las tablas existentes.
+
+| Módulo | Tablas | Detalle |
+|---|---|---|
+| Cuentas (RFC-010) | `negocios`, `usuarios` | Registrar crea el negocio y su usuario `propietario` en una transacción |
+| Productos (RFC-011) | `categorias`, `productos`, `inventarios` | Crear un producto crea también su fila de inventario. Eliminar con ventas pone `activo = false` |
+| Ventas (RFC-012) | `ventas`, `detalle_ventas`, `inventarios` | Una transacción descuenta el inventario, guarda la venta y su detalle y calcula el total |
+| Importación (RFC-014) | `categorias`, `productos`, `inventarios` | Crea o actualiza por `codigo` (único por negocio) y crea las categorías que falten |
+| Dashboard y reportes (RFC-013) | `ventas`, `productos`, `inventarios` | Solo lectura. El valor del inventario es `cantidad × costo` de los productos activos |
+
+Quedan sin uso en el MVP las tablas `proveedores` y `gastos`.
+
+## Cálculos que hace el backend
+
+- `ventas.total` lo calcula el backend: la suma de los `subtotal` de las líneas. No lo envía el cliente.
+- `detalle_ventas.subtotal` sí lo calcula la base de datos (`cantidad * precio_unitario`, redondeado a 2 decimales).
+- Descontar existencias lo hace el backend con un `UPDATE ... WHERE cantidad >= @n` dentro de la transacción de
+  la venta; además, `inventarios.cantidad` tiene una restricción `CHECK (cantidad >= 0)` como segunda barrera.
+
 ## Fuera de este modelo
 
 - Documentos del negocio: pendiente de confirmar si entran en el MVP.
-- Historial de movimientos de inventario y control de importaciones CSV/Excel.
-- La base de datos no calcula `ventas.total` ni descuenta existencias: lo hará el backend en una transacción.
+- Historial de movimientos de inventario y registro de las importaciones realizadas.
 
 ## Cómo aplicar el esquema
 
