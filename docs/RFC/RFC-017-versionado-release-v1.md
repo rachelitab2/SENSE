@@ -102,8 +102,18 @@ Decisiones tomadas durante la implementación:
   necesita `contents: write` en el job que crea el Release.
 - **`v0.1.0` sobre el merge del PR #11** (`0e5a483`), que contiene BL-001. Ese commit no tiene
   `release.yml`, así que su Release se crea a mano con las notas del CHANGELOG.
-- **`v0.2.0` sobre el merge de este PR**, para que la etiqueta incluya `release.yml` y sirva de
-  prueba del workflow. Incluye además RFC-010 y el primer PR de RFC-015, ya integrados.
+- **`v0.2.0` sobre el último commit de este trabajo** (`f82950d`), para que la etiqueta incluya
+  `release.yml` y sirva de prueba del workflow. Incluye además RFC-010 y el primer PR de RFC-015.
+
+Desviación registrada: los 5 commits del PR 1 llegaron a `develop` sin Pull Request ni
+revisión, porque la rama local seguía a `origin/develop`. El equipo decidió mantenerlos así;
+el CI de ese push ([run](https://github.com/rachelitab2/SENSE/actions/runs/48419359051)) pasó en
+verde. Las referencias a un PR que no existió se corrigieron al registrar `v0.2.0`.
+
+Resultado de `v0.2.0` (2026-12-09): [run de `release.yml`](https://github.com/rachelitab2/SENSE/actions/runs/48450999333) en verde (validación,
+imágenes y publicación, 1 min 53 s) y [Release](https://github.com/rachelitab2/SENSE/releases/tag/v0.2.0)
+creado por `github-actions` con las notas del CHANGELOG y `sense-frontend-dist-0.2.0.zip`.
+Evidencias en `docs/evidencias/release/`.
 
 ## Pruebas y criterios de aceptación
 - [ ] Existen las etiquetas `v0.1.0`, `v0.2.0`, `v0.3.0` y `v1.0.0` en GitHub.
@@ -119,7 +129,7 @@ Capturas de la página de Releases, del run de `release.yml` y de las etiquetas,
 | Elemento | Referencia |
 |---|---|
 | Issue | SENSE-38 (#40) |
-| Pull Request | #41 (PR 1) |
+| Pull Request | Sin PR: los commits del PR 1 (`3b37028` a `f82950d`) se integraron directamente en `develop` |
 | Commit de merge | |
 | Ejecución de CI | |
 | Versión / etiqueta | v1.0.0 |

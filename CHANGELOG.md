@@ -26,7 +26,7 @@ contenedores, integración continua, pruebas automatizadas, autenticación y AI 
 - Autenticación: registro del negocio, inicio de sesión con JWT y aislamiento de datos por negocio (RFC-010, #35).
 - Aplicación web: páginas de acceso, layout con menú y rutas protegidas (RFC-010, #39).
 - Servicio AI Agent con integración con Ollama y su contenedor (RFC-015, #38).
-- Política de versiones, este historial, `docs/historial-versiones.md` y el workflow `release.yml` (RFC-017, #41).
+- Política de versiones, este historial, `docs/historial-versiones.md` y el workflow `release.yml` (RFC-017, Issue #40; integrado en `develop` sin Pull Request).
 
 ### Corregido
 - Se reintegró en `develop` el workflow que se había integrado directamente en `main` (RFC-006, #23).
