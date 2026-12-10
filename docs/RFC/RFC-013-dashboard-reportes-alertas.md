@@ -92,4 +92,4 @@ Captura del dashboard con datos y de las alertas, en `docs/evidencias/pruebas/`:
 | Rol | Nombre | Decisión | Fecha |
 |---|---|---|---|
 | Solicitante | | | |
-| Revisor | Elian | _Pendiente de revisión y registro de aprobación_ | |
+| Revisor | Elian | [Aprobado](https://github.com/rachelitab2/SENSE/pull/51#pullrequestreview-6281169111) — la aprobación del PR #51 cuenta como aprobación formal del RFC | 2026-12-10 |
