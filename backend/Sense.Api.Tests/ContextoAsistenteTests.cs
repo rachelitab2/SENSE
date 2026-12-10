@@ -114,6 +114,13 @@ public sealed class ContextoAsistenteTests(ApiConBaseDeDatos fixture)
         Assert.Contains("Harina: 8 unidades vendidas", texto);
         Assert.Contains("Azúcar: 3 unidades vendidas", texto);
 
+        // Los montos se escriben como decimales planos (sin "RD$" ni separador
+        // de miles) para que el modelo los interprete correctamente.
+        Assert.Contains("Ventas de hoy: 110.00", texto);
+        Assert.DoesNotContain("RD$", texto);
+        Assert.DoesNotContain(",", texto.Split('\n')
+            .First(l => l.Contains("Ventas de hoy")).Split(':')[1]);
+
         // Aislamiento: nada del negocio B.
         Assert.DoesNotContain("Secreto Ajeno", texto);
     }

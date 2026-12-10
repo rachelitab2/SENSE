@@ -104,7 +104,7 @@ public sealed class ContextoAsistente(
     }
 
     private static string Dinero(decimal valor) =>
-        valor.ToString("C2", CultureInfo.GetCultureInfo("es-DO"));
+        valor.ToString("0.00", CultureInfo.InvariantCulture);
 
     private static string Cantidad(decimal valor) =>
         valor.ToString("0.###", CultureInfo.InvariantCulture);
