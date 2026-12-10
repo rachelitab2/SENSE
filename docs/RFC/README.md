@@ -20,10 +20,10 @@ Formato y campos: [Plantilla-rfc.md](Plantilla-rfc.md) · Convenciones: `CONTRIB
 | [RFC-008](RFC-008-pruebas-automatizadas.md) | Pruebas automatizadas | Infraestructura | M | Integrada | #29 | #30 | Pendiente |
 | [RFC-009](RFC-009-proceso-cambios-trazabilidad.md) | Proceso de cambios y trazabilidad | Proceso | S | Integrada | #26 | #27 | Pendiente |
 | [RFC-010](RFC-010-autenticacion-usuarios-negocios.md) | Autenticación, usuarios y negocios | Funcional | L | Integrada | #34 | #35, #39 | v0.2.0 |
-| [RFC-011](RFC-011-productos-inventario.md) | Productos, categorías e inventario | Funcional | L | Propuesta | #36 | | v0.3.0 |
-| [RFC-012](RFC-012-ventas.md) | Registro e historial de ventas | Funcional | M | Propuesta | #42 | | v0.3.0 |
+| [RFC-011](RFC-011-productos-inventario.md) | Productos, categorías e inventario | Funcional | L | Integrada | #36 | #41 | v0.3.0 |
+| [RFC-012](RFC-012-ventas.md) | Registro e historial de ventas | Funcional | M | Integrada | #42 | #44 | v0.3.0 |
 | [RFC-013](RFC-013-dashboard-reportes-alertas.md) | Dashboard, reportes y alertas | Funcional | M | Propuesta | | | v0.3.0 |
-| [RFC-014](RFC-014-importacion-csv-excel.md) | Importación CSV y Excel | Funcional | M | Propuesta | #45 | | v0.3.0 |
+| [RFC-014](RFC-014-importacion-csv-excel.md) | Importación CSV y Excel | Funcional | M | Integrada | #45 | #46 | v0.3.0 |
 | [RFC-015](RFC-015-asistente-ia.md) | AI Agent y asistente inteligente | Funcional | L | Propuesta | | | v0.3.0 |
 | [RFC-016](RFC-016-documentacion-instalacion.md) | Documentación técnica e instalación | Documentación | M | Propuesta | #37 | | v1.0.0 |
 | [RFC-017](RFC-017-versionado-release-v1.md) | Versionado, historial y release v1.0.0 | Proceso | M | En implementación | #40 | Sin PR (PR 1 integrado directamente) | v1.0.0 |

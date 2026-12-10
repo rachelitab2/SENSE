@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **ID** | RFC-012 |
-| **Estado** | Propuesta |
+| **Estado** | Implementada e integrada |
 | **Tipo** | Funcional |
 | **Prioridad** | Alta |
 | **Tamaño estimado** | M |
@@ -108,7 +108,7 @@ insuficiente sin cambios y venta con cantidad decimal (2,5 × 95,50 = 238,75).
 - [x] Se registra una venta de varios productos y el inventario baja en la cantidad vendida.
 - [x] Una venta sin stock suficiente se rechaza y no cambia nada en la base de datos.
 - [x] El historial filtra por fechas y muestra el detalle.
-- [ ] Pruebas automatizadas en verde en el CI.
+- [x] Pruebas automatizadas en verde en el CI.
 
 ## Evidencia requerida
 Capturas de una venta, del inventario antes y después, y resultados de las pruebas, en `docs/evidencias/pruebas/`.
@@ -117,13 +117,13 @@ Capturas de una venta, del inventario antes y después, y resultados de las prue
 | Elemento | Referencia |
 |---|---|
 | Issue | SENSE-42 (#42) |
-| Pull Request | |
-| Commit de merge | |
-| Ejecución de CI | |
-| Versión / etiqueta | |
+| Pull Request | #44 |
+| Commit de merge | `13dcfe4e5d17df0b9571a33ccc1b48d6e90ecdb5` |
+| Ejecución de CI | Comprobaciones aprobadas en el PR #44; [run en `develop`](https://github.com/rachelitab2/SENSE/actions/runs/48458149946) en verde |
+| Versión / etiqueta | `v0.3.0` (planificada en RFC-017) |
 
 ## Aprobación
 | Rol | Nombre | Decisión | Fecha |
 |---|---|---|---|
 | Solicitante | | | |
-| Revisor | | | |
+| Revisor | Tomás | Aprobó el [PR #44](https://github.com/rachelitab2/SENSE/pull/44#pullrequestreview-6272653908) | 2026-12-10 |
