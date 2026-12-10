@@ -23,8 +23,11 @@ export function RutaProtegida() {
 }
 
 /** Login y registro: si ya hay sesión, lleva al dashboard. */
+
+/** Login y registro: si ya hay sesión, lleva a la ruta solicitada o al dashboard. */
 export function SoloInvitados() {
   const { estado, usuario } = useAuth()
+  const ubicacion = useLocation()
 
   if (estado === 'verificando') {
     return (
@@ -34,5 +37,8 @@ export function SoloInvitados() {
     )
   }
 
-  return usuario ? <Navigate to="/" replace /> : <Outlet />
+  return usuario
+    ? <Navigate to={ubicacion.state?.desde ?? '/'} replace />
+    : <Outlet />
 }
+

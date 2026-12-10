@@ -64,7 +64,7 @@ body {
 
 /* Marco central con bordes laterales, como en la plantilla. */
 #root {
-  width: 1126px;
+  width: 100%;
   max-width: 100%;
   margin: 0 auto;
   border-inline: 1px solid var(--border);

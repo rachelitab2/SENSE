@@ -22,6 +22,8 @@ public sealed class ReportesTests(ApiConBaseDeDatos fixture) : IClassFixture<Api
         Assert.Equal(HttpStatusCode.Unauthorized, respuesta.StatusCode);
     }
 
+    
+
     [Fact]
     public async Task VentasPorDia_ConDatos_IncluyeDiasSinVentasYAislaNegocios()
     {
@@ -107,6 +109,143 @@ public sealed class ReportesTests(ApiConBaseDeDatos fixture) : IClassFixture<Api
 
         Assert.Equal(HttpStatusCode.BadRequest, respuesta.StatusCode);
     }
+
+
+    [Fact]
+    public async Task ProductosMasVendidos_OrdenaDescendente_AplicaLimiteYAislaNegocios()
+    {
+        var authA = await RegistrarNegocioAsync(
+            "Top A", "top-a@sense.test");
+        var authB = await RegistrarNegocioAsync(
+            "Top B", "top-b@sense.test");
+
+        await using var conexion = new NpgsqlConnection(fixture.ConnectionString);
+        await conexion.OpenAsync();
+
+        var negocioA = await conexion.ExecuteScalarAsync<long>(
+            "SELECT negocio_id FROM usuarios WHERE id = @id;",
+            new { id = authA.Usuario.Id });
+        var negocioB = await conexion.ExecuteScalarAsync<long>(
+            "SELECT negocio_id FROM usuarios WHERE id = @id;",
+            new { id = authB.Usuario.Id });
+
+        // Seis productos con cantidades vendidas distintas; el sexto queda fuera del límite 5.
+        // Cantidades: P1=10 (6+4 en dos ventas), P2=9, P3=8, P4=7, P5=6, P6=5.
+        var productos = new List<(long Id, string Nombre)>();
+        for (var i = 1; i <= 6; i++)
+        {
+            var id = await CrearProductoAsync(conexion, negocioA, $"Producto {i}");
+            productos.Add((id, $"Producto {i}"));
+        }
+
+        var fecha = new DateOnly(2025, 1, 15);
+        // Producto 1 vende en dos ventas: 6 + 4 = 10 unidades (prueba la suma).
+        await InsertarVentaConDetalleAsync(conexion, negocioA, authA.Usuario.Id, fecha, productos[0].Id, 6m);
+        await InsertarVentaConDetalleAsync(conexion, negocioA, authA.Usuario.Id, fecha, productos[0].Id, 4m);
+        for (var i = 1; i < 6; i++)
+        {
+            await InsertarVentaConDetalleAsync(conexion, negocioA, authA.Usuario.Id, fecha, productos[i].Id, 10m - i);
+        }
+
+        // Venta de otro negocio con cantidad enorme: no debe aparecer.
+        var productoB = await CrearProductoAsync(conexion, negocioB, "Ajeno");
+        await InsertarVentaConDetalleAsync(conexion, negocioB, authB.Usuario.Id, fecha, productoB, 999m);
+
+        using var req = new HttpRequestMessage(
+            HttpMethod.Get,
+            "/api/reportes/productos-mas-vendidos?desde=2025-01-01&hasta=2025-01-31&limite=5");
+        req.Headers.Authorization =
+            new AuthenticationHeaderValue("Bearer", authA.Token);
+
+        var respuesta = await _cliente.SendAsync(req);
+
+        Assert.Equal(HttpStatusCode.OK, respuesta.StatusCode);
+        var top = await respuesta.Content.ReadFromJsonAsync<List<ProductoMasVendidoResponse>>();
+        Assert.NotNull(top);
+        Assert.Equal(5, top.Count);
+
+        // Orden descendente exacto: P1(10), P2(9), P3(8), P4(7), P5(6).
+        for (var i = 0; i < top.Count; i++)
+        {
+            Assert.Equal(productos[i].Id, top[i].ProductoId);
+            Assert.Equal(productos[i].Nombre, top[i].Nombre);
+        }
+        Assert.Equal(10m, top[0].CantidadVendida);
+        // El sexto producto (5 unidades) quedó fuera por el límite.
+        Assert.DoesNotContain(top, p => p.ProductoId == productos[5].Id);
+    }
+
+    [Theory]
+    [InlineData("limite=0")]
+    [InlineData("limite=-3")]
+    public async Task ProductosMasVendidos_ConLimiteInvalido_Devuelve400(string parametro)
+    {
+        var auth = await RegistrarNegocioAsync(
+            "Top inválido", $"top-invalidos-{Guid.NewGuid():N}@sense.test");
+
+        using var req = new HttpRequestMessage(
+            HttpMethod.Get,
+            $"/api/reportes/productos-mas-vendidos?desde=2025-01-01&hasta=2025-01-31&{parametro}");
+        req.Headers.Authorization =
+            new AuthenticationHeaderValue("Bearer", auth.Token);
+
+        var respuesta = await _cliente.SendAsync(req);
+
+        Assert.Equal(HttpStatusCode.BadRequest, respuesta.StatusCode);
+    }
+
+
+private async Task<long> CrearProductoAsync(
+    NpgsqlConnection conexion,
+    long negocioId,
+    string nombre)
+{
+    return await conexion.ExecuteScalarAsync<long>(
+        """
+        INSERT INTO productos (negocio_id, nombre, precio_venta)
+        VALUES (@negocioId, @nombre, 10.00)
+        RETURNING id;
+        """,
+        new { negocioId, nombre });
+}
+
+private async Task InsertarVentaConDetalleAsync(
+    NpgsqlConnection conexion,
+    long negocioId,
+    long usuarioId,
+    DateOnly fecha,
+    long productoId,
+    decimal cantidad)
+{
+    var ventaId = await conexion.ExecuteScalarAsync<long>(
+        """
+        INSERT INTO ventas (negocio_id, usuario_id, fecha, total)
+        VALUES (
+            @negocioId,
+            @usuarioId,
+            (@fecha::date::timestamp AT TIME ZONE 'America/Santo_Domingo'),
+            @total
+        )
+        RETURNING id;
+        """,
+        new
+        {
+            negocioId,
+            usuarioId,
+            fecha,
+            total = cantidad * 10m
+        });
+
+    await conexion.ExecuteAsync(
+        """
+        INSERT INTO detalle_ventas
+            (negocio_id, venta_id, producto_id, cantidad, precio_unitario)
+        VALUES
+            (@negocioId, @ventaId, @productoId, @cantidad, 10.00);
+        """,
+        new { negocioId, ventaId, productoId, cantidad });
+}
+
 
     private async Task InsertarVentaAsync(
         NpgsqlConnection conexion,
