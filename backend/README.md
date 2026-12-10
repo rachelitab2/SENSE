@@ -50,7 +50,7 @@ Resumen:
 | Ventas (RFC-012) | `POST`, `GET /api/ventas`; `GET /api/ventas/{id}` | Token |
 | Importación (RFC-014) | `POST /api/importaciones/productos` | Token |
 | | `GET /api/importaciones/productos/plantilla` | Pública |
-| Dashboard y reportes (RFC-013) | `GET /api/dashboard/resumen`; `GET /api/reportes/ventas-por-dia` | Token |
+| Dashboard, reportes y alertas (RFC-013) | `GET /api/dashboard/resumen`; `GET /api/reportes/ventas-por-dia`; `GET /api/reportes/productos-mas-vendidos`; `GET /api/alertas/bajo-inventario` | Token |
 
 Cuerpos de ejemplo de autenticación (ver también `Sense.Api/Sense.Api.http`):
 
@@ -109,5 +109,5 @@ La API queda en `http://localhost:5243`.
 dotnet test Sense.slnx
 ```
 
-Las pruebas de autenticación, productos, ventas, importación, dashboard y reportes usan un PostgreSQL real: Docker (Testcontainers) o un servidor
+Las pruebas de autenticación, productos, ventas, importación, dashboard, reportes y alertas usan un PostgreSQL real: Docker (Testcontainers) o un servidor
 indicado en `SENSE_TEST_POSTGRES`. Detalles en [docs/pruebas.md](../docs/pruebas.md).

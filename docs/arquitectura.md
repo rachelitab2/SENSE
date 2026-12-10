@@ -16,7 +16,7 @@ todas las consultas.
 | Componente | Carpeta | Tecnología | Responsabilidad |
 |---|---|---|---|
 | Frontend | [`frontend/`](../frontend/README.MD) | React 19, Vite 8, React Router 7; Nginx en el contenedor | Interfaz web. Sirve la aplicación y reenvía `/api/` al backend |
-| Backend | [`backend/`](../backend/README.md) | C#, ASP.NET Core Web API (.NET 10), Dapper y Npgsql | Autenticación, productos, inventario, ventas, importación, dashboard y reportes |
+| Backend | [`backend/`](../backend/README.md) | C#, ASP.NET Core Web API (.NET 10), Dapper y Npgsql | Autenticación, productos, inventario, ventas, importación, dashboard, reportes y alertas |
 | AI Agent | [`ai-agent/`](../ai-agent/README.md) | C#, ASP.NET Core Minimal API (.NET 10) | Recibe una pregunta con su contexto y consulta al modelo |
 | Ollama | imagen `ollama/ollama` | Ollama con el modelo `qwen2.5:3b` | Ejecuta el modelo de lenguaje de forma local |
 | Base de datos | [`database/`](../database/README.md) | PostgreSQL 17 | Almacenamiento persistente. Esquema en [`modelo-datos.md`](modelo-datos.md) |
@@ -29,7 +29,7 @@ todas las consultas.
 | Productos, categorías e inventario (RFC-011) | Integrado | Integrado |
 | Ventas (RFC-012) | Integrado | Integrado |
 | Importación CSV y Excel (RFC-014) | Integrado | Integrado |
-| Dashboard y reportes (RFC-013) | Integrado | Pendiente: la página de inicio muestra los accesos a los módulos |
+| Dashboard, reportes y alertas (RFC-013) | Integrado | Integrado (falta el contador de alertas junto al menú) |
 | Asistente (RFC-015) | AI Agent y Ollama integrados; **falta el endpoint del backend** que arma el contexto | Pendiente: la opción del menú muestra «En construcción» |
 
 El índice completo y actualizado de RFC está en [`RFC/README.md`](RFC/README.md).
