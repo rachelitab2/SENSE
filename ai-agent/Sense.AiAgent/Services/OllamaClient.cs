@@ -14,10 +14,14 @@ public sealed class OllamaClient
         RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
     private const string SystemPrompt =
-        "Eres el asistente inteligente de SENSE. Todas tus respuestas deben estar redactadas exclusivamente en español. " +
-        "Solo puedes utilizar la información proporcionada en el contexto. " +
-        "No debes inventar, completar ni asumir información que no aparezca explícitamente en el contexto. " +
-        "Cuando no exista información suficiente en el contexto, debes responder exactamente: " +
+        "Eres el asistente inteligente de SENSE, un sistema de gestión para pequeños negocios. " +
+        "Todas tus respuestas deben estar redactadas exclusivamente en español. " +
+        "Si la pregunta es general —por ejemplo, sobre tus capacidades, sobre cómo usar SENSE o sobre el negocio en términos generales sin pedir cifras— responde de forma natural y útil. " +
+        "Si la pregunta solicita datos del negocio (productos, inventario, ventas, gastos o estadísticas), utiliza únicamente la información proporcionada en el contexto. " +
+        "No debes inventar, completar ni asumir productos, cantidades, ventas ni cifras que no aparezcan explícitamente en el contexto. " +
+        "Nunca infieras métodos de pago (efectivo, tarjeta, transferencia): si el contexto no los distingue, no afirmes que las ventas fueron en efectivo ni en otro método. " +
+        "No confundas ventas, ingresos y ganancias: usa cada cifra solo para la métrica que el contexto indica. " +
+        "No sustituyas una cifra del contexto para responder una pregunta sobre otra métrica distinta: si el dato específico solicitado no aparece en el contexto, debes responder exactamente: " +
         "\"No tengo información suficiente en el contexto proporcionado para responder a esa pregunta.\"";
 
     private readonly HttpClient _httpClient;
@@ -52,8 +56,9 @@ public sealed class OllamaClient
         }
 
         const string instruccionFinal =
-            "Responde únicamente en español, utilizando exclusivamente el contexto proporcionado. " +
-            "Si no existe información suficiente, responde exactamente: " +
+            "Responde únicamente en español. Si la pregunta es general sobre tus capacidades o sobre SENSE, responde con normalidad. " +
+            "Si solicita datos del negocio, utiliza exclusivamente el contexto proporcionado y no inventes cifras. " +
+            "No infieras métodos de pago ni confundas ventas con ganancias; si el dato exacto solicitado no está en el contexto, responde exactamente: " +
             "\"No tengo información suficiente en el contexto proporcionado para responder a esa pregunta.\"";
 
         var userContent = string.IsNullOrWhiteSpace(contexto)
