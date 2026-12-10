@@ -67,3 +67,9 @@
     padding-left: 0;
   }
 }
+
+/* El botón sin acción disponible debe verse apagado, no solo un poco más claro. */
+.importar-seccion .boton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

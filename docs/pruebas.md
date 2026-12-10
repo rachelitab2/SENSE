@@ -1,6 +1,6 @@
 # Pruebas automatizadas — SENSE
 
-RFC: RFC-008 · Pruebas de autenticación: RFC-010 · Pruebas de productos: RFC-011
+RFC: RFC-008 · Pruebas de autenticación: RFC-010 · Pruebas de productos: RFC-011 · Pruebas de importación: RFC-014
 
 ## Estrategia
 
@@ -48,6 +48,19 @@ Las pruebas de salud y de configuración no necesitan PostgreSQL. Las de autenti
 | Búsqueda | Por nombre o código, sin distinguir mayúsculas; un `%` no actúa como comodín |
 | Ajustar inventario | Cambia cantidad y mínimo; `bajoStock` si la cantidad es menor o igual al mínimo; cantidad negativa: 400 |
 | Aislamiento de productos y categorías | El negocio B no los ve, edita, ajusta ni elimina (404) y los del negocio A quedan intactos |
+| Importar la plantilla CSV | Crea los 3 productos de ejemplo con su categoría, precios e inventario |
+| Importar la plantilla Excel | Mismo resultado que el CSV |
+| Archivo con errores | 400 con la lista (fila, columna, mensaje); no se crean productos ni categorías |
+| `?validar=true` | 200 con el resumen y los errores; no escribe nada |
+| Columnas requeridas faltantes y códigos repetidos | Se reportan con su fila (1 para el encabezado) |
+| Números inválidos (coma decimal, miles, demasiados decimales, fuera de rango) | Error con un mensaje que explica el formato correcto |
+| Archivo de más de 5 MB, extensión no admitida, `.xlsx` dañado, vacío o ausente | 413 / 400, nunca 500 |
+| CSV con `;` y BOM, Excel con fórmulas y filas en blanco | Se leen bien |
+| Reimportar | Actualiza por código sin duplicar; una celda vacía conserva el valor actual; un producto dado de baja se reactiva |
+| Categorías al importar | Se reutilizan sin distinguir mayúsculas; solo se crean las que faltan |
+| Importar sin token | 401 |
+| Aislamiento de importaciones | El mismo código en dos negocios no se mezcla |
+| Frontend: importar | Plantillas, botones deshabilitados sin archivo, validar y luego importar, tabla de errores, error de formato, cambio de archivo y límite de 200 errores |
 | Frontend: página Productos | Lista y marca el bajo stock, busca y filtra, crea, valida, muestra el código repetido, edita con inventario, confirma antes de eliminar y gestiona categorías |
 | Sin base de datos | Login 503 |
 | Frontend: ruta protegida sin sesión | Redirige a la página de inicio de sesión |

@@ -78,3 +78,25 @@ página **Productos** con un producto en estado «Bajo stock» (existencia 2, m�
 y otro «Disponible» (existencia 20, mínimo 5).
 
 ![Página Productos con un producto en bajo stock y otro disponible](productos.png)
+
+## Importación desde CSV y Excel (RFC-014)
+
+Pruebas automatizadas: 28 del backend (`ImportacionTests.cs`, PostgreSQL real) y 9 del
+frontend (`Importar.test.jsx`). El detalle está en [`docs/pruebas.md`](../../pruebas.md).
+
+Verificación manual con `docker compose up -d --build database backend frontend`.
+
+### Archivo con errores: no se guarda nada
+
+Un CSV con el nombre vacío (fila 3), un precio con coma decimal (fila 4) y un código repetido
+(fila 5). Cada error indica su fila, su columna y cómo corregirlo.
+
+![Validación con tres errores](importacion-errores.jpg)
+
+### Importación correcta
+
+Importar un archivo con un producto existente (`ARR-001`, con nuevo precio y cantidad) y uno
+nuevo: se actualiza el existente y se crea el otro, sin duplicar.
+
+![Importación completa: 1 producto nuevo y 1 por actualizar](importacion-correcta.jpg)
+
