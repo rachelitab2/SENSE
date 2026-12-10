@@ -20,7 +20,7 @@ usuario autenticado.
 - **Ventas:** registro de ventas que descuenta el inventario de forma atómica e historial con filtro por fechas.
 - **Dashboard, reportes y alertas:** indicadores del negocio, gráfico de ventas de los últimos 30 días, productos más vendidos y alertas de bajo inventario.
 - **Centro de datos:** importación de productos desde archivos CSV y Excel, con validación previa.
-- **Asistente inteligente:** consultas en lenguaje natural sobre el negocio, con un modelo que se ejecuta de forma local (el servicio de IA está listo; falta conectarlo al backend y a la pantalla).
+- **Asistente inteligente:** consultas en lenguaje natural sobre el negocio, con un modelo que se ejecuta de forma local (pantalla **Asistente**; requiere descargar el modelo una vez).
 
 El estado de cada módulo (propuesta, en desarrollo o integrado) está en el
 [índice de RFC](docs/RFC/README.md).

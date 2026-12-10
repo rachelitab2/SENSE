@@ -38,6 +38,7 @@ Códigos de respuesta comunes:
 | [Ventas](#ventas) | `POST`, `GET /api/ventas`; `GET /api/ventas/{id}` |
 | [Importación](#importación) | `POST /api/importaciones/productos`; `GET /api/importaciones/productos/plantilla` |
 | [Dashboard, reportes y alertas](#dashboard-reportes-y-alertas) | `GET /api/dashboard/resumen`; `GET /api/reportes/ventas-por-dia`; `GET /api/reportes/productos-mas-vendidos`; `GET /api/alertas/bajo-inventario` |
+| [Asistente](#asistente) | `POST /api/asistente/consultas` |
 | [Servicio de IA](#servicio-de-ia) | `GET /health`, `POST /api/consultas` (servicio aparte) |
 
 ---
@@ -321,10 +322,38 @@ Los productos **activos** cuya existencia es igual o menor que su stock mínimo,
 lista de objetos `Producto` (los mismos de `GET /api/productos`, con `cantidad` y `stockMinimo`); `200` con `[]`
 si no hay ninguno. Un producto sale de la lista en cuanto se repone por encima de su mínimo.
 
+## Asistente
+
+RFC-015. Pregunta en lenguaje natural sobre el negocio. El backend arma el contexto **solo con los datos del negocio
+del token** (resumen del dashboard, ventas de los últimos 30 días, productos bajo el mínimo y más vendidos) y se lo
+envía al [servicio de IA](#servicio-de-ia); el modelo responde únicamente con ese contexto.
+
+### `POST /api/asistente/consultas`
+
+```json
+{ "pregunta": "¿Qué productos tienen poco inventario?" }
+```
+
+| Campo | Regla |
+|---|---|
+| `pregunta` | Obligatoria, de 1 a 1000 caracteres |
+
+Respuestas:
+
+| Código | Cuándo |
+|---|---|
+| `200` | `{ "respuesta": "..." }`, en español. Si el contexto no tiene la información, el modelo lo dice en vez de inventarla |
+| `400` | Pregunta vacía o de más de 1000 caracteres |
+| `401` | Falta el token |
+| `503` | El servicio de IA no está configurado (`AiAgent__BaseUrl`), no responde o tardó más de `AiAgent__TimeoutSegundos` (120 por defecto) |
+
+La primera respuesta puede tardar, porque Ollama carga el modelo en memoria. El modelo debe estar descargado
+(`ollama pull qwen2.5:3b`; ver [`instalacion.md`](instalacion.md)).
+
 ## Servicio de IA
 
 RFC-015. Servicio independiente (`ai-agent`, puerto `5001`) que consulta al modelo de Ollama. No usa el token
-de SENSE: está pensado para que lo llame el backend, que es quien arma el contexto del negocio.
+de SENSE: lo llama el backend desde `POST /api/asistente/consultas`, que es quien arma el contexto del negocio.
 
 | Método y ruta | Cuerpo | Respuesta |
 |---|---|---|

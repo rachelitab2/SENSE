@@ -30,7 +30,7 @@ todas las consultas.
 | Ventas (RFC-012) | Integrado | Integrado |
 | Importación CSV y Excel (RFC-014) | Integrado | Integrado |
 | Dashboard, reportes y alertas (RFC-013) | Integrado | Integrado (falta el contador de alertas junto al menú) |
-| Asistente (RFC-015) | AI Agent y Ollama integrados; **falta el endpoint del backend** que arma el contexto | Pendiente: la opción del menú muestra «En construcción» |
+| Asistente (RFC-015) | Integrado: el backend arma el contexto y llama al AI Agent; Ollama ejecuta el modelo | Integrado |
 
 El índice completo y actualizado de RFC está en [`RFC/README.md`](RFC/README.md).
 
@@ -49,13 +49,12 @@ flowchart LR
 
         frontend -->|"/api/ (proxy)"| backend
         backend -->|"Npgsql + Dapper"| database
-        backend -.->|"AiAgent__BaseUrl<br/>(pendiente: RFC-015)"| aiagent
+        backend -->|"AiAgent__BaseUrl"| aiagent
         aiagent -->|"POST /api/chat"| ollama
     end
 ```
 
-La línea punteada es la parte que falta: la red y la variable `AiAgent__BaseUrl` ya están configuradas, pero el
-backend todavía no tiene el endpoint que llama al AI Agent.
+Las flechas indican quién llama a quién: el frontend solo habla con el backend, y solo el backend habla con el AI Agent.
 
 | Contenedor | Puerto en tu equipo | Variable | Volumen |
 |---|---|---|---|
@@ -121,7 +120,7 @@ flowchart LR
     modo -->|No| guardar[Crea o actualiza por código<br/>en una transacción]
 ```
 
-### Consulta al asistente (diseño)
+### Consulta al asistente
 
 Según [RFC-015](RFC/RFC-015-asistente-ia.md), el backend arma el contexto con los datos del negocio del token y
 lo envía al AI Agent. El AI Agent **no** accede a la base de datos ni al backend:
@@ -145,7 +144,7 @@ sequenceDiagram
     F-->>U: Se muestra en la conversación
 ```
 
-El AI Agent y Ollama ya funcionan. El endpoint del backend y la pantalla son lo que falta.
+Si el AI Agent no está configurado, no responde o tarda más de `AiAgent__TimeoutSegundos` (120 s), el backend responde `503` y la pantalla muestra el error en la conversación.
 
 ## 5. Incorporación de información
 
