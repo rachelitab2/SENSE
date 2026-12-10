@@ -50,10 +50,10 @@ frontend ──(navegador)──> backend ──> database   (espera a que esté
 
 ## 2. Redes y persistencia
 
-- **Red:** `sense-network` (bridge). Todos los servicios se comunican por su
+- **Red:** `sense-network` (bridge; el prefijo `sense` cambia con `COMPOSE_PROJECT_NAME`). Todos los servicios se comunican por su
   nombre de servicio (`database`, `ollama`, `ai-agent`, `backend`).
 - **Volúmenes:**
-  - `sense-postgres-data` → `/var/lib/postgresql/data` (datos de PostgreSQL).
+  - `sense-postgres-data` (con otro `COMPOSE_PROJECT_NAME`, `<nombre>-postgres-data`) → `/var/lib/postgresql/data` (datos de PostgreSQL).
   - `sense-ollama-data` → `/root/.ollama` (modelos descargados; evita volver a
     descargarlos al recrear el contenedor).
 - **Inicialización de la base de datos:** `./database/init` se monta en

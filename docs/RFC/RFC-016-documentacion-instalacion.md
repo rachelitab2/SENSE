@@ -101,8 +101,12 @@ Decisiones tomadas:
   pantallas inexistentes. **Cuando esas piezas se integren hay que actualizar** `docs/manual-usuario.md`,
   `docs/api.md` (agregar `POST /api/asistente/consultas`), `docs/arquitectura.md` (tabla de estado y flujo del
   asistente) y los README del frontend y del AI Agent.
-- **La prueba de instalación en limpio queda pendiente.** La debe hacer otra persona; la plantilla de la nota
-  está en `docs/evidencias/instalacion.md`.
+- **Prueba de instalación en limpio: realizada con asistencia (Rachel, 2026-12-10).** Funcionaron los cinco servicios,
+  la descarga del modelo, el registro, una venta y la importación, pero la prueba recibió ayuda, por lo que **no cuenta
+  como la validación independiente** que exige el RFC. Dejó dos hallazgos, ya corregidos: nombres fijos de red y
+  volúmenes en Compose (ahora `COMPOSE_PROJECT_NAME`) y la guía para cambiar puertos y tener dos copias. Detalle en
+  `docs/evidencias/instalacion.md`. **Pendiente:** que una persona distinta del autor y de Rachel siga solo
+  `docs/instalacion.md`, sin ayuda, con estas correcciones ya integradas.
 
 ## Pruebas y criterios de aceptación
 - [ ] Un integrante distinto del autor clona el repositorio en limpio y levanta la aplicación siguiendo solo `docs/instalacion.md`.

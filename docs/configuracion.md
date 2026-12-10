@@ -49,6 +49,12 @@ No se escriben en `.env`: las arma `docker-compose.yml` a partir de las anterior
 | ai-agent | `Ollama__TimeoutSegundos` | Valor de `OLLAMA_TIMEOUT_SEGUNDOS` |
 | backend, ai-agent | `ASPNETCORE_HTTP_PORTS` | `8080` |
 
+### Varias copias en el mismo equipo
+
+| Variable | Valor por defecto | Para qué sirve |
+|---|---|---|
+| `COMPOSE_PROJECT_NAME` | `sense` (si no se define) | Nombre del proyecto de Compose. Da nombre a la red (`<nombre>-network`) y a los volúmenes (`<nombre>-postgres-data`, `<nombre>-ollama-data`). Ponle uno distinto a cada copia para que no compartan datos. Está comentada en `.env.example` |
+
 ## 3. Puertos del equipo
 
 | Servicio | Puerto interno | Se publica en | Accesible desde |
