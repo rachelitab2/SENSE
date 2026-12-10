@@ -16,7 +16,7 @@ SENSE te ayuda a llevar tus productos, tu inventario y tus ventas en un solo lug
 4. [Registrar una venta](#4-registrar-una-venta)
 5. [Historial de ventas](#5-historial-de-ventas)
 6. [Importar productos desde un archivo](#6-importar-productos-desde-un-archivo)
-7. [Lo que todavía no tiene pantalla](#7-lo-que-todavía-no-tiene-pantalla)
+7. [El asistente](#7-el-asistente)
 8. [Problemas frecuentes](#8-problemas-frecuentes)
 
 ## 1. Crear tu cuenta y entrar
@@ -53,7 +53,7 @@ A la izquierda está el menú, con el nombre de tu negocio y tu usuario:
 | **Productos** | Tus productos, categorías y existencias |
 | **Ventas** | Registrar ventas y ver el historial |
 | **Importar** | Cargar productos desde un archivo CSV o Excel |
-| **Asistente** | Consultas sobre tu negocio con inteligencia artificial (ver [sección 7](#7-lo-que-todavía-no-tiene-pantalla)) |
+| **Asistente** | Consultas sobre tu negocio con inteligencia artificial (ver [sección 7](#7-el-asistente)) |
 
 En un teléfono el menú pasa a una barra superior.
 
@@ -207,21 +207,35 @@ pulsa **Importar**.
 > **Consejo:** para cambiar precios o existencias de muchos productos a la vez, exporta tu lista a una hoja,
 > cambia los valores, guárdala con las columnas de la plantilla e impórtala.
 
-## 7. Lo que todavía no tiene pantalla
+## 7. El asistente
 
-Para evitar confusiones, esta parte de SENSE existe a medias en esta versión:
+La opción **Asistente** del menú te permite preguntar sobre tu negocio con tus propias palabras. El asistente
+responde usando solo los datos de **tu** negocio: el resumen de ventas, las ventas de los últimos 30 días,
+los productos con poco inventario y los más vendidos.
 
-| Parte | Estado |
-|---|---|
-| **Asistente** | El servicio de inteligencia artificial está instalado y funciona por separado, pero la opción **Asistente** del menú todavía muestra «En construcción» |
+1. Entra a **Asistente**.
+2. Elige una pregunta sugerida o escribe la tuya (hasta 1000 caracteres) y pulsa **Preguntar**.
+3. Espera mientras aparece «Pensando…». La primera respuesta puede tardar más porque el modelo se está cargando.
+4. La respuesta aparece en la conversación. Puedes seguir preguntando.
 
-Cuando esa pantalla se integre, este manual se completará con ella. Tampoco existe todavía el contador de alertas junto al menú: las alertas se ven en el Dashboard.
+Ejemplos: «¿Cómo van mis ventas hoy?», «¿Qué productos tienen poco inventario?», «¿Cuáles son mis productos más vendidos?».
+
+Cosas que conviene saber:
+
+- Si preguntas algo que no está en tus datos, el asistente dice que no tiene esa información en vez de inventarla.
+- Corre en tu propio equipo: tus datos no salen de él.
+- La conversación se guarda solo mientras tienes la pantalla abierta; al recargar, empieza de nuevo.
+- Si el asistente no está disponible (por ejemplo, Ollama apagado o sin el modelo descargado), verás el error en la
+  conversación. Revisa la instalación en [`instalacion.md`](instalacion.md).
+
+Todavía no existe el contador de alertas junto al menú: las alertas se ven en el **Dashboard**.
 
 ## 8. Problemas frecuentes
 
 | Qué pasa | Qué hacer |
 |---|---|
 | «No hay conexión con el servidor» | Comprueba que la aplicación esté encendida (`docker compose ps`). Ver [`instalacion.md`](instalacion.md) |
+| El asistente dice que no está disponible | Ollama apagado o sin el modelo. Ejecuta `docker compose ps` y `docker compose exec ollama ollama pull qwen2.5:3b` |
 | «El servidor no está disponible» | La base de datos o el servidor no respondieron. Espera un minuto y reintenta; si sigue, revisa la instalación |
 | Me pide entrar otra vez | La sesión dura 8 horas o la cerraste. Vuelve a iniciar sesión |
 | «El código ya está en uso» | Otro producto de tu negocio tiene ese código. Usa otro o edita el existente |

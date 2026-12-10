@@ -170,7 +170,7 @@ Rutas: `/login`, `/registro` (públicas) y `/`, `/productos`, `/ventas`, `/venta
 | Nueva venta e historial (RFC-012) | Integrada |
 | Importar (RFC-014) | Integrada |
 | Dashboard con indicadores, gráfico, más vendidos y alertas (RFC-013) | Integrada en `Inicio`. Falta el contador de alertas junto al menú |
-| Asistente (RFC-015) | Pendiente: muestra «En construcción» |
+| Asistente (RFC-015) | Integrada: chat con preguntas sugeridas e historial en memoria (`Asistente.jsx`) |
 
 La imagen de producción `sense-frontend:0.2.1` se probó mediante un contenedor independiente, verificando
 el funcionamiento de Nginx y la entrega de la aplicación. Nginx acepta cuerpos de hasta 6 MB en `/api/`

@@ -13,6 +13,7 @@ de la autenticación y del acceso a PostgreSQL.
 | `Sense.Api/Auth/` | Opciones y emisión del JWT, claims y modelos de autenticación |
 | `Sense.Api/Catalogo/` | Modelos de categorías y productos (RFC-011) |
 | `Sense.Api/Ventas/` | Modelos y excepciones de ventas (RFC-012) |
+| `Sense.Api/AiAgent/` | Cliente HTTP del AI Agent y armado del contexto del asistente (RFC-015) |
 | `Sense.Api/Importacion/` | Lectura de CSV y Excel, validación y plantilla (RFC-014) |
 | `Sense.Api/Data/` | Acceso a datos con Dapper: un repositorio por módulo |
 | `Sense.Api/DatabaseConnection.cs` | Origen de datos de PostgreSQL |
@@ -50,6 +51,7 @@ Resumen:
 | Ventas (RFC-012) | `POST`, `GET /api/ventas`; `GET /api/ventas/{id}` | Token |
 | Importación (RFC-014) | `POST /api/importaciones/productos` | Token |
 | | `GET /api/importaciones/productos/plantilla` | Pública |
+| Asistente (RFC-015) | `POST /api/asistente/consultas` | Token |
 | Dashboard, reportes y alertas (RFC-013) | `GET /api/dashboard/resumen`; `GET /api/reportes/ventas-por-dia`; `GET /api/reportes/productos-mas-vendidos`; `GET /api/alertas/bajo-inventario` | Token |
 
 Cuerpos de ejemplo de autenticación (ver también `Sense.Api/Sense.Api.http`):
