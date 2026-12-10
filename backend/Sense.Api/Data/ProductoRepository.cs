@@ -1,6 +1,7 @@
 using Dapper;
 using Npgsql;
 using Sense.Api.Catalogo;
+using Sense.Api.Importacion;
 
 namespace Sense.Api.Data;
 
@@ -179,6 +180,103 @@ public sealed class ProductoRepository(DatabaseConnection database)
             """,
             new { id, negocioId }, cancellationToken: ct));
         return afectados > 0;
+    }
+
+    /// <summary>
+    /// Importa un lote de productos (RFC-014): los códigos que ya existen en el negocio se actualizan
+    /// y los demás se crean, junto con las categorías que falten. Todo ocurre en una sola
+    /// transacción; con <paramref name="guardar"/> en false solo cuenta lo que haría, sin escribir.
+    /// Un producto dado de baja que reaparece en el archivo se reactiva.
+    /// </summary>
+    public async Task<ResumenLote> ImportarLoteAsync(
+        long negocioId, IReadOnlyList<FilaProducto> filas, bool guardar, CancellationToken ct)
+    {
+        await using var conexion = await database.AbrirAsync(ct);
+        await using var transaccion = await conexion.BeginTransactionAsync(ct);
+        try
+        {
+            // Categorías: se comparan sin distinguir mayúsculas; el nombre nuevo conserva la primera grafía.
+            var categorias = (await conexion.QueryAsync<(long Id, string Nombre)>(new CommandDefinition(
+                "SELECT id, nombre FROM categorias WHERE negocio_id = @negocioId",
+                new { negocioId }, transaccion, cancellationToken: ct)))
+                .ToDictionary(c => c.Nombre.ToLowerInvariant(), c => c.Id);
+
+            var categoriasNuevas = 0;
+            foreach (var nombre in filas.Select(f => f.Categoria).Where(c => c is not null).Cast<string>())
+            {
+                if (categorias.ContainsKey(nombre.ToLowerInvariant())) continue;
+                categoriasNuevas++;
+                categorias[nombre.ToLowerInvariant()] = guardar
+                    ? await conexion.ExecuteScalarAsync<long>(new CommandDefinition(
+                        "INSERT INTO categorias (negocio_id, nombre) VALUES (@negocioId, @nombre) RETURNING id",
+                        new { negocioId, nombre }, transaccion, cancellationToken: ct))
+                    : 0;
+            }
+
+            var existentes = (await conexion.QueryAsync<(long Id, string Codigo)>(new CommandDefinition(
+                "SELECT id, codigo FROM productos WHERE negocio_id = @negocioId AND codigo = ANY(@codigos)",
+                new { negocioId, codigos = filas.Select(f => f.Codigo).ToArray() },
+                transaccion, cancellationToken: ct)))
+                .ToDictionary(p => p.Codigo, p => p.Id, StringComparer.Ordinal);
+
+            int nuevos = 0, actualizados = 0;
+            foreach (var fila in filas)
+            {
+                long? categoriaId = fila.Categoria is null ? null : categorias[fila.Categoria.ToLowerInvariant()];
+                if (existentes.TryGetValue(fila.Codigo, out var id))
+                {
+                    actualizados++;
+                    if (!guardar) continue;
+                    // Una celda vacía deja el valor actual (COALESCE): importar no borra datos.
+                    await conexion.ExecuteAsync(new CommandDefinition(
+                        """
+                        UPDATE productos
+                        SET nombre = @nombre, categoria_id = COALESCE(@categoriaId::bigint, categoria_id),
+                            precio_venta = @precioVenta, costo = COALESCE(@costo::numeric, costo), activo = true
+                        WHERE id = @id AND negocio_id = @negocioId
+                        """,
+                        new { id, negocioId, nombre = fila.Nombre, categoriaId, precioVenta = fila.PrecioVenta, costo = fila.Costo },
+                        transaccion, cancellationToken: ct));
+                    await conexion.ExecuteAsync(new CommandDefinition(
+                        """
+                        UPDATE inventarios
+                        SET cantidad = COALESCE(@cantidad::numeric, cantidad),
+                            stock_minimo = COALESCE(@stockMinimo::numeric, stock_minimo),
+                            actualizado_en = now()
+                        WHERE producto_id = @id AND negocio_id = @negocioId
+                        """,
+                        new { id, negocioId, cantidad = fila.Cantidad, stockMinimo = fila.StockMinimo },
+                        transaccion, cancellationToken: ct));
+                }
+                else
+                {
+                    nuevos++;
+                    if (!guardar) continue;
+                    var nuevoId = await conexion.ExecuteScalarAsync<long>(new CommandDefinition(
+                        """
+                        INSERT INTO productos (negocio_id, categoria_id, codigo, nombre, precio_venta, costo)
+                        VALUES (@negocioId, @categoriaId, @codigo, @nombre, @precioVenta, @costo)
+                        RETURNING id
+                        """,
+                        new { negocioId, categoriaId, codigo = fila.Codigo, nombre = fila.Nombre, precioVenta = fila.PrecioVenta, costo = fila.Costo },
+                        transaccion, cancellationToken: ct));
+                    await conexion.ExecuteAsync(new CommandDefinition(
+                        """
+                        INSERT INTO inventarios (producto_id, negocio_id, cantidad, stock_minimo)
+                        VALUES (@id, @negocioId, @cantidad, @stockMinimo)
+                        """,
+                        new { id = nuevoId, negocioId, cantidad = fila.Cantidad ?? 0m, stockMinimo = fila.StockMinimo ?? 0m },
+                        transaccion, cancellationToken: ct));
+                }
+            }
+
+            if (guardar) await transaccion.CommitAsync(ct);
+            return new ResumenLote(nuevos, actualizados, categoriasNuevas);
+        }
+        catch (PostgresException e)
+        {
+            throw Traducir(e);
+        }
     }
 
     private static Task<ProductoResponse?> ObtenerAsync(

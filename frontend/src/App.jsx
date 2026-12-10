@@ -3,6 +3,7 @@ import './App.css'
 import { Layout } from './components/Layout.jsx'
 import { RutaProtegida, SoloInvitados } from './components/RutaProtegida.jsx'
 import { EnConstruccion } from './pages/EnConstruccion.jsx'
+import { Importar } from './pages/Importar.jsx'
 import { Inicio } from './pages/Inicio.jsx'
 import { Login } from './pages/Login.jsx'
 import { NoEncontrada } from './pages/NoEncontrada.jsx'
@@ -25,16 +26,7 @@ function App() {
           <Route path="productos" element={<Productos />} />
           <Route path="ventas" element={<VentasHistorial />} />
           <Route path="ventas/nueva" element={<NuevaVenta />} />
-          <Route
-            path="importar"
-            element={
-              <EnConstruccion
-                titulo="Importar"
-                descripcion="Importación de datos desde CSV y Excel."
-                rfc="RFC-014"
-              />
-            }
-          />
+          <Route path="importar" element={<Importar />} />
           <Route
             path="asistente"
             element={
