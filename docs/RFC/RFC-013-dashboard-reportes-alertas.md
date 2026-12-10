@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **ID** | RFC-013 |
-| **Estado** | Propuesta |
+| **Estado** | Integrada |
 | **Tipo** | Funcional |
 | **Prioridad** | Media |
 | **Tamaño estimado** | M |
@@ -13,8 +13,8 @@
 | **Revisor** | Elian |
 | **Fecha** | 2026-12-05 |
 | **Fecha objetivo** | 2026-12-10 |
-| **Issue de implementación** | _Por crear_ |
-| **Rama** | `feature/SENSE-XX-dashboard` → `develop` |
+| **Issue de implementación** | [#50](https://github.com/rachelitab2/SENSE/issues/50) (SENSE-13, cerrado) |
+| **Rama** | `feature/SENSE-50-dashboard` → `develop` |
 | **Depende de** | RFC-011, RFC-012 |
 | **Línea base afectada** | BL-002 (v1.0.0) |
 
@@ -69,25 +69,27 @@ El asistente (RFC-015) puede reutilizar el servicio de resumen como contexto par
 Revertir el PR.
 
 ## Pruebas y criterios de aceptación
-- [ ] Tras registrar ventas, el dashboard refleja los nuevos totales.
-- [ ] Un producto bajo su mínimo aparece en las alertas; al reponerlo, desaparece.
-- [ ] Los indicadores coinciden con un cálculo manual sobre los datos de demo (RFC-019).
-- [ ] Pruebas automatizadas en verde en el CI.
+- [x] Tras registrar ventas, el dashboard refleja los nuevos totales. *(Verificado en pruebas automatizadas con datos sembrados — `DashboardTests`/`ReportesTests` — y en la validación funcional documentada en `docs/evidencias/pruebas/RFC-013-validacion.md`.)*
+- [x] Un producto bajo su mínimo aparece en las alertas; al reponerlo, desaparece. *(Cubierto por las pruebas de alertas de inventario y por la validación API↔SQL del informe.)*
+- [ ] Los indicadores coinciden con un cálculo manual sobre los datos de demo (RFC-019). *(Pendiente: requiere el juego de datos de demostración de RFC-019. El cruce API↔SQL ya realizado devolvió valores coherentes — todos en cero por la ausencia de datos reales en la base.)*
+- [x] Pruebas automatizadas en verde en el CI. *(Suite backend completa en verde; runs de CI sobre `develop` exitosos tras el merge.)*
 
 ## Evidencia requerida
-Captura del dashboard con datos y de las alertas, en `docs/evidencias/pruebas/`.
+Captura del dashboard con datos y de las alertas, en `docs/evidencias/pruebas/`:
+- `docs/evidencias/pruebas/RFC-013-dashboard.png` — dashboard completo (tarjetas, gráfico, paneles).
+- `docs/evidencias/pruebas/RFC-013-validacion.md` — informe de validación funcional y cruce con SQL.
 
 ## Trazabilidad
 | Elemento | Referencia |
 |---|---|
-| Issue | |
-| Pull Request | |
-| Commit de merge | |
-| Ejecución de CI | |
-| Versión / etiqueta | |
+| Issue | [#50](https://github.com/rachelitab2/SENSE/issues/50) (SENSE-13, cerrado) |
+| Pull Request | [#51](https://github.com/rachelitab2/SENSE/pull/51) |
+| Commit de merge | `7b350ed` |
+| Ejecución de CI | Runs de CI en `develop` tras el merge (success) |
+| Versión / etiqueta | `v0.3.0` (pendiente — RFC-017) |
 
 ## Aprobación
 | Rol | Nombre | Decisión | Fecha |
 |---|---|---|---|
 | Solicitante | | | |
-| Revisor | | | |
+| Revisor | Elian | _Pendiente de revisión y registro de aprobación_ | |

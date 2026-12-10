@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **ID** | RFC-015 |
-| **Estado** | Propuesta |
+| **Estado** | Integrada |
 | **Tipo** | Funcional · Infraestructura |
 | **Prioridad** | Alta |
 | **Tamaño estimado** | L |
@@ -13,8 +13,8 @@
 | **Revisor** | Tomas |
 | **Fecha** | 2026-12-05 |
 | **Fecha objetivo** | 2026-12-10 |
-| **Issue de implementación** | _Por crear_ |
-| **Rama** | `feature/SENSE-XX-ai-agent` → `develop` |
+| **Issue de implementación** | Sin issue dedicado — implementación directa mediante los PR #38 (PR 1) y #53 (PR 2) |
+| **Rama** | `feature/rfc-015-pr1-ai-agent` (PR 1) y `feature/rfc-015-pr2-asistente` (PR 2) → `develop` |
 | **Depende de** | RFC-006, RFC-010 (RFC-013 para reutilizar el resumen) |
 | **Línea base afectada** | BL-002 (v1.0.0) |
 
@@ -151,6 +151,17 @@ Revertir los PR y volver a poner `profiles: ["ai-agent"]` en Compose.
 
 La dependencia del PR #51 quedó resuelta: `ContextoAsistente` ya consume `DashboardRepository.ObtenerProductosBajoMinimoAsync` y `ReportesRepository.ObtenerProductosMasVendidosAsync` (ambos en `develop` tras el merge del PR #51). No quedan pendientes de integración.
 
+### Correcciones posteriores al merge (2026-12-10)
+
+Tras la integración en `develop` se aplicaron cuatro correcciones directas sobre la rama `develop` (push `e057196..a088cf4`):
+
+- `43044f3` — `fix(ai-agent): distinguir preguntas generales de consultas de datos en el prompt`.
+- `0557d3a` — `fix(ai-agent): endurecer prompt — capacidades reales, vacío explícito y fallback exacto`.
+- `0a653ba` — `fix(asistente): emitir montos sin formato monetario para el modelo` (los montos `RD$1,500.00` eran mal interpretados por el modelo; ahora se emiten como decimales planos).
+- `a088cf4` — `fix(asistente): sugerir pregunta de stock mínimo en lugar de poco inventario`.
+
+Validación de estas correcciones: batería de consultas reales contra Ollama (`qwen2.5:3b`) documentada en `docs/evidencias/pruebas/RFC-015-validacion.md`.
+
 ## Pruebas y criterios de aceptación
 - [x] `docker compose up -d --build` levanta `ai-agent` en estado `healthy`.
 - [x] Con el modelo descargado, "¿Qué productos tienen poco inventario?" responde con productos reales del negocio. *(Contexto con datos reales verificado en `ContextoAsistenteTests`; extremo a extremo con Ollama real verificado el 2026-12-10 — el negocio de prueba estaba vacío y el modelo respondió "no tengo esa información" correctamente.)*
@@ -159,19 +170,22 @@ La dependencia del PR #51 quedó resuelta: `ContextoAsistente` ya consume `Dashb
 - [x] Las pruebas del AI Agent y del backend pasan en el CI sin el modelo real. *(119/119 backend con `HttpMessageHandler` falso; ai-agent 7/7 en PR1.)*
 
 ## Evidencia requerida
-Capturas de dos o tres consultas con sus respuestas y resultados de las pruebas, en `docs/evidencias/pruebas/`.
+Resultados de las pruebas, en `docs/evidencias/pruebas/`:
+- `docs/evidencias/pruebas/RFC-015-validacion.md` — batería de consultas reales contra Ollama con el prompt final (preguntas generales, inventario con y sin datos, ventas, efectivo con y sin desglose, fallback exacto).
+- Las capturas de pantalla de consultas reales desde la interfaz quedan **pendientes**: requieren una sesión autenticada del equipo; se registrarán junto a la evidencia de RFC-019.
 
 ## Trazabilidad
 | Elemento | Referencia |
 |---|---|
-| Issue | |
-| Pull Request | |
-| Commit de merge | |
-| Ejecución de CI | |
-| Versión / etiqueta | |
+| Issue | Sin issue dedicado (PRs directos) |
+| Pull Request | [#38](https://github.com/rachelitab2/SENSE/pull/38) (PR 1: AI Agent) · [#53](https://github.com/rachelitab2/SENSE/pull/53) (PR 2: backend y frontend) |
+| Commit de merge | `0c62e72` (PR 1) · `b991d12` (PR 2, commit principal `c7b6581`) |
+| Commits post-merge | `43044f3`, `0557d3a`, `0a653ba`, `a088cf4` |
+| Ejecución de CI | Runs de CI en `develop` tras cada merge y push (success) |
+| Versión / etiqueta | `v0.3.0` (pendiente — RFC-017) |
 
 ## Aprobación
 | Rol | Nombre | Decisión | Fecha |
 |---|---|---|---|
 | Solicitante | | | |
-| Revisor | | | |
+| Revisor | Tomas | _Pendiente de revisión y registro de aprobación_ | |
