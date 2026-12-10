@@ -37,7 +37,7 @@ Códigos de respuesta comunes:
 | [Productos e inventario](#productos-e-inventario) | `GET`, `POST /api/productos`; `GET`, `PUT`, `DELETE /api/productos/{id}`; `PUT /api/productos/{id}/inventario` |
 | [Ventas](#ventas) | `POST`, `GET /api/ventas`; `GET /api/ventas/{id}` |
 | [Importación](#importación) | `POST /api/importaciones/productos`; `GET /api/importaciones/productos/plantilla` |
-| [Dashboard y reportes](#dashboard-y-reportes) | `GET /api/dashboard/resumen`; `GET /api/reportes/ventas-por-dia` |
+| [Dashboard, reportes y alertas](#dashboard-reportes-y-alertas) | `GET /api/dashboard/resumen`; `GET /api/reportes/ventas-por-dia`; `GET /api/reportes/productos-mas-vendidos`; `GET /api/alertas/bajo-inventario` |
 | [Servicio de IA](#servicio-de-ia) | `GET /health`, `POST /api/consultas` (servicio aparte) |
 
 ---
@@ -263,7 +263,7 @@ un código a la vez; `413` el archivo pesa más de 5 MB.
 Descarga una plantilla de ejemplo. Parámetro `formato`: `csv` (por defecto) o `xlsx`; otro valor responde `400`.
 Es pública porque no lleva datos de ningún negocio. Copias en [`docs/plantillas/`](plantillas).
 
-## Dashboard y reportes
+## Dashboard, reportes y alertas
 
 RFC-013.
 
@@ -294,6 +294,32 @@ y el valor del inventario. El valor se calcula **a costo** (`cantidad × costo`,
 ```
 
 `400` si faltan las fechas, tienen otro formato o el rango no es válido.
+
+Los días se agrupan en la zona horaria `America/Santo_Domingo`, la misma que usa el resumen para «hoy» y «este mes».
+
+### `GET /api/reportes/productos-mas-vendidos`
+
+Los productos con mayor cantidad vendida en un rango de fechas.
+
+| Parámetro | Regla |
+|---|---|
+| `desde`, `hasta` | Obligatorios, formato `yyyy-MM-dd`, mismas reglas que `ventas-por-dia` (máximo 366 días) |
+| `limite` | Opcional, entero mayor que cero. Por defecto `5` |
+
+`200`: ordenados de mayor a menor cantidad (y por nombre si empatan):
+
+```json
+[ { "productoId": 21, "nombre": "Aceite 1 L", "cantidadVendida": 11.000 },
+  { "productoId": 18, "nombre": "Arroz 5 lb", "cantidadVendida": 10.000 } ]
+```
+
+`400` si faltan las fechas, el rango no es válido o `limite` no es mayor que cero.
+
+### `GET /api/alertas/bajo-inventario`
+
+Los productos **activos** cuya existencia es igual o menor que su stock mínimo, ordenados por nombre. Devuelve la
+lista de objetos `Producto` (los mismos de `GET /api/productos`, con `cantidad` y `stockMinimo`); `200` con `[]`
+si no hay ninguno. Un producto sale de la lista en cuanto se repone por encima de su mínimo.
 
 ## Servicio de IA
 

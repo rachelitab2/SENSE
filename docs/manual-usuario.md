@@ -43,19 +43,35 @@ Para salir, pulsa **Cerrar sesión**, abajo en el menú de la izquierda.
 
 ## 2. Recorrido por la aplicación
 
-![Pantalla de inicio](img/manual/03-inicio.jpg)
+![Dashboard: indicadores, ventas por día, más vendidos y alertas](img/manual/03-inicio.jpg)
 
 A la izquierda está el menú, con el nombre de tu negocio y tu usuario:
 
 | Opción | Para qué sirve |
 |---|---|
-| **Dashboard** | Pantalla de inicio con accesos a los módulos |
+| **Dashboard** | Pantalla de inicio con los indicadores, el gráfico de ventas, los más vendidos y las alertas de inventario |
 | **Productos** | Tus productos, categorías y existencias |
 | **Ventas** | Registrar ventas y ver el historial |
 | **Importar** | Cargar productos desde un archivo CSV o Excel |
 | **Asistente** | Consultas sobre tu negocio con inteligencia artificial (ver [sección 7](#7-lo-que-todavía-no-tiene-pantalla)) |
 
 En un teléfono el menú pasa a una barra superior.
+
+### El dashboard
+
+Al iniciar sesión llegas al **Dashboard**, que se actualiza cada vez que lo abres:
+
+| Parte | Qué muestra |
+|---|---|
+| **Ventas de hoy** y **Ventas del mes** | El monto y la cantidad de ventas |
+| **Productos activos** | Cuántos productos tienes en el catálogo |
+| **Valor del inventario** | Lo que te costó lo que tienes en existencia (cantidad × costo) |
+| **Bajo inventario** | Cuántos productos están en su mínimo o por debajo |
+| **Ventas por día** | Gráfico de los últimos 30 días; los días sin ventas aparecen en cero |
+| **Productos más vendidos** | Los cinco con mayor cantidad vendida en esos 30 días |
+| **Alertas de inventario** | Los productos que debes reponer, con su existencia y su mínimo (por ejemplo, `3 / 4`). Si repones un producto por encima de su mínimo, sale de la lista |
+
+«Hoy» y «este mes» se calculan con la hora de República Dominicana.
 
 ## 3. Productos e inventario
 
@@ -193,14 +209,13 @@ pulsa **Importar**.
 
 ## 7. Lo que todavía no tiene pantalla
 
-Para evitar confusiones, estas dos partes de SENSE existen a medias en esta versión:
+Para evitar confusiones, esta parte de SENSE existe a medias en esta versión:
 
 | Parte | Estado |
 |---|---|
-| **Dashboard** | Ya existe la información en el servidor (ventas de hoy y del mes, productos activos, valor del inventario y productos bajo el mínimo, además del reporte de ventas por día; ver [`api.md`](api.md)), pero la pantalla de inicio todavía solo muestra los accesos a los módulos |
 | **Asistente** | El servicio de inteligencia artificial está instalado y funciona por separado, pero la opción **Asistente** del menú todavía muestra «En construcción» |
 
-Cuando esas pantallas se integren, este manual se completará con ellas.
+Cuando esa pantalla se integre, este manual se completará con ella. Tampoco existe todavía el contador de alertas junto al menú: las alertas se ven en el Dashboard.
 
 ## 8. Problemas frecuentes
 

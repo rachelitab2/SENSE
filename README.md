@@ -18,7 +18,7 @@ usuario autenticado.
 - **Cuentas y negocios:** registro del negocio, inicio de sesión con JWT y aislamiento de datos entre negocios.
 - **Productos e inventario:** productos, categorías, existencias y alerta de bajo stock.
 - **Ventas:** registro de ventas que descuenta el inventario de forma atómica e historial con filtro por fechas.
-- **Dashboard y reportes:** indicadores del negocio y ventas por día (la API está lista; la pantalla está pendiente).
+- **Dashboard, reportes y alertas:** indicadores del negocio, gráfico de ventas de los últimos 30 días, productos más vendidos y alertas de bajo inventario.
 - **Centro de datos:** importación de productos desde archivos CSV y Excel, con validación previa.
 - **Asistente inteligente:** consultas en lenguaje natural sobre el negocio, con un modelo que se ejecuta de forma local (el servicio de IA está listo; falta conectarlo al backend y a la pantalla).
 
