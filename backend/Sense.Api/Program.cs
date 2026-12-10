@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Npgsql;
+using Sense.Api.AiAgent;
 using Sense.Api.Auth;
 using Sense.Api.Data;
 
@@ -32,6 +33,18 @@ builder.Services.AddScoped<ProductoRepository>();
 builder.Services.AddScoped<VentaRepository>();
 builder.Services.AddScoped<DashboardRepository>();
 builder.Services.AddScoped<ReportesRepository>();
+
+// Asistente de IA (RFC-015): el backend arma el contexto y llama al AI Agent.
+builder.Services.AddOptions<AiAgentOptions>().BindConfiguration(AiAgentOptions.Seccion);
+builder.Services.AddHttpClient<AiAgentClient>((sp, cliente) =>
+{
+    var opciones = sp.GetRequiredService<IOptions<AiAgentOptions>>().Value;
+    if (opciones.TimeoutSegundos > 0)
+    {
+        cliente.Timeout = TimeSpan.FromSeconds(opciones.TimeoutSegundos);
+    }
+});
+builder.Services.AddScoped<ContextoAsistente>();
 
 
 // Autenticación JWT (RFC-010). El secreto llega por Jwt__Secret; nunca se versiona.
