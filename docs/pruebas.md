@@ -1,6 +1,6 @@
 # Pruebas automatizadas — SENSE
 
-RFC: RFC-008 · Pruebas de autenticación: RFC-010 · Pruebas de productos: RFC-011 · Pruebas de importación: RFC-014
+RFC: RFC-008 · Pruebas de autenticación: RFC-010 · Pruebas de productos: RFC-011 · Pruebas de ventas: RFC-012 · Pruebas de importación: RFC-014
 
 ## Estrategia
 
@@ -48,6 +48,17 @@ Las pruebas de salud y de configuración no necesitan PostgreSQL. Las de autenti
 | Búsqueda | Por nombre o código, sin distinguir mayúsculas; un `%` no actúa como comodín |
 | Ajustar inventario | Cambia cantidad y mínimo; `bajoStock` si la cantidad es menor o igual al mínimo; cantidad negativa: 400 |
 | Aislamiento de productos y categorías | El negocio B no los ve, edita, ajusta ni elimina (404) y los del negocio A quedan intactos |
+| Ventas sin token | 401 |
+| Venta de varios productos | 201; descuenta el inventario en la cantidad vendida, calcula el total y registra al usuario del token |
+| Precio manipulado | El precio y el total del cuerpo se ignoran: se usa el precio de la base de datos |
+| Producto repetido y cantidades decimales | Se suman en una línea; el subtotal se redondea a 2 decimales (2,5 × 33,33 = 83,33) |
+| Stock insuficiente | 409 con el nombre del producto; no cambia el inventario ni se crea la venta (aunque otras líneas sí alcanzaran) |
+| Ventas simultáneas de la última unidad | Solo se concretan las que tienen existencias y el inventario nunca queda negativo |
+| Venta inválida | Sin productos, cantidad 0 o negativa, línea sin producto o sin cantidad: 400. Producto inexistente, de otro negocio o dado de baja: 400 |
+| Historial | Del más reciente al más antiguo, paginado, con filtro `desde` y `hasta`; parámetros inválidos: 400 |
+| Detalle de una venta | 200 con sus líneas; una venta inexistente o de otro negocio responde 404 |
+| Aislamiento de ventas | El negocio B no ve las ventas del A ni puede vender sus productos |
+| Frontend: ventas | Armar la venta y confirmarla, producto agotado, cantidad mayor que la existencia o inválida, error de stock del servidor, búsqueda, y en el historial: lista, filtro de fechas, rango al revés, paginación y detalle |
 | Importar la plantilla CSV | Crea los 3 productos de ejemplo con su categoría, precios e inventario |
 | Importar la plantilla Excel | Mismo resultado que el CSV |
 | Archivo con errores | 400 con la lista (fila, columna, mensaje); no se crean productos ni categorías |

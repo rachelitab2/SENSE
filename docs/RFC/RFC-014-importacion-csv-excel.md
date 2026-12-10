@@ -13,8 +13,8 @@
 | **Revisor** | Tomas |
 | **Fecha** | 2026-12-05 |
 | **Fecha objetivo** | 2026-12-10 |
-| **Issue de implementación** | _Por crear_ |
-| **Rama** | `feature/SENSE-XX-importacion` → `develop` |
+| **Issue de implementación** | SENSE-45 (#45) |
+| **Rama** | `feature/SENSE-45-importacion` → `develop` |
 | **Depende de** | RFC-011 |
 | **Línea base afectada** | BL-002 (v1.0.0) |
 
@@ -127,7 +127,7 @@ Capturas de la validación con errores y de la importación correcta, en `docs/e
 ## Trazabilidad
 | Elemento | Referencia |
 |---|---|
-| Issue | |
+| Issue | SENSE-45 (#45) |
 | Pull Request | |
 | Commit de merge | |
 | Ejecución de CI | |
