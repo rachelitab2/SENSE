@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **ID** | RFC-011 |
-| **Estado** | Propuesta |
+| **Estado** | Implementada e integrada |
 | **Tipo** | Funcional |
 | **Prioridad** | Alta |
 | **Tamaño estimado** | L |
@@ -109,7 +109,7 @@ repetido (409) a través del proxy de Nginx.
 - [x] Los productos se pueden asignar a una categoría y filtrar por ella.
 - [x] Un producto con cantidad menor o igual a su mínimo aparece marcado.
 - [x] Un código repetido devuelve un error claro.
-- [ ] Pruebas automatizadas de CRUD y de aislamiento en verde en el CI.
+- [x] Pruebas automatizadas de CRUD y de aislamiento en verde en el CI.
 
 ## Evidencia requerida
 Capturas de la pantalla de productos y resultados de las pruebas, en `docs/evidencias/pruebas/`.
@@ -118,13 +118,14 @@ Capturas de la pantalla de productos y resultados de las pruebas, en `docs/evide
 | Elemento | Referencia |
 |---|---|
 | Issue | SENSE-36 (#36) |
-| Pull Request | |
-| Commit de merge | |
-| Ejecución de CI | |
-| Versión / etiqueta | |
+| Pull Request | #41 |
+| Commit de merge | `044a919fd1ef2a164c869a768aa6b515011a1387` |
+| Ejecución de CI | Comprobaciones aprobadas en el PR #41; [run en `develop`](https://github.com/rachelitab2/SENSE/actions/runs/48451697684) en verde |
+| Versión / etiqueta | `v0.3.0` (planificada en RFC-017) |
 
 ## Aprobación
 | Rol | Nombre | Decisión | Fecha |
 |---|---|---|---|
 | Solicitante | | | |
-| Revisor | | | |
+| Revisor | Rachel | Comentó el [PR #41](https://github.com/rachelitab2/SENSE/pull/41#pullrequestreview-6270764938) | 2026-12-09 |
+| Autorización | Tomás | [Aprobado](https://github.com/rachelitab2/SENSE/issues/36#issuecomment-7563032207) | 2026-12-09 |

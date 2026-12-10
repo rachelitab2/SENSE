@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **ID** | RFC-014 |
-| **Estado** | Propuesta |
+| **Estado** | Implementada e integrada |
 | **Tipo** | Funcional |
 | **Prioridad** | Media |
 | **Tamaño estimado** | M |
@@ -119,7 +119,7 @@ código existente y uno nuevo actualiza el existente (conserva su categoría y s
 - [x] Importar la plantilla Excel produce el mismo resultado.
 - [x] Un archivo con errores muestra cada error con su fila y no guarda nada.
 - [x] Reimportar el mismo archivo actualiza los productos en vez de duplicarlos.
-- [ ] Pruebas automatizadas en verde en el CI.
+- [x] Pruebas automatizadas en verde en el CI.
 
 ## Evidencia requerida
 Capturas de la validación con errores y de la importación correcta, en `docs/evidencias/pruebas/`.
@@ -128,13 +128,13 @@ Capturas de la validación con errores y de la importación correcta, en `docs/e
 | Elemento | Referencia |
 |---|---|
 | Issue | SENSE-45 (#45) |
-| Pull Request | |
-| Commit de merge | |
-| Ejecución de CI | |
-| Versión / etiqueta | |
+| Pull Request | #46 |
+| Commit de merge | `80c399a5338570955b04b629f73a20012b117524` |
+| Ejecución de CI | Comprobaciones aprobadas en el PR #46; [run en `develop`](https://github.com/rachelitab2/SENSE/actions/runs/48461211488) en verde |
+| Versión / etiqueta | `v0.3.0` (planificada en RFC-017) |
 
 ## Aprobación
 | Rol | Nombre | Decisión | Fecha |
 |---|---|---|---|
 | Solicitante | | | |
-| Revisor | | | |
+| Revisor | Tomás | Aprobó el [PR #46](https://github.com/rachelitab2/SENSE/pull/46#pullrequestreview-6273037317) | 2026-12-10 |
