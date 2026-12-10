@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **ID** | RFC-010 |
-| **Estado** | Propuesta |
+| **Estado** | Implementada e integrada |
 | **Tipo** | Funcional |
 | **Prioridad** | Alta (bloquea RFC-011 a RFC-015) |
 | **Tamaño estimado** | L |
@@ -13,8 +13,8 @@
 | **Revisor** | Elian |
 | **Fecha** | 2026-12-05 |
 | **Fecha objetivo** | 2026-12-08 |
-| **Issue de implementación** | SENSE-34 (#34) |
-| **Rama** | `feature/SENSE-34-autenticacion` → `develop` |
+| **Issue de implementación** | SENSE-12 (#34) |
+| **Rama** | `feature/autenticacion` → `develop` |
 | **Depende de** | RFC-005, RFC-006, RFC-008 |
 | **Línea base afectada** | BL-002 (v1.0.0) |
 
@@ -142,22 +142,29 @@ login correcto, modo claro y oscuro, y vista móvil.
 - [x] Sin token, cualquier endpoint protegido responde 401.
 - [x] Prueba automatizada: un usuario del negocio A no obtiene datos del negocio B.
 - [x] La contraseña se guarda con hash, nunca en texto plano.
-- [ ] El CI pasa.
+- [x] El CI pasa.
 
 ## Evidencia requerida
 Capturas del registro y del login, y resultado de las pruebas de autenticación, en `docs/evidencias/pruebas/`.
 
+Registrada en [`docs/evidencias/pruebas/README.md`](../evidencias/pruebas/README.md#evidencias-de-autenticación-rfc-010).
+
 ## Trazabilidad
 | Elemento | Referencia |
 |---|---|
-| Issue | SENSE-34 (#34) |
-| Pull Request | _pendiente_ (backend) · _pendiente_ (frontend) |
-| Commit de merge | |
-| Ejecución de CI | |
-| Versión / etiqueta | |
+| Issue | SENSE-12 (#34) |
+| Pull Request | #35 (backend) · #39 (frontend) |
+| Commit de merge | `31d0aa079165199123e651852fc8a9540bc67c98` (#35) · `2fea9d79fa53aac21a6cce56fec2edef25016b1b` (#39) |
+| Ejecución de CI | [run de #35 en `develop`](https://github.com/rachelitab2/SENSE/actions/runs/48371019354) y [run de #39 en `develop`](https://github.com/rachelitab2/SENSE/actions/runs/48379948483), en verde |
+| Versión / etiqueta | `v0.2.0` (planificada en RFC-017) |
+
+Desviaciones registradas:
+- La rama se llamó `feature/autenticacion` en lugar de `feature/SENSE-XX-descripcion`.
+- Los commits del backend llevan el prefijo `SENSE-11`, que corresponde a otro Issue (#13); el Issue de esta RFC es SENSE-12 (#34).
+- El PR #35 se integró antes de subir los commits del frontend, que entraron en un segundo PR (#39).
 
 ## Aprobación
 | Rol | Nombre | Decisión | Fecha |
 |---|---|---|---|
 | Solicitante | | | |
-| Revisor | | | |
+| Revisor | Elian | Aprobó los PR [#35](https://github.com/rachelitab2/SENSE/pull/35) y [#39](https://github.com/rachelitab2/SENSE/pull/39) | 2026-12-09 |

@@ -10,15 +10,15 @@ mediante una [RFC](RFC/Plantilla-rfc.md) y un Pull Request.
 | Campo | Valor |
 |---|---|
 | **Identificador** | BL-001 |
-| **Estado** | Pendiente de aprobación |
+| **Estado** | Establecida (regularizada por RFC-017) |
 | **Versión / etiqueta** | `v0.1.0` |
-| **Rama de referencia** | `main` |
-| **Commit aprobado** | _Se registra tras la integración en `main`_ |
-| **Fecha de establecimiento** | _Se registra tras la integración en `main`_ |
+| **Rama de referencia** | `develop` (el commit forma parte de `main` desde el PR #22) |
+| **Commit aprobado** | `0e5a4834b765288511dfcf0833ebc234315e6d8b` (merge del PR #11) |
+| **Fecha de establecimiento** | 2026-11-28 (integración) · etiqueta `v0.1.0` creada con RFC-017 |
 | **Responsable principal** | Tomás |
-| **Aprobada por** | _Se registra tras la revisión del Pull Request_ |
+| **Aprobada por** | Tomás (responsable) y Rachel (revisora de RFC-017), con la aprobación del PR #41 |
 | **RFC asociada** | [RFC-001](RFC/RFC-001-inicializacion-proyecto.md) |
-| **Pull Request de integración** | _# (develop → main)_ |
+| **Pull Request de integración** | [#11](https://github.com/rachelitab2/SENSE/pull/11) (`baseline` → `develop`) |
 
 ### Alcance
 Estado inicial oficial del proyecto SENSE: documentación base, plantilla de RFC,
@@ -53,21 +53,31 @@ No incluye código funcional de la aplicación.
 
 BL-001 no se considera establecida hasta completar los seis pasos.
 
+### Regularización (RFC-017)
+El procedimiento no se siguió tal como estaba previsto, y RFC-017 lo regulariza:
+- La línea base se integró en `develop` con el PR #11, sin un PR `develop` → `main` y sin
+  revisión registrada en GitHub. El commit llegó a `main` el 2026-12-04 dentro del PR #22.
+- No se creó la etiqueta `v0.1.0`.
+
+Para cerrarla se toma como commit aprobado el merge del PR #11 (`0e5a483`), que contiene
+todos los elementos de la tabla anterior. La aprobación queda registrada en la revisión del
+PR de RFC-017 (#41) y la etiqueta `v0.1.0` se crea sobre ese commit.
+
 ### Criterios de aceptación
-- [ ] Los elementos incluidos están identificados en este documento.
-- [ ] La RFC-001 tiene autorización documentada.
-- [ ] Este documento está incorporado al repositorio.
-- [ ] Existe un Pull Request revisado y aprobado que integra la versión inicial en `main`.
+- [x] Los elementos incluidos están identificados en este documento.
+- [x] La RFC-001 tiene autorización documentada (tabla de Aprobación de RFC-001).
+- [x] Este documento está incorporado al repositorio.
+- [ ] Existe un Pull Request revisado y aprobado que integra la versión inicial en `main`. _(No existió; ver Regularización.)_
 - [ ] La etiqueta `v0.1.0` apunta al commit aprobado.
-- [ ] Se registraron el commit exacto y los responsables de aprobación.
+- [x] Se registraron el commit exacto y los responsables de aprobación.
 - [ ] El equipo conoce el procedimiento para solicitar cambios (sección siguiente).
 
 ### Cómo solicitar un cambio sobre una línea base aprobada
 1. Abrir un Issue con la plantilla de solicitud de cambio y redactar una RFC nueva que cite BL-001 y los elementos afectados.
 2. Obtener la aprobación del equipo y registrarla en la RFC.
-3. Implementar en una rama `feature/RFC-NNN` creada desde `develop`, con `Refs: RFC-NNN` en cada commit.
+3. Implementar en una rama `feature/SENSE-XX-descripcion` creada desde `develop`, con los commits en el formato de `CONTRIBUTING.md`.
 4. Abrir un Pull Request, revisarlo y aprobarlo.
-5. Al integrarlo en `main`, crear una nueva etiqueta (`v0.1.1` o `v0.2.0`) y añadir una nueva línea base (BL-002) en este documento.
+5. Crear la etiqueta de la nueva versión según la política de `CONTRIBUTING.md` (sección 9) y, si cierra una línea base, registrarla en este documento.
 
 La etiqueta `v0.1.0` no se borra ni se mueve. Para volver a este estado se usa
 `git checkout v0.1.0` o se revierten los commits posteriores.
@@ -75,3 +85,34 @@ La etiqueta `v0.1.0` no se borra ni se mueve. Para volver a este estado se usa
 ### Registro de auditoría
 Para comparar el repositorio con esta línea base:
 `git diff v0.1.0 HEAD` (cambios en archivos) y `git log v0.1.0..HEAD` (commits posteriores).
+
+## BL-002 — Línea base de la versión final
+
+| Campo | Valor |
+|---|---|
+| **Identificador** | BL-002 |
+| **Estado** | Planificada |
+| **Versión / etiqueta** | `v1.0.0` |
+| **Rama de referencia** | `main` |
+| **Commit aprobado** | _Merge del PR `release/1.0.0` → `main`_ |
+| **Fecha de establecimiento** | _Se registra al crear la etiqueta_ |
+| **Responsable principal** | Tomás |
+| **Aprobada por** | _Se registra tras la revisión del Pull Request_ |
+| **RFC asociada** | [RFC-017](RFC/RFC-017-versionado-release-v1.md) |
+| **Pull Request de integración** | _`release/1.0.0` → `main`_ |
+
+### Alcance
+Versión final funcional del MVP: los componentes `frontend`, `backend`, `ai-agent` y
+`database`, su orquestación con Docker Compose, el CI y el workflow de release, y la
+documentación técnica y de instalación (RFC-002 a RFC-019).
+
+### Procedimiento
+1. Congelar las funcionalidades en `release/1.0.0` y etiquetar `v1.0.0-rc.1`.
+2. Corregir en esa rama solo lo que tenga su RFC o Issue.
+3. Abrir el PR `release/1.0.0` → `main`, revisarlo y aprobarlo con el CI en verde.
+4. Integrarlo con *merge commit* y crear `v1.0.0` sobre ese commit.
+5. Registrar aquí el commit, la fecha y los aprobadores; el estado pasa a **Establecida**.
+6. Integrar `main` en `develop`.
+
+Los elementos de configuración concretos se listan al congelar, a partir de
+`git ls-files` en `release/1.0.0`.

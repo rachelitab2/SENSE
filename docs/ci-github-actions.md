@@ -15,9 +15,12 @@
 | `push` | `main`, `develop`, `feature/**` |
 | `pull_request` | hacia `main` y `develop` |
 | `workflow_dispatch` | manual, desde la pestaña **Actions** |
+| `workflow_call` | lo invoca `release.yml` al subir una etiqueta `v*` (RFC-017) |
 
 - **Permisos:** `contents: read` (solo lectura del repositorio).
 - **Concurrencia:** si se hace un nuevo push a la misma rama, la ejecución anterior se cancela.
+- **Release:** `release.yml` reutiliza este workflow para validar cada versión antes de
+  construir las imágenes y crear el GitHub Release (ver `docs/historial-versiones.md`).
 
 ## 2. Jobs
 
