@@ -12,8 +12,8 @@
 
 | Evento | Ramas |
 |---|---|
-| `push` | `main`, `develop`, `feature/**` |
-| `pull_request` | hacia `main` y `develop` |
+| `push` | `main`, `develop`, `feature/**`, `release/**` |
+| `pull_request` | hacia `main`, `develop` y `release/**` (congelamiento de la versión final, RFC-017) |
 | `workflow_dispatch` | manual, desde la pestaña **Actions** |
 | `workflow_call` | lo invoca `release.yml` al subir una etiqueta `v*` (RFC-017) |
 
