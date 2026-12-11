@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>SENSE — Presentación final</title>
+<!--
+  Presentación final de SENSE (RFC-019). Fuente del PDF SENSE-presentacion-final.pdf.
+  Contenido: docs/presentacion/diapositivas.md · Guion: docs/demo/guion.md
+  Exportar a PDF (Windows, Microsoft Edge):
+    msedge --headless --disable-gpu --no-pdf-header-footer --print-to-pdf=SENSE-presentacion-final.pdf presentacion.html
+-->
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --texto: #6b6375; --titulo: #08060d; --fondo: #fff; --suave: #faf9fb; --borde: #e5e4e7;
+    --acento: #aa3bff; --acento-bg: rgba(170, 59, 255, 0.1); --acento-borde: rgba(170, 59, 255, 0.45);
+    --peligro: #c4320a; --mono: ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #ddd; }
+  body { font-family: system-ui, 'Segoe UI', Roboto, sans-serif; color: var(--texto); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .diapo {
+    width: 1280px; height: 720px; background: var(--fondo); position: relative; overflow: hidden;
+    padding: 64px 80px 72px; display: flex; flex-direction: column; page-break-after: always; break-after: page;
+    margin: 0 auto 24px;
+  }
+  @media print { html, body { background: none; } .diapo { margin: 0; } }
+  .diapo::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--acento); }
+  .seccion { font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--acento); margin: 0 0 12px; }
+  h1 { font-size: 46px; line-height: 1.1; color: var(--titulo); margin: 0 0 28px; letter-spacing: -0.02em; }
+  h2 { font-size: 22px; color: var(--titulo); margin: 0 0 10px; }
+  p, li { font-size: 24px; line-height: 1.45; }
+  ul { margin: 0; padding-left: 28px; }
+  li { margin-bottom: 14px; }
+  li::marker { color: var(--acento); }
+  strong { color: var(--titulo); }
+  code { font-family: var(--mono); font-size: .9em; background: var(--suave); border: 1px solid var(--borde); border-radius: 6px; padding: 1px 7px; color: var(--titulo); }
+  .pie { position: absolute; left: 80px; right: 80px; bottom: 26px; display: flex; justify-content: space-between; font-size: 14px; color: #a39dab; }
+  .marca { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--titulo); }
+  .logo { width: 26px; height: 26px; border-radius: 7px; background: var(--acento); color: #fff; display: inline-grid; place-items: center; font-size: 16px; font-weight: 700; }
+  .columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; flex: 1; min-height: 0; }
+  .tarjeta { background: var(--suave); border: 1px solid var(--borde); border-radius: 14px; padding: 22px 26px; }
+  .tarjeta p, .tarjeta li { font-size: 20px; }
+  .captura { width: 100%; border: 1px solid var(--borde); border-radius: 12px; box-shadow: 0 12px 32px rgba(8, 6, 13, .12); display: block; }
+
+  /* Portada */
+  .portada { justify-content: center; background: linear-gradient(135deg, #fff 55%, var(--acento-bg)); }
+  .portada .logo { width: 64px; height: 64px; border-radius: 16px; font-size: 38px; margin-bottom: 28px; }
+  .portada h1 { font-size: 86px; margin-bottom: 14px; }
+  .portada .lema { font-size: 30px; color: var(--titulo); margin: 0 0 40px; max-width: 900px; }
+  .portada .equipo { font-size: 22px; }
+  .etiqueta { display: inline-block; font-family: var(--mono); font-size: 18px; color: var(--acento); border: 1px solid var(--acento-borde); background: var(--acento-bg); border-radius: 999px; padding: 4px 16px; margin-top: 18px; }
+
+  /* Arquitectura */
+  .arq { display: flex; align-items: center; gap: 18px; margin: 8px 0 30px; }
+  .caja { border: 2px solid var(--borde); border-radius: 14px; padding: 16px 18px; text-align: center; background: #fff; min-width: 170px; }
+  .caja b { display: block; font-size: 21px; color: var(--titulo); }
+  .caja span { font-size: 15px; }
+  .caja.acento { border-color: var(--acento-borde); background: var(--acento-bg); }
+  .flecha { font-size: 30px; color: var(--acento); }
+  .rama { display: flex; flex-direction: column; gap: 14px; }
+
+  /* Proceso SCM */
+  .proceso { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 34px; }
+  .paso { background: var(--acento-bg); border: 1px solid var(--acento-borde); color: var(--titulo); border-radius: 10px; padding: 10px 16px; font-size: 20px; font-weight: 600; }
+  .proceso .flecha { font-size: 22px; }
+  .versiones { display: flex; gap: 0; margin: 6px 0 34px; }
+  .version { flex: 1; border-top: 4px solid var(--acento); padding: 14px 10px 0 0; position: relative; }
+  .version::before { content: ""; position: absolute; top: -10px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--acento); }
+  .version code { font-size: 19px; }
+  .version p { font-size: 17px; margin: 8px 0 0; }
+
+  /* Transición de demo */
+  .transicion { justify-content: center; align-items: center; text-align: center; background: var(--titulo); }
+  .transicion h1 { color: #fff; font-size: 80px; }
+  .transicion p { color: #c9c3d1; }
+  .transicion .pie { color: #8b8494; }
+  .transicion .marca { color: #fff; }
+
+  .comando { font-family: var(--mono); font-size: 22px; line-height: 1.7; background: #16171d; color: #e9e6ee; border-radius: 14px; padding: 26px 32px; margin: 4px 0 26px; }
+  .comando .c { color: #c084fc; }
+</style>
+</head>
+<body>
+
+<!-- 1. Portada -->
+<section class="diapo portada">
+  <div class="logo">S</div>
+  <h1>SENSE</h1>
+  <p class="lema">Gestión y análisis operativo para pequeños negocios</p>
+  <p class="equipo">Tomás · Rachel · Elian</p>
+  <div><span class="etiqueta">v1.0.0</span></div>
+</section>
+
+<!-- 2. Problema -->
+<section class="diapo">
+  <p class="seccion">El problema</p>
+  <h1>Los pequeños negocios deciden a ciegas</h1>
+  <ul>
+    <li>Colmados, tiendas y pequeños comercios llevan las ventas y el inventario en <strong>cuadernos u hojas de cálculo</strong>.</li>
+    <li>No saben a tiempo <strong>qué productos se agotan</strong> ni cuánto venden cada día.</li>
+    <li>Las herramientas de gestión son <strong>caras o demasiado complejas</strong> para ellos.</li>
+  </ul>
+  <div class="pie"><span class="marca"><span class="logo">S</span>SENSE</span><span>Tomás · 2</span></div>
+</section>
+
+<!-- 3. Solución -->
+<section class="diapo">
+  <p class="seccion">La solución</p>
+  <h1>Todo el negocio en una sola pantalla</h1>
+  <div class="columnas">
+    <ul>
+      <li><strong>Productos, inventario y ventas</strong> en una aplicación web.</li>
+      <li><strong>Importación</strong> desde CSV o Excel para empezar con los datos que ya tienen.</li>
+      <li><strong>Dashboard</strong> con alertas de bajo inventario.</li>
+      <li>Un <strong>asistente</strong> que responde en español con los datos del negocio, sin enviarlos fuera.</li>
+    </ul>
+    <div><img class="captura" src="../evidencias/pruebas/RFC-019_dashboard-datos-demo-1_2026-12-11.jpg" alt="Dashboard de SENSE con los datos de demostración"></div>
+  </div>
+  <div class="pie"><span class="marca"><span class="logo">S</span>SENSE</span><span>Tomás · 3</span></div>
+</section>
+
+<!-- 4. Arquitectura -->
+<section class="diapo">
+  <p class="seccion">Arquitectura</p>
+  <h1>Cinco contenedores, un comando</h1>
+  <div class="arq">
+    <div class="caja"><b>Navegador</b><span>Usuario del negocio</span></div>
+    <div class="flecha">→</div>
+    <div class="caja acento"><b>frontend</b><span>React 19 + Nginx</span></div>
+    <div class="flecha">→</div>
+    <div class="caja acento"><b>backend</b><span>ASP.NET Core · .NET 10</span></div>
+    <div class="flecha">→</div>
+    <div class="rama">
+      <div class="caja acento"><b>database</b><span>PostgreSQL 17</span></div>
+      <div class="caja acento"><b>ai-agent → ollama</b><span><code>qwen2.5:3b</code> en local</span></div>
+    </div>
+  </div>
+  <ul>
+    <li>Docker Compose levanta los <strong>cinco servicios</strong> con sus redes, volúmenes y comprobaciones de salud.</li>
+    <li>Cada negocio <strong>solo ve sus datos</strong>: token JWT y <code>negocio_id</code> en cada consulta.</li>
+    <li>El backend arma el contexto del negocio; <strong>el modelo corre en el equipo</strong>, sin servicios externos.</li>
+  </ul>
+  <div class="pie"><span class="marca"><span class="logo">S</span>SENSE</span><span>Elian · 4</span></div>
+</section>
+
+<!-- 5. Instalación -->
+<section class="diapo">
+  <p class="seccion">Instalación</p>
+  <h1>Cualquier versión, reproducible</h1>
+  <div class="comando">
+    <div>git clone https://github.com/rachelitab2/SENSE.git</div>
+    <div>git checkout <span class="c">v1.0.0</span></div>
+    <div>cp .env.example .env <span style="color:#8b8494"># y definir JWT_SECRET</span></div>
+    <div>docker compose up -d --build</div>
+  </div>
+  <ul>
+    <li>Guía paso a paso en <code>docs/instalacion.md</code>, probada en un equipo limpio.</li>
+    <li>Datos de demostración con un comando: <code>database/seed/datos_demo.sql</code>.</li>
+  </ul>
+  <div class="pie"><span class="marca"><span class="logo">S</span>SENSE</span><span>Elian · 5</span></div>
+</section>
+
+<!-- 6. Demo -->
+<section class="diapo transicion">
+  <h1>Demostración</h1>
+  <p>Dashboard · producto · venta · importación · asistente</p>
+  <div class="pie"><span class="marca"><span class="logo">S</span>SENSE</span><span>Rachel y Elian · 6</span></div>
+</section>
+
+<!-- 7. SCM: proceso -->
+<section class="diapo">
+  <p class="seccion">Gestión de configuración</p>
+  <h1>Ningún cambio sin rastro</h1>
+  <div class="proceso">
+    <span class="paso">RFC</span><span class="flecha">→</span>
+    <span class="paso">Issue</span><span class="flecha">→</span>
+    <span class="paso">Rama SENSE-XX</span><span class="flecha">→</span>
+    <span class="paso">Pull Request</span><span class="flecha">→</span>
+    <span class="paso">CI + revisión</span><span class="flecha">→</span>
+    <span class="paso">develop</span><span class="flecha">→</span>
+    <span class="paso">CHANGELOG</span><span class="flecha">→</span>
+    <span class="paso">Release</span>
+  </div>
+  <ul>
+    <li><strong>19 RFC</strong> con motivo, alcance, riesgos, plan, reversión y criterios de aceptación.</li>
+    <li>Plantillas de <strong>Issue y Pull Request</strong>; revisión obligatoria de otra persona.</li>
+    <li><strong>GitHub Actions</strong> valida cada push y cada PR: repositorio, frontend, .NET y Docker Compose.</li>
+  </ul>
+  <div class="pie"><span class="marca"><span class="logo">S</span>SENSE</span><span>Tomás · 7</span></div>
+</section>
+
+<!-- 8. SCM: versiones -->
+<section class="diapo">
+  <p class="seccion">Gestión de configuración</p>
+  <h1>Versiones y líneas base</h1>
+  <div class="versiones">
+    <div class="version"><code>v0.1.0</code><p>BL-001: inicialización</p></div>
+    <div class="version"><code>v0.2.0</code><p>Infraestructura y proceso</p></div>
+    <div class="version"><code>v0.3.0</code><p>MVP funcional</p></div>
+    <div class="version"><code>v1.0.0-rc.1</code><p>Congelamiento</p></div>
+    <div class="version"><code>v1.0.0</code><p>BL-002: versión final</p></div>
+  </div>
+  <ul>
+    <li>Ramas <code>main</code>, <code>develop</code>, <code>feature/*</code> y <code>release/1.0.0</code>; versionado semántico.</li>
+    <li><code>release.yml</code> valida, construye las imágenes y publica el Release con las notas del CHANGELOG.</li>
+    <li>Auditoría con <code>scripts/auditoria-trazabilidad.sh</code> e informe final de SCM.</li>
+  </ul>
+  <div class="pie"><span class="marca"><span class="logo">S</span>SENSE</span><span>Tomás · 8</span></div>
+</section>
+
+<!-- 9. Lecciones -->
+<section class="diapo">
+  <p class="seccion">Lecciones aprendidas</p>
+  <h1>Lo que haríamos igual, y lo que no</h1>
+  <div class="columnas">
+    <div class="tarjeta">
+      <h2>Funcionó</h2>
+      <ul>
+        <li>Escribir la RFC <strong>antes</strong> de implementar ordenó el trabajo.</li>
+        <li>El CI detectó errores reales pronto: un Compose vacío y un marcador de conflicto.</li>
+        <li>Probar con el <strong>modelo real</strong> encontró defectos que las pruebas simuladas no veían.</li>
+      </ul>
+    </div>
+    <div class="tarjeta">
+      <h2>Mejoraríamos</h2>
+      <ul>
+        <li><strong>Proteger <code>main</code> y <code>develop</code></strong> desde el primer día: evita commits sin PR.</li>
+        <li>Capturar las evidencias <strong>al cerrar cada RFC</strong>, no al final.</li>
+        <li>Auditar la trazabilidad a mitad del proyecto.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pie"><span class="marca"><span class="logo">S</span>SENSE</span><span>Tomás · 9</span></div>
+</section>
+
+<!-- 10. Gracias -->
+<section class="diapo portada">
+  <div class="logo">S</div>
+  <h1>Gracias</h1>
+  <p class="lema">¿Preguntas?</p>
+  <p class="equipo">github.com/rachelitab2/SENSE</p>
+</section>
+
+</body>
+</html>

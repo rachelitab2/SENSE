@@ -16,6 +16,17 @@ script SQL y el backend accede con Dapper.
 > docker compose up -d --build
 > ```
 
+## Datos de demostración
+
+[`seed/datos_demo.sql`](seed/datos_demo.sql) carga el negocio de ejemplo de la demo (RFC-019). No está en
+`init/`, así que **no** se carga automáticamente:
+
+```bash
+docker compose exec -T database psql -U sense -d sense -v ON_ERROR_STOP=1 < database/seed/datos_demo.sql
+```
+
+El acceso de demostración y el contenido están en [`docs/instalacion.md`](../docs/instalacion.md#4-datos-de-demostración).
+
 Sobre una base de datos vacía fuera de Docker, consulta la sección «Cómo aplicar el esquema» de
 [`docs/modelo-datos.md`](../docs/modelo-datos.md).
 

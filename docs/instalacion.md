@@ -164,9 +164,26 @@ Más detalle en [`pruebas.md`](pruebas.md).
 
 ## 4. Datos de demostración
 
-Los datos de demostración (negocio, productos y ventas de ejemplo) se prepararán en el
-RFC-019. Hasta entonces, la base de datos arranca vacía y se llena registrando un negocio
-desde la aplicación y creando productos desde la sección **Productos**.
+La base de datos arranca vacía. Para probar SENSE con datos realistas, carga el negocio de
+demostración (RFC-019): "Colmado La Esquina", con 30 productos, 60 días de ventas que terminan
+hoy y 4 productos por debajo de su stock mínimo.
+
+```bash
+docker compose exec -T database psql -U sense -d sense -v ON_ERROR_STOP=1 < database/seed/datos_demo.sql
+```
+
+Después inicia sesión con:
+
+| Correo | Contraseña |
+|---|---|
+| `demo@sense.test` | `SenseDemo2026!` |
+
+Esta cuenta solo existe en los datos de demostración; no la uses en una instalación real.
+El script se puede ejecutar otra vez para volver a dejar los datos como al principio: borra
+solo el negocio de demostración, no los negocios que hayas registrado.
+
+Para probar la importación están `docs/plantillas/productos-demo.csv` (correcto) y
+`docs/plantillas/productos-demo-con-errores.csv` (con tres errores que SENSE debe rechazar).
 
 ## 5. Solución de problemas
 
