@@ -1,0 +1,74 @@
+
+name: Tarea de implementación
+description: Registrar una tarea técnica o funcional del proyecto SENSE.
+title: "[SENSE-XX] "
+labels: ["docs"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Utiliza este formulario para registrar tareas derivadas de un RFC
+        o actividades necesarias para el desarrollo de SENSE.
+
+  - type: input
+    id: related_rfc
+    attributes:
+      label: RFC relacionado
+      description: Indica el RFC asociado, si corresponde.
+      placeholder: RFC-009
+    validations:
+      required: false
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objetivo de la tarea
+      description: ¿Qué debe conseguir esta tarea?
+    validations:
+      required: true
+
+  - type: textarea
+    id: activities
+    attributes:
+      label: Actividades
+      description: Enumera las actividades necesarias.
+      placeholder: |
+        - [ ] Actividad 1
+        - [ ] Actividad 2
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de aceptación
+      description: ¿Cómo se comprobará que la tarea está terminada?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Prioridad
+      options:
+        - Alta
+        - Media
+        - Baja
+    validations:
+      required: true
+
+  - type: input
+    id: responsible
+    attributes:
+      label: Responsable
+      placeholder: Nombre del responsable
+    validations:
+      required: true
+
+  - type: input
+    id: reviewer
+    attributes:
+      label: Revisor
+      placeholder: Nombre del revisor
+    validations:
+      required: false

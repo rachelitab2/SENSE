@@ -1,6 +1,6 @@
 # =============================================================================
 # SENSE — Integración continua
-# Issue: SENSE-08 (#8) · RFC relacionado: RFC-006
+# Issue: SENSE-08 (#8) · RFC relacionado: RFC-007
 # Documentación: docs/ci-github-actions.md
 # =============================================================================
 
@@ -12,6 +12,8 @@ on:
   pull_request:
     branches: [main, develop]
   workflow_dispatch:
+  # Lo reutiliza release.yml para validar cada versión (RFC-017)
+  workflow_call:
 
 permissions:
   contents: read
@@ -22,6 +24,51 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # ---------------------------------------------------------------------------
+  # Repositorio: comprobaciones rápidas que evitan errores ya vistos en SENSE
+  # (marcador de conflicto en .env.example y docker-compose.yml vacío).
+  # ---------------------------------------------------------------------------
+  repositorio:
+    name: Repositorio · conflictos y configuración
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v7
+
+      - name: Buscar marcadores de conflicto de merge
+        run: |
+          # Líneas que empiezan por <<<<<<<, ======= o >>>>>>> (también con CRLF)
+          pattern='^(<<<<<<<|=======|>>>>>>>)( |\r?$)'
+          if git grep -nP "$pattern" -- . > conflictos.txt; then
+            while IFS=: read -r file line _; do
+              echo "::error file=$file,line=$line::Marcador de conflicto de merge sin resolver"
+            done < conflictos.txt
+            cat conflictos.txt
+            exit 1
+          fi
+          echo "Sin marcadores de conflicto."
+
+      - name: Verificar archivos de configuración
+        run: |
+          fail=0
+          for f in docker-compose.yml .env.example; do
+            if ! grep -q '[^[:space:]]' "$f" 2>/dev/null; then
+              echo "::error file=$f::$f no existe o está vacío"
+              fail=1
+            fi
+          done
+          if ! grep -q '^services:' docker-compose.yml 2>/dev/null; then
+            echo "::error file=docker-compose.yml::docker-compose.yml no define 'services:'"
+            fail=1
+          fi
+          if [ ! -d .github/workflows ]; then
+            echo "::error::.github/workflows debe ser una carpeta"
+            fail=1
+          fi
+          [ "$fail" -eq 0 ] && echo "Archivos de configuración correctos."
+          exit "$fail"
+
   # ---------------------------------------------------------------------------
   # Frontend: instalar dependencias, lint, pruebas (si existen) y build
   # ---------------------------------------------------------------------------
@@ -50,7 +97,16 @@ jobs:
         run: npm run lint
 
       - name: Pruebas automatizadas (si existen)
-        run: npm test --if-present
+        run: npm test --if-present -- --reporter=default --reporter=junit --outputFile.junit=test-results/junit.xml
+
+      - name: Publicar resultados de las pruebas
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-frontend
+          path: frontend/test-results
+          if-no-files-found: warn
+          retention-days: 7
 
       - name: Compilar
         run: npm run build
@@ -113,13 +169,24 @@ jobs:
 
       - name: Pruebas automatizadas
         if: steps.detect.outputs.found == 'true'
-        run: dotnet test "${{ steps.detect.outputs.target }}" --no-build --configuration Release --verbosity normal
+        run: dotnet test "${{ steps.detect.outputs.target }}" --no-build --configuration Release --verbosity normal --logger trx --collect:"XPlat Code Coverage" --results-directory test-results
+
+      - name: Publicar resultados y cobertura
+        if: always() && steps.detect.outputs.found == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-${{ matrix.component }}
+          path: test-results
+          if-no-files-found: warn
+          retention-days: 7
 
   # ---------------------------------------------------------------------------
   # Docker Compose: validar la configuración, construir imágenes y arrancar
   # ---------------------------------------------------------------------------
   docker:
     name: Docker Compose · validar, construir y arrancar
+    # Si la configuración está rota no tiene sentido construir imágenes
+    needs: repositorio
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -163,23 +230,17 @@ jobs:
           echo "Frontend responde en http://localhost:3000"
           docker compose exec -T database sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select 1;"'
 
-      - name: Prueba de humo del backend (si existe su Dockerfile)
+      - name: Prueba de humo del backend
         run: |
           if [ ! -f backend/Dockerfile ]; then
             echo "::notice title=backend::Sin Dockerfile todavía (SENSE-11); se omite la prueba."
             exit 0
           fi
-          docker compose --profile backend up --detach --no-deps backend
-          for i in $(seq 1 30); do
-            if curl --fail --silent http://localhost:5000/api/health/database; then
-              echo
-              echo "Backend responde y se conecta a PostgreSQL"
-              exit 0
-            fi
-            sleep 2
-          done
-          echo "::error title=backend::/api/health/database no respondió 200 en 60 s"
-          exit 1
+          # --wait espera a que el healthcheck (/api/health) esté en verde
+          docker compose up --detach --wait --wait-timeout 120 backend
+          curl --fail --silent --show-error http://localhost:5000/api/health/database
+          echo
+          echo "Backend healthy y conectado a PostgreSQL"
 
       - name: Logs de los contenedores
         if: always()

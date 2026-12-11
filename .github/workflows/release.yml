@@ -1,0 +1,183 @@
+# =============================================================================
+# SENSE — Release
+# Issue: SENSE-38 (#40) · RFC relacionado: RFC-017
+# Documentación: docs/historial-versiones.md y CONTRIBUTING.md (sección 9)
+#
+# Se ejecuta al subir una etiqueta vX.Y.Z (o vX.Y.Z-rc.N):
+#   1. valida el código con el mismo workflow del CI (ci.yml);
+#   2. construye las imágenes de Docker con la versión de la etiqueta;
+#   3. crea el GitHub Release con las notas de CHANGELOG.md y el build del frontend.
+# =============================================================================
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+# Una sola ejecución por etiqueta; no se cancela una publicación a medias
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Comprobar la etiqueta y extraer las notas del CHANGELOG antes de nada
+  # ---------------------------------------------------------------------------
+  preparar:
+    name: Preparar · etiqueta y notas
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v7
+
+      - name: Validar el formato de la etiqueta
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          if ! printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$'; then
+            echo "::error::La etiqueta '$TAG' no sigue el formato vX.Y.Z o vX.Y.Z-sufijo (CONTRIBUTING.md, sección 9)"
+            exit 1
+          fi
+          version="${TAG#v}"
+          case "$version" in
+            *-*) prerelease=true ;;
+            *)   prerelease=false ;;
+          esac
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
+          echo "Versión $version (prerelease: $prerelease)"
+
+      - name: Extraer las notas de CHANGELOG.md
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # Toma las líneas entre "## [X.Y.Z]" y la siguiente sección o los enlaces del final
+          awk -v v="$VERSION" '
+            index($0, "## [" v "]") == 1 { found = 1; next }
+            found && /^## \[/ { exit }
+            found && /^\[[^]]+\]: / { exit }
+            found { print }
+          ' CHANGELOG.md > notas.md
+          if ! grep -q '[^[:space:]]' notas.md; then
+            echo "::error file=CHANGELOG.md::No hay una sección '## [$VERSION]' con contenido en CHANGELOG.md"
+            exit 1
+          fi
+          {
+            echo
+            echo "---"
+            echo "Historial completo: [CHANGELOG.md](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/CHANGELOG.md)"
+          } >> notas.md
+          cat notas.md
+
+      - name: Guardar las notas
+        uses: actions/upload-artifact@v7
+        with:
+          name: notas-release
+          path: notas.md
+          retention-days: 7
+
+  # ---------------------------------------------------------------------------
+  # Las mismas validaciones del CI: repositorio, frontend, .NET y Docker Compose
+  # ---------------------------------------------------------------------------
+  validar:
+    name: Validar
+    needs: preparar
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  # ---------------------------------------------------------------------------
+  # Imágenes de Docker etiquetadas con la versión (sense/<servicio>:X.Y.Z)
+  # ---------------------------------------------------------------------------
+  imagenes:
+    name: Imágenes · construir con la versión
+    needs: [preparar, validar]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SENSE_VERSION: ${{ needs.preparar.outputs.version }}
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v7
+
+      - name: Crear .env a partir de .env.example
+        run: cp .env.example .env
+
+      - name: Construir frontend, backend y ai-agent
+        run: |
+          # SENSE_VERSION del entorno tiene prioridad sobre el valor de .env
+          docker compose --profile "*" build frontend backend ai-agent
+
+      - name: Listar las imágenes
+        run: |
+          docker image ls 'sense/*' --format '{{.Repository}}:{{.Tag}}  {{.Size}}' | tee imagenes.txt
+          for svc in frontend backend ai-agent; do
+            grep -q "^sense/$svc:$SENSE_VERSION " imagenes.txt || {
+              echo "::error::No se generó la imagen sense/$svc:$SENSE_VERSION"
+              exit 1
+            }
+          done
+          {
+            echo "### Imágenes de SENSE $SENSE_VERSION"
+            echo '```'
+            cat imagenes.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # ---------------------------------------------------------------------------
+  # GitHub Release con las notas y el build del frontend
+  # ---------------------------------------------------------------------------
+  publicar:
+    name: Publicar · GitHub Release
+    needs: [preparar, validar, imagenes]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Descargar las notas
+        uses: actions/download-artifact@v8
+        with:
+          name: notas-release
+
+      - name: Descargar el build del frontend (generado por el CI)
+        uses: actions/download-artifact@v8
+        with:
+          name: frontend-dist
+          path: frontend-dist
+
+      - name: Empaquetar el build del frontend
+        env:
+          VERSION: ${{ needs.preparar.outputs.version }}
+        run: |
+          cd frontend-dist
+          zip -qr "../sense-frontend-dist-$VERSION.zip" .
+
+      - name: Crear o actualizar el Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.preparar.outputs.version }}
+          PRERELEASE: ${{ needs.preparar.outputs.prerelease }}
+        run: |
+          archivo="sense-frontend-dist-$VERSION.zip"
+          flags=()
+          [ "$PRERELEASE" = "true" ] && flags+=(--prerelease)
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            # Reejecución: se actualizan las notas y el archivo, sin tocar la etiqueta
+            gh release edit "$TAG" --title "SENSE $TAG" --notes-file notas.md "${flags[@]}"
+            gh release upload "$TAG" "$archivo" --clobber
+          else
+            gh release create "$TAG" "$archivo" --verify-tag --title "SENSE $TAG" --notes-file notas.md "${flags[@]}"
+          fi
+          echo "Release: https://github.com/$GH_REPO/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"

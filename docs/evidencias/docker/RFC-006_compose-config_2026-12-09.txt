@@ -1,0 +1,4 @@
+﻿RFC-006 - Validación de Docker Compose
+Fecha: 2026-12-09
+Comando: docker compose config -q
+Resultado: Correcto. Sin errores de configuración.
