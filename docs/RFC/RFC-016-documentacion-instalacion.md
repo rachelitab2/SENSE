@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **ID** | RFC-016 |
-| **Estado** | Propuesta |
+| **Estado** | Implementada e integrada (validación independiente de la instalación pendiente) |
 | **Tipo** | Documentación |
 | **Prioridad** | Alta |
 | **Tamaño estimado** | M |
@@ -122,13 +122,15 @@ en `docs/evidencias/instalacion.md`.
 | Elemento | Referencia |
 |---|---|
 | Issue | SENSE-37 (#37) |
-| Pull Request | |
-| Commit de merge | |
-| Ejecución de CI | |
-| Versión / etiqueta | |
+| Pull Request | #47 (documentación) · #52 (dashboard) · #54 (asistente) · #55 (prueba de instalación y aislamiento de copias) |
+| Commit de merge | `e8d9a44c3bc9f571b5a58acd6547e6ce933322be` (#47) · `bdf2b0142ad2f53cf260668601569d102a6c38b3` (#52) · `e4150dbd56599edb2b961738497c5482af025a72` (#54) · `e0571962ee34a752ba96c751405991f4184f6b84` (#55) |
+| Ejecución de CI | Los cuatro PR con las 5 comprobaciones aprobadas; runs en `develop`: [#47](https://github.com/rachelitab2/SENSE/actions/runs/48464564889), [#52](https://github.com/rachelitab2/SENSE/actions/runs/48578516881), [#54](https://github.com/rachelitab2/SENSE/actions/runs/48582915171) y [#55](https://github.com/rachelitab2/SENSE/actions/runs/48602832367), en verde |
+| Versión / etiqueta | `v0.3.0` (documentación) · `v1.0.0` (planificada en RFC-017) |
+
+Desviación registrada: la prueba de instalación en limpio (Rachel, 2026-12-10) recibió asistencia, por lo que el criterio de la validación independiente sigue abierto. Ver `docs/evidencias/instalacion.md`.
 
 ## Aprobación
 | Rol | Nombre | Decisión | Fecha |
 |---|---|---|---|
-| Solicitante | | | |
-| Revisor | | | |
+| Solicitante | Elian | Elaboró y presentó los cuatro PR | 2026-12-10 |
+| Revisor | Tomás | [Aprobó el PR #47](https://github.com/rachelitab2/SENSE/pull/47#pullrequestreview-6273199324); dio su visto bueno a #52, #54 y #55 y autorizó que Elian los integrara | 2026-12-10 |

@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **ID** | RFC-004 (Issue #17) |
-| **Estado** | Autorizada |
+| **Estado** | Implementada e integrada |
 | **Solicitante / responsable** | Elian |
 | **Fecha** | 2026-12-04 |
 | **Issue de implementación** | SENSE-06 (#6) |
@@ -31,8 +31,19 @@ Revertir el Pull Request.
 - `GET /api/health` responde.
 - La estructura está documentada.
 
+## Trazabilidad
+| Elemento | Referencia |
+|---|---|
+| Issue | RFC-004 (#17) · implementación SENSE-06 (#6) |
+| Pull Request | #20 |
+| Commit de merge | `88ab02179be6ad20f5d41a1fe5faa5d56f00b7c0` (integrado por Rachel el 2026-12-04) |
+| Ejecución de CI | Sin ejecución de CI: el workflow se integró después (PR #22) |
+| Versión / etiqueta | `v0.2.0` (`f82950d`) |
+
+Desviación registrada: el PR #20 se integró sin una revisión formal registrada en GitHub; la autorización de Tomás consta en el Issue #17.
+
 ## Aprobación
 | Rol | Nombre | Decisión | Fecha |
 |---|---|---|---|
-| Solicitante | Elian | Pendiente de confirmación | — |
+| Solicitante | Elian | [Solicitó la revisión](https://github.com/rachelitab2/SENSE/issues/17#issuecomment-7416360338) | 2026-12-04 |
 | Revisor | Tomás | [Autorizada](https://github.com/rachelitab2/SENSE/issues/17#issuecomment-7416581699) | 2026-12-04 |
