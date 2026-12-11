@@ -115,6 +115,19 @@ imágenes y publicación, 1 min 53 s) y [Release](https://github.com/rachelitab2
 creado por `github-actions` con las notas del CHANGELOG y `sense-frontend-dist-0.2.0.zip`.
 Evidencias en `docs/evidencias/release/`.
 
+### PR 2: versión v0.3.0 (2026-12-11)
+| Punto del alcance | Resultado |
+|---|---|
+| `CHANGELOG.md` | Sección `[0.3.0]`: RFC-011 a RFC-015, documentación (RFC-016), RFC-018 (PR 1) y correcciones del asistente |
+| `docs/historial-versiones.md` | Fila de `v0.3.0` y nuevo contenido de `v1.0.0-rc.1` |
+| Etiqueta `v0.3.0` | Sobre el merge de este PR en `develop`; el Release lo crea `release.yml` |
+
+Decisiones tomadas durante la implementación:
+- **`v0.3.0` incluye la documentación.** RFC-016 se integró antes que el MVP terminara; la
+  candidata `v1.0.0-rc.1` pasa a ser el congelamiento con los datos de demo (RFC-019).
+- **El orden final cambia:** `v0.3.0` → RFC-019 en `develop` → `release/1.0.0` y
+  `v1.0.0-rc.1` → RFC-018 (PR 2) → `v1.0.0`. Así los datos de demo forman parte de BL-002.
+
 ## Pruebas y criterios de aceptación
 - [ ] Existen las etiquetas `v0.1.0`, `v0.2.0`, `v0.3.0` y `v1.0.0` en GitHub.
 - [ ] Cada etiqueta tiene su GitHub Release con notas, generado por `release.yml`.
