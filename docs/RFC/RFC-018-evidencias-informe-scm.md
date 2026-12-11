@@ -13,8 +13,8 @@
 | **Revisor** | Elian|
 | **Fecha** | 2026-12-05 |
 | **Fecha objetivo** | 2026-12-11 |
-| **Issue de implementación** | _Por crear_ |
-| **Rama** | `docs/SENSE-XX-informe-scm` → `develop` |
+| **Issue de implementación** | SENSE-56 (#56) |
+| **Rama** | `docs/SENSE-56-informe-scm` → `develop` |
 | **Depende de** | Todas las RFC (recoge su evidencia); RFC-009 para el índice |
 | **Línea base afectada** | BL-002 (v1.0.0) |
 
@@ -97,8 +97,11 @@ Decisiones tomadas durante la implementación:
 - **`CONTRIBUTING.md` §3:** las ramas se crean con `--no-track`, lección de RFC-017.
 
 Hallazgos que deben resolver otras RFC (detalle en el informe, anexo):
-- RFC-003, 004, 007, 013, 015 y 016 no tienen actualizado su estado o su trazabilidad.
-- RFC-015 no tiene Issue y le falta la evidencia con el modelo real; RFC-007 no tiene sus capturas.
+- RFC-003, 004, 007 y 016 no tienen actualizado su estado o su trazabilidad. RFC-013 y RFC-015
+  se completaron en `develop` (`a9a32b9`).
+- RFC-015 se validó con el modelo real (`pruebas/RFC-015-validacion.md`), pero faltan las capturas
+  de la interfaz. RFC-007 no tiene sus capturas.
+- Seis commits de RFC-013 y RFC-015 entraron directamente en `develop`, sin PR (registrado en el informe, sección 5.3).
 - PR #24 sin RFC (justificado en el informe).
 
 ## Pruebas y criterios de aceptación
@@ -113,7 +116,7 @@ El propio informe y la salida del script de auditoría.
 ## Trazabilidad
 | Elemento | Referencia |
 |---|---|
-| Issue | |
+| Issue | SENSE-56 (#56) |
 | Pull Request | |
 | Commit de merge | |
 | Ejecución de CI | |
