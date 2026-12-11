@@ -12,13 +12,13 @@ etiqueta y una vez generado su GitHub Release.
 |---|---|---|---|---|---|---|
 | `v0.1.0` | 2026-11-28 | `0e5a483` (merge del PR #11) | `develop` | BL-001 | RFC-001 | [v0.1.0](https://github.com/rachelitab2/SENSE/releases/tag/v0.1.0) |
 | `v0.2.0` | 2026-12-09 | `f82950d` | `develop` | — | RFC-002 a RFC-010; RFC-015 (PR 1); RFC-017 (PR 1) | [v0.2.0](https://github.com/rachelitab2/SENSE/releases/tag/v0.2.0) |
+| `v0.3.0` | 2026-12-11 | _merge del PR 2 de RFC-017; se completa al congelar_ | `develop` | — | RFC-011 a RFC-015; RFC-016 (documentación); RFC-018 (PR 1) | [v0.3.0](https://github.com/rachelitab2/SENSE/releases/tag/v0.3.0) |
 
 ## Versiones planificadas
 
 | Versión | Contenido | Cuándo |
 |---|---|---|
-| `v0.3.0` | Funcionalidad del MVP: RFC-011 a RFC-015 | Al integrar las RFC funcionales |
-| `v1.0.0-rc.1` | Candidata con la documentación (RFC-016) | Al congelar en `release/1.0.0` (2026-12-10) |
+| `v1.0.0-rc.1` | Candidata: datos de demo (RFC-019) y cierre de la documentación (RFC-016) | Al congelar en `release/1.0.0` (2026-12-11) |
 | `v1.0.0` | Versión final; establece BL-002 | Tras aprobar el PR `release/1.0.0` → `main` |
 
 ## Notas por versión
@@ -39,6 +39,15 @@ etiqueta y una vez generado su GitHub Release.
   directamente en `develop`, sin Pull Request (desviación registrada en RFC-017).
 - Además de la infraestructura (RFC-003 a RFC-009), incluye RFC-010 completa y el primer
   PR de RFC-015 (servicio AI Agent), integrados en `develop` antes de etiquetar.
+
+### v0.3.0
+- Se etiqueta el merge en `develop` del PR que agrega la sección `[0.3.0]` al `CHANGELOG.md`
+  (RFC-017, PR 2), porque `release.yml` toma las notas del CHANGELOG del commit etiquetado.
+- Además de las RFC funcionales incluye la documentación de RFC-016 y el primer PR de RFC-018,
+  integrados en `develop` antes de etiquetar. Por eso la candidata `v1.0.0-rc.1` ya no se
+  define por la documentación, sino por el congelamiento con los datos de demo (RFC-019).
+- Contiene commits integrados sin Pull Request: el backend del dashboard y las correcciones del
+  asistente (ver las notas de la versión en el `CHANGELOG.md`).
 
 ## Cómo comprobar una versión
 
