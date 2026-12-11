@@ -1,0 +1,6 @@
+﻿codigo,nombre,categoria,precio_venta,costo,cantidad,stock_minimo
+PAN-01,Pan sobao (paquete),Panadería,95.00,65.00,20,6
+GAL-01,Galletas de soda,Panadería,45.00,30.00,36,10
+AVE-01,Avena en hojuelas 400 g,Granos y despensa,135.00,95.00,18,5
+CHO-01,Chocolate de taza 8 oz,Bebidas,120.00,85.00,15,4
+ACE-01,Aceite de soya 1 L,Granos y despensa,260.00,205.00,24,8
