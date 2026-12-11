@@ -2,8 +2,18 @@
 
 RFC: RFC-019 · Guion: [`docs/demo/guion.md`](../demo/guion.md)
 
-Contenido de cada diapositiva, en el orden del guion. La presentación se exporta a PDF en
-esta carpeta (`docs/presentacion/SENSE-presentacion-final.pdf`).
+Contenido de cada diapositiva, en el orden del guion.
+
+| Archivo | Uso |
+|---|---|
+| [`SENSE-presentacion-final.pdf`](SENSE-presentacion-final.pdf) | La presentación (10 diapositivas, 16:9) |
+| [`presentacion.html`](presentacion.html) | Fuente del PDF. Tras cambiar el texto, se vuelve a exportar con Microsoft Edge: |
+
+```powershell
+& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="$PWD\SENSE-presentacion-final.pdf" "$PWD\presentacion.html"
+```
+
+(Ejecutar dentro de `docs/presentacion/`.)
 
 ## 1. Portada
 - **SENSE**: gestión y análisis operativo para pequeños negocios

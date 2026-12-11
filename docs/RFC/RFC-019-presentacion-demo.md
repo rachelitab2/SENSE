@@ -85,7 +85,7 @@ Revertir el PR. Los datos de demo no afectan a una instalación que no los cargu
 | Datos de demo | `database/seed/datos_demo.sql`: "Colmado La Esquina", propietaria `demo@sense.test`, 5 categorías, 30 productos (4 bajo su mínimo) y 603 ventas en 60 días que terminan hoy |
 | CSV de demo | `docs/plantillas/productos-demo.csv` y `productos-demo-con-errores.csv` |
 | Guion | `docs/demo/guion.md`: 8 partes en 12 minutos, quién presenta cada una, preparación, pestañas y plan B |
-| Presentación | `docs/presentacion/diapositivas.md`: contenido de las 10 diapositivas; el PDF se agrega antes del ensayo |
+| Presentación | `docs/presentacion/diapositivas.md` (contenido), `presentacion.html` (fuente) y `SENSE-presentacion-final.pdf` (10 diapositivas, 16:9, exportado con Edge) |
 | Documentación | `docs/instalacion.md` §4 y `database/README.md` |
 | Evidencia | `docs/evidencias/demo.md`: prueba de los datos y plantilla del ensayo; capturas `pruebas/RFC-019_*` |
 
