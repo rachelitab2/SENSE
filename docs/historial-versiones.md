@@ -13,13 +13,13 @@ etiqueta y una vez generado su GitHub Release.
 | `v0.1.0` | 2026-11-28 | `0e5a483` (merge del PR #11) | `develop` | BL-001 | RFC-001 | [v0.1.0](https://github.com/rachelitab2/SENSE/releases/tag/v0.1.0) |
 | `v0.2.0` | 2026-12-09 | `f82950d` | `develop` | — | RFC-002 a RFC-010; RFC-015 (PR 1); RFC-017 (PR 1) | [v0.2.0](https://github.com/rachelitab2/SENSE/releases/tag/v0.2.0) |
 | `v0.3.0` | 2026-12-11 | `5657a10` (merge del PR #58) | `develop` | — | RFC-011 a RFC-015; RFC-016 (documentación); RFC-018 (PR 1) | [v0.3.0](https://github.com/rachelitab2/SENSE/releases/tag/v0.3.0) |
+| `v1.0.0-rc.1` | 2026-12-11 | `af48efc` (merge del PR #62) | `release/1.0.0` | — | RFC-019 (PR 1); RFC-017 (registro de la candidata) | [v1.0.0-rc.1](https://github.com/rachelitab2/SENSE/releases/tag/v1.0.0-rc.1) |
 
 ## Versiones planificadas
 
 | Versión | Contenido | Cuándo |
 |---|---|---|
-| `v1.0.0-rc.1` | Candidata: datos de demo y presentación (RFC-019) | Al congelar en `release/1.0.0` (2026-12-11), sobre el merge del PR que registra la candidata |
-| `v1.0.0` | Versión final; establece BL-002 | Tras aprobar el PR `release/1.0.0` → `main` |
+| `v1.0.0` | Versión final; establece BL-002 | Sobre el merge del PR `release/1.0.0` → `main` |
 
 ## Notas por versión
 
@@ -50,6 +50,14 @@ etiqueta y una vez generado su GitHub Release.
   Release creado por `github-actions` con `sense-frontend-dist-0.3.0.zip`.
 - Contiene commits integrados sin Pull Request: el backend del dashboard y las correcciones del
   asistente (ver las notas de la versión en el `CHANGELOG.md`).
+
+### v1.0.0-rc.1
+- Se etiqueta `af48efc`, el merge del PR #62 en `release/1.0.0`. La rama se creó desde `develop`
+  después de integrar RFC-019 (#61).
+- [Run de `release.yml`](https://github.com/rachelitab2/SENSE/actions/runs/48717313129) en verde (3 min 13 s);
+  el Release se publicó como *prerelease* con `sense-frontend-dist-1.0.0-rc.1.zip`.
+- Las notas publicadas citan el PR #60 para RFC-019; ese PR se integró en `main` por error y el
+  cambio entró en `develop` con el #61. El CHANGELOG está corregido.
 
 ## Cómo comprobar una versión
 
