@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **ID** | RFC-018 |
-| **Estado** | Propuesta |
+| **Estado** | En implementación |
 | **Tipo** | Documentación · Proceso |
 | **Prioridad** | Alta |
 | **Tamaño estimado** | M |
@@ -76,6 +76,30 @@ Es el documento que evalúa la asignatura. Depende de que cada RFC haya guardado
 
 ## Reversión
 Revertir el PR.
+
+## Notas de implementación
+### PR 1: estructura, reporte, auditoría y borrador del informe (2026-12-10)
+| Punto del alcance | Resultado |
+|---|---|
+| Índice de evidencias | `docs/evidencias/README.md`: estructura, convención de nombres y estado de la evidencia de cada RFC |
+| Reporte de pruebas | `docs/evidencias/reporte-pruebas.md`: 180 pruebas automatizadas superadas sobre `e057196` (cobertura del backend 74 %), fallos del CI y los 7 criterios del MVP con pasos, resultado y captura |
+| Script de auditoría | `scripts/auditoria-trazabilidad.sh`: con `gh` o con un TSV; salida en `docs/evidencias/scm/auditoria-trazabilidad_2026-12-10.txt` |
+| Informe final | `docs/informe-final-scm.md`: las 9 secciones en borrador, con datos al 2026-12-10 |
+
+Decisiones tomadas durante la implementación:
+- **El script acepta un TSV** además de `gh`, para poder auditar sin sesión de GitHub CLI.
+  Se agregó `.gitattributes` para que los `.sh` conserven los finales de línea LF en Windows.
+- **Un PR enlaza un Issue** si usa `Closes/Fixes/Resolves/Refs #N` o la forma `Issue: SENSE-XX (#N)`
+  que usaron varios PR.
+- **Nueva evidencia del dashboard con datos:** la de RFC-013 se tomó con un negocio vacío, así que
+  no demostraba el criterio "el dashboard muestra información registrada". Se repitió con datos de
+  prueba (ver la nota 1 del reporte de pruebas).
+- **`CONTRIBUTING.md` §3:** las ramas se crean con `--no-track`, lección de RFC-017.
+
+Hallazgos que deben resolver otras RFC (detalle en el informe, anexo):
+- RFC-003, 004, 007, 013, 015 y 016 no tienen actualizado su estado o su trazabilidad.
+- RFC-015 no tiene Issue y le falta la evidencia con el modelo real; RFC-007 no tiene sus capturas.
+- PR #24 sin RFC (justificado en el informe).
 
 ## Pruebas y criterios de aceptación
 - [ ] Cada criterio de aceptación del MVP tiene una prueba manual con resultado y captura.
