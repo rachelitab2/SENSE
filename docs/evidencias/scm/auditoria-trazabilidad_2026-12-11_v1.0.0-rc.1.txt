@@ -1,0 +1,52 @@
+Ejecución: 2026-12-11 sobre la etiqueta v1.0.0-rc.1 (af48efc), con los PR obtenidos de la API de GitHub
+Comando: scripts/auditoria-trazabilidad.sh --tsv prs.tsv
+
+Auditoría de trazabilidad — rachelitab2/SENSE
+
+PR    Base           RFC    Issue  Rama   Integrado   Título
+----  -------------  -----  -----  -----  ----------  ------
+#9    develop        ok     FALTA  FALTA  2026-11-28  chore: integrate initial project setup into develop
+#11   develop        ok     FALTA  FALTA  2026-11-28  Ref: RFC-001
+#15   develop        ok     ok     FALTA  2026-12-03  RFC-002 feat(frontend): incorporar React y contenerización con Docker
+#19   develop        ok     ok     FALTA  2026-12-04  [RFC-003] docs(database): definir modelo inicial de datos
+#20   develop        ok     ok     FALTA  2026-12-04  [RFC-004] feat(backend): crear proyecto base de la API
+#21   develop        ok     FALTA  FALTA  2026-12-04  feat(docker): configurar Docker Compose con redes, volúmenes y var...
+#22   main           ok     FALTA  FALTA  2026-12-04  ci: agregar workflow de GitHub Actions para frontend, .NET y Docker...
+#23   develop        ok     FALTA  FALTA  2026-12-05  (FIX): Integracion erronea en main sin  pasar por develop. REF: RFC...
+#24   develop        FALTA  FALTA  FALTA  2026-12-07  RFCs del proyecto para la ultima etapa de desarrollo del Proyecto
+#25   develop        ok     ok     FALTA  2026-12-08  [RFC-005] Frontend: Dockerfile multi-stage y configuración Nginx
+#27   develop        ok     ok     ok     2026-12-08  [RFC-009] Proceso de cambios, Pull Requests y trazabilidad
+#28   develop        ok     FALTA  FALTA  2026-12-09  [RFC-009] Actualizar trazabilidad de RFC-005 y RFC-009
+#30   develop        ok     ok     ok     2026-12-09  [RFC-008] Pruebas automatizadas del backend y del frontend
+#31   develop        ok     FALTA  ok     2026-12-09  [RFC-008] Cerrar la trazabilidad de las pruebas automatizadas
+#32   develop        ok     FALTA  FALTA  2026-12-09  Feature/ci
+#33   develop        ok     FALTA  FALTA  2026-12-09  docs(RFC-006): cerrar documentación de contenedorización
+#35   develop        ok     FALTA  FALTA  2026-12-09  Feature/autenticacion
+#38   develop        ok     FALTA  FALTA  2026-12-09  feat(ai-agent): implement Ollama integration and Docker service
+#39   develop        ok     ok     FALTA  2026-12-09  [RFC-010] Frontend de autenticación: layout, rutas y páginas de a...
+#41   develop        ok     ok     ok     2026-12-10  [RFC-011] Productos, categorías e inventario
+#43   develop        ok     ok     ok     2026-12-10  [RFC-017] Registrar la versión v0.2.0 y sus evidencias
+#44   develop        ok     ok     ok     2026-12-10  [RFC-012] Registro e historial de ventas
+#46   develop        ok     ok     ok     2026-12-10  [RFC-014] Importación de datos desde CSV y Excel
+#47   develop        ok     ok     ok     2026-12-10  [RFC-016] Documentación técnica e instrucciones de instalación
+#48   develop        ok     ok     FALTA  2026-12-10  [RFC-011/012/014] Cerrar la trazabilidad de los RFC integrados
+#49   develop        ok     ok     ok     2026-12-10  [RFC-012] Agregar las evidencias de ventas
+#51   develop        ok     ok     ok     2026-12-10  SENSE-50: implementar dashboard, reportes y alertas (RFC-013)
+#52   develop        ok     ok     ok     2026-12-10  [RFC-016] Actualizar la documentación con el dashboard y las alertas
+#53   develop        ok     FALTA  FALTA  2026-12-10  feat(ai): implementar asistente de IA (RFC-015 PR2)
+#54   develop        ok     ok     ok     2026-12-10  [RFC-016] Actualizar la documentación con el asistente de IA
+#55   develop        ok     ok     ok     2026-12-10  [RFC-016] Registrar la prueba de instalación y aislar copias de SENSE
+#57   develop        ok     ok     ok     2026-12-11  Docs/sense 56 informe scm
+#58   develop        ok     ok     ok     2026-12-11  [RFC-017] Registrar la versión v0.3.0: MVP funcional
+#60   main           ok     FALTA  ok     2026-12-11  [RFC-019] Datos de demostración, guion y contenido de la presentac...
+#61   develop        ok     ok     ok     2026-12-11  Feature/sense 59 demo
+#62   release/1.0.0  ok     FALTA  ok     2026-12-11  [RFC-017] Candidata v1.0.0-rc.1 y registro de v0.3.0
+
+Resumen
+  PR integrados:                     36 (2 en main, 1 en release/*)
+  Citan una RFC:                     35 de 36
+  Enlazan un Issue:                  21 de 36
+  Rama con la convención de RFC-009: 18 de 36
+
+PR sin RFC: #24
+Cada uno debe justificarse en el informe de SCM o regularizarse con una RFC retroactiva.

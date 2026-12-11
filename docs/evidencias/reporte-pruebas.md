@@ -4,15 +4,15 @@ RFC: RFC-018 · Estrategia de pruebas: [`docs/pruebas.md`](../pruebas.md) (RFC-0
 
 | Dato | Valor |
 |---|---|
-| Versión probada | `develop` en `e057196` (merge del PR #55), 2026-12-10. El asistente se validó además sobre `e6c65c6`, con los ajustes del prompt (ver nota 2) |
-| Run del CI sobre ese commit | [48602832367](https://github.com/rachelitab2/SENSE/actions/runs/48602832367): en verde |
+| Versión probada | Candidata `v1.0.0-rc.1` (`af48efc`), 2026-12-11. Las pruebas manuales se hicieron entre el 2026-12-09 y el 2026-12-11 sobre `develop`; desde `v0.3.0` solo cambió documentación |
+| Run sobre la candidata | [Release 48717313129](https://github.com/rachelitab2/SENSE/actions/runs/48717313129): validación completa del CI en verde |
 | Elaborado por | Tomás |
 
-> Este reporte se actualiza sobre `v1.0.0-rc.1` al congelar la versión final (RFC-017).
+> Primera versión del reporte: 2026-12-10 sobre `e057196` (mismos resultados automatizados).
 
 ## 1. Pruebas automatizadas
 
-Ejecución local del 2026-12-10 sobre `e057196`. El backend usó un PostgreSQL 18 local
+Ejecución local del 2026-12-11 sobre la etiqueta `v1.0.0-rc.1`. El backend usó un PostgreSQL 18 local
 (`SENSE_TEST_POSTGRES`); en el CI usa un contenedor `postgres:17-alpine` (Testcontainers).
 
 | Componente | Herramienta | Pruebas | Resultado | Cobertura |
@@ -42,12 +42,13 @@ Los métodos con `[Theory]` ejecutan varios casos; por eso el total (119) supera
 ### En el CI
 
 Cada push y cada PR ejecutan las tres suites (RFC-007, RFC-008). Del inicio del proyecto
-al 2026-12-10 hubo **88 ejecuciones**: 78 en verde, 6 fallidas y 4 canceladas por un push
-posterior. Los fallos fueron:
+al 2026-12-11 hubo **104 ejecuciones del CI**: 93 en verde, 7 fallidas y 4 canceladas por un push
+posterior. Además, las 3 ejecuciones de `release.yml` (`v0.2.0`, `v0.3.0` y `v1.0.0-rc.1`), que
+repiten el CI completo, terminaron en verde. Los fallos fueron:
 
 | Run | Fecha | Causa | Resolución |
 |---|---|---|---|
-| [47407839541](https://github.com/rachelitab2/SENSE/actions/runs/47407839541), [47437705735](https://github.com/rachelitab2/SENSE/actions/runs/47437705735) | 2026-12-04 | `docker compose`: *empty compose file*; el workflow llegó antes que el Compose | Integrar RFC-006 (#21) y reintegrar el workflow en `develop` (#23) |
+| [47407839541](https://github.com/rachelitab2/SENSE/actions/runs/47407839541), [47410397873](https://github.com/rachelitab2/SENSE/actions/runs/47410397873), [47437705735](https://github.com/rachelitab2/SENSE/actions/runs/47437705735) | 2026-12-04 | `docker compose`: *empty compose file*; el workflow llegó antes que el Compose | Integrar RFC-006 (#21) y reintegrar el workflow en `develop` (#23) |
 | 3 runs de `feature/frontend-nginx-rfc006` | 2026-12-08 | Fallos en la rama durante el desarrollo de RFC-005 | Corregidos en la rama; el PR #25 se integró con el CI en verde |
 | [48222126042](https://github.com/rachelitab2/SENSE/actions/runs/48222126042) | 2026-12-09 | **Fallo provocado a propósito** para demostrar que el CI detecta una prueba rota | Revertido en el commit siguiente (RFC-008) |
 
@@ -90,6 +91,6 @@ Criterios de [`docs/alcance-mvp.md`](../alcance-mvp.md) §6.
 
 | Tipo | Resultado |
 |---|---|
-| Pruebas automatizadas | 180 de 180 superadas; CI en verde sobre `e057196` |
+| Pruebas automatizadas | 180 de 180 superadas sobre `v1.0.0-rc.1`; validación del CI en verde en su release |
 | Criterios del MVP | 7 de 7 con evidencia; al asistente le faltan las capturas de la interfaz |
 | Defectos abiertos | Importes que se parten en las tarjetas del dashboard (visual, menor). Respuesta del asistente a "poco inventario" con la lista vacía (limitación del modelo, mitigada) |

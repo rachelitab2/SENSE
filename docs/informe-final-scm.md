@@ -7,7 +7,7 @@
 | Equipo | Tomás (líder, SCM), Rachel (frontend y documentación), Elian (backend y base de datos) |
 | Periodo | 2026-11-27 a 2026-12-12 |
 | RFC | RFC-018 |
-| Estado del informe | **Borrador** sobre `develop` en `e6c65c6` (2026-12-10). Se cierra sobre `v1.0.0-rc.1` |
+| Estado del informe | **Final** sobre la candidata `v1.0.0-rc.1` (`af48efc`, 2026-12-11), que se publica como `v1.0.0` |
 
 ## 1. Introducción y alcance
 
@@ -43,8 +43,9 @@ configuración del software (SCM) durante el desarrollo:
 | Documentación técnica y de usuario | `docs/instalacion.md`, `configuracion.md`, `api.md`, `manual-usuario.md`, `pruebas.md` | Elian | RFC-016 |
 | Evidencias | `docs/evidencias/` | Cada responsable | RFC-018 |
 | Script de auditoría | `scripts/auditoria-trazabilidad.sh` | Tomás | RFC-018 |
+| Datos de demostración y presentación | `database/seed/`, `docs/demo/`, `docs/presentacion/` | Tomás | RFC-019 |
 
-Al 2026-12-10 el repositorio versiona 202 archivos. Los secretos no se versionan: `.env`
+La candidata `v1.0.0-rc.1` contiene 221 archivos (sección 5.2). Los secretos no se versionan: `.env`
 está en `.gitignore` y `.env.example` solo trae valores de ejemplo (`JWT_SECRET` es
 obligatorio y Compose no arranca sin él).
 
@@ -92,18 +93,18 @@ RFC (propuesta) → autorización en el Issue → rama → commits → Pull Requ
 
 ### 3.2 Estado de las RFC
 
-Estado real al 2026-12-10, contrastado con los PR integrados. Cuando el índice de RFC dice
-otra cosa, se indica en "Observaciones".
+Estado al 2026-12-11, contrastado con los PR integrados. El índice de RFC se corrigió con
+esta auditoría donde no coincidía (RFC-001, 003, 004, 007 y 016).
 
 | RFC | Título | Responsable | Issue | PR | Estado real | Observaciones |
 |---|---|---|---|---|---|---|
-| RFC-001 | Inicialización | Tomás | #10 | #9, #11 | Integrada (`v0.1.0`) | |
+| RFC-001 | Inicialización | Tomás | #10 | #9, #11 | Integrada (`v0.1.0`) | Índice: "Autorizada" sin PR; corregido |
 | RFC-002 | Frontend React y Docker | Rachel | #14 | #15 | Retirada; sustituida por RFC-005 | No se formalizó en el repositorio |
-| RFC-003 | Modelo de datos | Elian | #16 | #19 | Integrada | Índice: "Autorizada"; sin PR registrado |
-| RFC-004 | API base | Elian | #17 | #20 | Integrada | Índice: "Autorizada"; sin PR registrado |
+| RFC-003 | Modelo de datos | Elian | #16 | #19 | Integrada | Índice: "Autorizada" sin PR; corregido |
+| RFC-004 | API base | Elian | #17 | #20 | Integrada | Índice: "Autorizada" sin PR; corregido |
 | RFC-005 | Frontend base y Dockerfile (regularización) | Rachel | #12 | #25 | Integrada | RFC retroactiva |
 | RFC-006 | Contenedorización | Tomás | #7, #13, #18 | #21, #22, #23, #33 | Integrada | Dockerfile del backend sin PR identificado |
-| RFC-007 | Integración continua | Tomás | #8 | #22, #32 | Integrada; **evidencia pendiente** | Índice: "Propuesta" |
+| RFC-007 | Integración continua | Tomás | #8 | #22, #23, #32 | Integrada; **faltan capturas** | Índice: "Propuesta"; corregido. `release/**` se agregó en RFC-017 (#62) |
 | RFC-008 | Pruebas automatizadas | Elian | #29 | #30, #31 | Integrada | |
 | RFC-009 | Proceso de cambios | Rachel | #26 | #27, #28 | Integrada | |
 | RFC-010 | Autenticación | Tomás | #34 | #35, #39 | Integrada (`v0.2.0`) | |
@@ -112,21 +113,24 @@ otra cosa, se indica en "Observaciones".
 | RFC-013 | Dashboard, reportes y alertas | Rachel | #50 | #51 | Integrada | Trazabilidad completada después del merge (`a9a32b9`) |
 | RFC-014 | Importación CSV y Excel | Elian | #45 | #46, #48 | Integrada | |
 | RFC-015 | AI Agent y asistente | Rachel | — | #38, #53 | Integrada | Sin Issue, registrado en la RFC. Ajustes del prompt con commits directos (sección 5.3). Faltan las capturas de la interfaz |
-| RFC-016 | Documentación e instalación | Elian | #37 | #47, #52, #54, #55 | Integrada | Índice y RFC: "Propuesta" |
-| RFC-017 | Versionado y release | Tomás | #40 | Commits directos, #43 | En curso | PR 1 integrado sin PR |
-| RFC-018 | Evidencias e informe de SCM | Tomás | #56 | _este PR_ | En curso | |
-| RFC-019 | Datos de demo y presentación | _sin asignar_ | — | — | Sin empezar | |
+| RFC-016 | Documentación e instalación | Elian | #37 | #47, #52, #54, #55 | Integrada | Índice: "Propuesta" sin PR; corregido |
+| RFC-017 | Versionado y release | Tomás | #40 | PR 1 sin PR, #43, #58, #62 | Se cierra con `v1.0.0` | `v0.1.0` a `v1.0.0-rc.1` publicadas |
+| RFC-018 | Evidencias e informe de SCM | Tomás | #56 | #57 y este PR | Se cierra con `v1.0.0` | |
+| RFC-019 | Datos de demo y presentación | Tomás | #59 | #61 (y #60 en `main`, por error) | Integrada (`v1.0.0-rc.1`) | Falta el ensayo general |
 
-Resumen: 16 RFC integradas, 2 en curso, 1 sin empezar y 1 retirada. Cuatro RFC integradas
-(003, 004, 007 y 016) no tienen actualizado su estado o su tabla de trazabilidad en el índice.
+Resumen: 16 RFC integradas, 2 que se cierran con `v1.0.0` (RFC-017 y RFC-018) y 1 retirada
+(RFC-002). Las tablas de trazabilidad dentro de RFC-003, 004, 007 y 016 son de sus responsables y
+siguen incompletas (anexo).
 
 ### 3.3 Revisión e integración
 
-- **31 Pull Requests integrados**: 13 de Elian, 10 de Rachel y 8 de Tomás; 30 en `develop`
-  y 1 en `main` (#22, por error; ver sección 8).
-- **Tiempo desde que se abre un PR hasta su merge:** mediana de 0,4 horas y media de 3,2 horas.
-- **CI:** 88 ejecuciones, 78 en verde, 6 fallidas (una provocada a propósito) y 4 canceladas
-  por un push posterior. Detalle en el [reporte de pruebas](evidencias/reporte-pruebas.md#en-el-ci).
+- **36 Pull Requests integrados**: 13 de Tomás, 13 de Elian y 10 de Rachel. 33 en `develop`,
+  1 en `release/1.0.0` (#62) y 2 en `main` por error (#22 y #60; ver sección 8).
+- **Tiempo desde que se abre un PR hasta su merge:** mediana de 0,3 horas y media de 2,8 horas.
+- **Revisión:** los PR #61 y #62 se integraron sin una aprobación registrada (sección 5.3).
+- **GitHub Actions:** 107 ejecuciones. CI: 104 (93 en verde, 7 fallidas, una de ellas provocada a
+  propósito, y 4 canceladas por un push posterior). Release: 3, todas en verde. Detalle en el
+  [reporte de pruebas](evidencias/reporte-pruebas.md#en-el-ci).
 
 ## 4. Registro del estado de la configuración
 
@@ -135,7 +139,7 @@ Resumen: 16 RFC integradas, 2 en curso, 1 sin empezar y 1 retirada. Cuatro RFC i
 | Línea base | Versión | Commit | Estado | Registro |
 |---|---|---|---|---|
 | BL-001: inicialización | `v0.1.0` | `0e5a483` (PR #11) | Establecida, regularizada por RFC-017 | [`lineas-base-001.md`](lineas-base-001.md#bl-001--línea-base-de-inicialización-del-proyecto) |
-| BL-002: versión final | `v1.0.0` | _merge de `release/1.0.0` → `main`_ | Planificada | [`lineas-base-001.md`](lineas-base-001.md#bl-002--línea-base-de-la-versión-final) |
+| BL-002: versión final | `v1.0.0` | _merge de `release/1.0.0` → `main`_ | Se establece con `v1.0.0`; su contenido es el auditado en `v1.0.0-rc.1` (sección 5.2) | [`lineas-base-001.md`](lineas-base-001.md#bl-002--línea-base-de-la-versión-final) |
 
 ### 4.2 Versiones
 
@@ -147,8 +151,8 @@ con las notas del `CHANGELOG.md`.
 |---|---|---|---|---|
 | `v0.1.0` | 2026-11-28 | `0e5a483` | BL-001 | Etiqueta creada; Release manual pendiente |
 | `v0.2.0` | 2026-12-09 | `f82950d` | Infraestructura (RFC-003 a 009), RFC-010, AI Agent | [Release](https://github.com/rachelitab2/SENSE/releases/tag/v0.2.0), [run](https://github.com/rachelitab2/SENSE/actions/runs/48450999333) en verde |
-| `v0.3.0` | _pendiente_ | | MVP funcional: RFC-011 a RFC-015 | |
-| `v1.0.0-rc.1` | _pendiente_ | | Candidata con la documentación | |
+| `v0.3.0` | 2026-12-11 | `5657a10` (PR #58) | MVP funcional (RFC-011 a 015) y documentación (RFC-016) | [Release](https://github.com/rachelitab2/SENSE/releases/tag/v0.3.0), [run](https://github.com/rachelitab2/SENSE/actions/runs/48712376650) en verde |
+| `v1.0.0-rc.1` | 2026-12-11 | `af48efc` (PR #62, en `release/1.0.0`) | Candidata: datos de demo y presentación (RFC-019) | [Release](https://github.com/rachelitab2/SENSE/releases/tag/v1.0.0-rc.1) (*prerelease*), [run](https://github.com/rachelitab2/SENSE/actions/runs/48717313129) en verde |
 | `v1.0.0` | _pendiente_ | | Versión final, BL-002 | |
 
 Detalle: [`historial-versiones.md`](historial-versiones.md) y [`CHANGELOG.md`](../CHANGELOG.md).
@@ -163,7 +167,7 @@ Detalle: [`historial-versiones.md`](historial-versiones.md) y [`CHANGELOG.md`](.
 
 ### 5.1 Auditoría funcional
 
-Se comparó `develop` (`e057196`, y `e6c65c6` para el asistente) con los criterios de aceptación del MVP
+Se comparó la candidata `v1.0.0-rc.1` con los criterios de aceptación del MVP
 (`alcance-mvp.md` §6). Detalle, pasos y capturas en el [reporte de pruebas](evidencias/reporte-pruebas.md).
 
 | Criterio del MVP | Resultado |
@@ -176,45 +180,67 @@ Se comparó `develop` (`e057196`, y `e6c65c6` para el asistente) con los criteri
 | Asistente con información del negocio | ✅ Validado con el modelo real contra el AI Agent; faltan las capturas de la interfaz |
 | Ejecución con Docker Compose | ✅ Con observaciones de la prueba de instalación |
 
-Pruebas automatizadas: **180 de 180 superadas** (119 del backend, 8 del AI Agent y 53 del
-frontend); cobertura de líneas del backend 74,0 %.
-
-_Se repite sobre `v1.0.0-rc.1`._
+Pruebas automatizadas sobre `v1.0.0-rc.1` (2026-12-11): **180 de 180 superadas** (119 del
+backend, 8 del AI Agent y 53 del frontend), lint y build del frontend sin errores; cobertura
+del backend: líneas 74,0 %, ramas 54,6 %. Las pruebas manuales se hicieron entre el 2026-12-09
+y el 2026-12-11 sobre `develop`; desde `v0.3.0` solo cambió documentación.
 
 ### 5.2 Auditoría física
 
-_Pendiente: se ejecuta sobre `v1.0.0-rc.1` y `v1.0.0`._ Consiste en comprobar que la
-etiqueta contiene los elementos de BL-002 y nada más:
+Se hizo sobre la etiqueta `v1.0.0-rc.1` (`af48efc`) el 2026-12-11. Comprueba que la candidata
+contiene los elementos de configuración de BL-002 y nada más.
 
-```bash
-git ls-files --with-tree=v1.0.0 > elementos-v1.0.0.txt   # elementos de la etiqueta
-git diff --stat v0.2.0 v1.0.0                              # cambios desde la versión anterior
-git status --ignored                                       # que no haya secretos ni artefactos versionados
-```
+| Comprobación | Comando | Resultado |
+|---|---|---|
+| Elementos de la etiqueta | `git ls-tree -r --name-only v1.0.0-rc.1` | 221 archivos ([lista](evidencias/scm/elementos-v1.0.0-rc.1.txt)) |
+| La etiqueta es la rama congelada | `git diff v1.0.0-rc.1 origin/release/1.0.0` | Sin diferencias |
+| Sin artefactos de compilación | Búsqueda de `bin/`, `obj/`, `node_modules/`, `dist/`, `TestResults/` | Ninguno |
+| Sin secretos | Búsqueda de `.env`, certificados y contraseñas o claves con valor | Ninguno. Solo los valores de ejemplo de `.env.example` y el acceso de demostración documentado (RFC-019) |
+| Cambios desde `v0.3.0` | `git diff --stat v0.3.0 v1.0.0-rc.1` | 20 archivos, todos de `docs/`, `database/seed/` y `.github/workflows/ci.yml`; ningún cambio funcional |
+| Se construye y arranca | Run de `release.yml` sobre la etiqueta | Validación completa del CI (incluido `docker compose up` con los servicios `healthy`) e imágenes `sense/*:1.0.0-rc.1` construidas |
 
-y que `git checkout v1.0.0` seguido de `docker compose up -d --build` levanta la aplicación.
+| Componente | Archivos |
+|---|---|
+| `backend/` | 56 |
+| `frontend/` | 46 |
+| `ai-agent/` | 13 |
+| `database/` | 3 |
+| `.github/` | 5 |
+| `docs/` | 90 |
+| `scripts/` y raíz | 8 |
+
+`v1.0.0` se etiqueta sobre el merge de `release/1.0.0` en `main`. Entre la candidata y la versión
+final solo entran este informe y el registro de la versión (documentación), lo que se comprueba
+con `git diff --stat v1.0.0-rc.1 v1.0.0` al publicarla.
 
 ### 5.3 Auditoría de trazabilidad
 
 [`scripts/auditoria-trazabilidad.sh`](../scripts/auditoria-trazabilidad.sh) revisa cada PR
-integrado. Resultado del 2026-12-10
-([salida completa](evidencias/scm/auditoria-trazabilidad_2026-12-10.txt)):
+integrado en `develop`, `main` y `release/*`. Se ejecutó dos veces:
 
-| Comprobación | Resultado |
-|---|---|
-| El PR cita una RFC | 30 de 31 |
-| El PR enlaza un Issue | 18 de 31 |
-| La rama sigue la convención `tipo/SENSE-XX-descripcion` | 13 de 31 |
+| Comprobación | 2026-12-10 (`develop`) | 2026-12-11 (`v1.0.0-rc.1`) |
+|---|---|---|
+| PR integrados | 31 | 36 |
+| El PR cita una RFC | 30 | 35 |
+| El PR enlaza un Issue | 18 | 21 |
+| La rama sigue la convención `tipo/SENSE-XX-descripcion` | 13 | 18 |
+
+Salidas: [2026-12-10](evidencias/scm/auditoria-trazabilidad_2026-12-10.txt) ·
+[2026-12-11](evidencias/scm/auditoria-trazabilidad_2026-12-11_v1.0.0-rc.1.txt).
 
 Excepciones:
 
-| PR | Problema | Justificación o acción |
+| PR o commits | Problema | Justificación o acción |
 |---|---|---|
 | #24 | Sin RFC | Agregó las RFC 009 a 019; es la propia documentación del proceso. Se justifica aquí |
 | #9, #11, #15 a #25 | Ramas sin `SENSE-XX` | Anteriores a RFC-009 (2026-12-08), que fijó la convención |
-| #32, #35 | Título `Feature/...` sin RFC en el título | La RFC está en la descripción; no siguieron la plantilla de título |
+| #32, #35, #57, #61 | Título automático (`Feature/...`, `Docs/...`) sin `[RFC-NNN]` | La RFC está en la descripción; no se usó el título preparado |
 | #38, #53 | Sin Issue | RFC-015 se implementó sin Issue dedicado; la RFC lo registra como desviación |
-| `43044f3` a `e6c65c6` (6 commits) | Commits directos en `develop`, sin PR, con formato `fix(ai-agent): …` en lugar de `SENSE-XX: … (RFC-NNN)` | Ajustes del prompt de RFC-015 y trazabilidad de RFC-013 y RFC-015, hechos tras la validación con el modelo real. El CI los validó en `develop`; quedan registrados aquí |
+| #60, #62 | Sin Issue enlazado en la descripción | Son de RFC-019 (#59) y RFC-017 (#40); el número de la rama y la RFC los relacionan |
+| #60 | Integrado en `main` en lugar de `develop` | Ver sección 8. Su contenido entró en `develop` con el PR #61 |
+| #61, #62 | Integrados sin una aprobación registrada | El autor los integró sin la revisión exigida por RFC-009; el CI estaba en verde |
+| `32eca43` | Backend del dashboard (RFC-013) en `develop` sin PR | Se revisó después como parte del PR #51 (frontend); registrado aquí |
+| `43044f3` a `e6c65c6` (6 commits) | Commits directos en `develop`, sin PR, con formato `fix(ai-agent): …` | Ajustes del prompt de RFC-015 y trazabilidad de RFC-013 y RFC-015, tras la validación con el modelo real. El CI los validó en `develop` |
 | RFC-017 (PR 1) | Commits directos en `develop` | La rama local seguía a `origin/develop`; registrado en RFC-017 y `historial-versiones.md` |
 
 ## 6. Herramientas
@@ -230,19 +256,20 @@ Excepciones:
 
 ## 7. Métricas
 
-| Métrica | Valor (2026-12-10) |
-|---|---|
-| RFC | 19 (16 integradas, 2 en curso, 1 sin empezar, 1 retirada) |
-| Issues | 24 (5 abiertos: #3, #5, #7, #8 ya resueltos sin cerrar, y #40 en curso) |
-| Pull Requests integrados | 31 |
-| Commits en `develop` | 138 (96 de trabajo y 42 *merges*) |
-| Commits de trabajo por persona | Elian 44, Rachel 28, Tomás 24 |
-| Ejecuciones del CI | 88: 78 verdes, 6 fallidas, 4 canceladas |
-| Tiempo hasta el merge de un PR | Mediana 0,4 h · media 3,2 h |
-| Pruebas automatizadas | 180, todas superadas |
-| Versiones publicadas | 2 (`v0.1.0`, `v0.2.0`) |
+Datos del 2026-12-11 sobre `v1.0.0-rc.1`, obtenidos de git y de la API de GitHub.
 
-_Se actualizan sobre `v1.0.0`._
+| Métrica | Valor |
+|---|---|
+| RFC | 19: 16 integradas, 2 que se cierran con `v1.0.0` y 1 retirada |
+| Issues | 26 (abiertos: #7 y #8, resueltos; #40, #56 y #59, que se cierran con `v1.0.0`) |
+| Pull Requests integrados | 36: Tomás 13, Elian 13, Rachel 10 |
+| Commits en la candidata | 160: 114 de trabajo y 46 *merges* |
+| Commits de trabajo por persona | Elian 44, Tomás 36, Rachel 34 |
+| Ejecuciones de GitHub Actions | 107: CI 104 (93 verdes, 7 fallidas, 4 canceladas) y Release 3 (todas verdes) |
+| Tiempo hasta el merge de un PR | Mediana 0,3 h · media 2,8 h |
+| Pruebas automatizadas | 180, todas superadas sobre `v1.0.0-rc.1`; cobertura de líneas del backend 74,0 % |
+| Elementos de configuración | 221 archivos en `v1.0.0-rc.1` |
+| Versiones publicadas | `v0.1.0`, `v0.2.0`, `v0.3.0` y `v1.0.0-rc.1`; `v1.0.0` al integrar en `main` |
 
 ## 8. Problemas encontrados y cómo se resolvieron
 
@@ -260,33 +287,47 @@ _Se actualizan sobre `v1.0.0`._
 | Modelo `deepseek-r1:1.5b` mezclaba español e inglés | Respuestas del asistente inservibles | Cambio a `qwen2.5:3b` (RFC-015) |
 | Montos con formato `RD$1,500.00` en el contexto del asistente | El modelo respondía 500.00 | El backend envía los montos sin formato (`0a653ba`); encontrado en la validación con el modelo real |
 | Instalación en un equipo con otra copia de SENSE | Contenedores y volúmenes compartidos | Nombres de recursos y puertos configurables (PR #55) |
+| El CI no se ejecutaba en `release/**` | Las correcciones del congelamiento habrían entrado sin validar | `ci.yml` se ejecuta con push y PR en `release/**` (PR #62) |
+| PR #60 (RFC-019) integrado en `main` en lugar de `develop` | `main` volvió a adelantarse a `develop`, como con el PR #22 | El mismo contenido entró en `develop` con el PR #61. Se comprobó que integrar `release/1.0.0` en `main` no tiene conflictos y deja exactamente el contenido de la candidata; no hizo falta reescribir `main` |
+| Títulos automáticos de PR y PR sin aprobación | Trazabilidad más difícil de seguir en GitHub | Registrados en la sección 5.3; la protección de ramas (RFC-007) exige la revisión |
 
 ## 9. Lecciones aprendidas y conclusiones
-
-_Borrador; se cierra con el equipo sobre `v1.0.0`._
 
 - **Escribir las RFC antes de implementar** ordenó la última semana: cada persona sabía qué
   le tocaba, de qué dependía y cuándo terminaba. Las RFC escritas después (RFC-005) sirvieron
   para regularizar, pero costaron más.
 - **El CI pagó su coste pronto:** detectó el Compose vacío y el marcador de conflicto, y el
-  fallo provocado de RFC-008 demostró que una prueba rota hace fallar el CI.
+  fallo provocado de RFC-008 demostró que una prueba rota hace fallar el CI. `release.yml`
+  reutiliza el mismo CI, así que ninguna versión se publicó sin validar.
 - **La trazabilidad se pierde en los detalles:** prefijos de commit, ramas que siguen a otra
-  rama, PR integrados antes de tiempo. El script de auditoría los hace visibles, pero conviene
-  ejecutarlo a mitad del proyecto y no solo al final.
+  rama, títulos automáticos, PR integrados en la rama equivocada. El script de auditoría los hace
+  visibles, pero conviene ejecutarlo a mitad del proyecto y no solo al final.
+- **La rama base de un PR hay que revisarla siempre.** Dos PR (#22 y #60) terminaron en `main`
+  porque GitHub la propone por defecto. Proteger `main`, `develop` y `release/*` desde el
+  primer día lo habría impedido, igual que los commits directos.
 - **Las evidencias hay que capturarlas al terminar cada RFC.** Las que se dejaron para después
-  (CI de RFC-007, capturas del asistente de RFC-015) son las que siguen pendientes.
-- **Proteger `main` y `develop` en GitHub** habría evitado el PR #22 en `main` y los commits
-  directos en `develop` (RFC-017 y los ajustes del asistente).
+  (CI de RFC-007, capturas del asistente de RFC-015) son las que quedaron pendientes.
 - **Probar con el modelo real encuentra defectos que las pruebas con un modelo simulado no ven:**
   el formato de los montos confundía al modelo y solo apareció al validar con `qwen2.5:3b`.
+- **Versiones intermedias:** etiquetar `v0.2.0` y `v0.3.0` probó el workflow de release antes de
+  la versión final y dejó un historial que se puede reconstruir con `git checkout`.
 
-## Anexo: pendientes para cerrar este informe
+**Conclusión.** SENSE se entrega con sus cuatro actividades de SCM aplicadas: 19 RFC identifican
+cada cambio, el control de cambios pasa por Issues, PR y CI, el estado se registra en dos líneas
+base, cinco versiones y un CHANGELOG, y las auditorías funcional, física y de trazabilidad muestran
+que la versión final contiene lo aprobado. Las desviaciones encontradas están registradas y
+justificadas en este informe.
 
-- [x] Crear el Issue de RFC-018 (#56).
-- [x] Trazabilidad de RFC-013 y RFC-015 (Rachel, `a9a32b9`).
-- [ ] Actualizar el estado y la trazabilidad de RFC-003, 004, 007 y 016.
-- [ ] Evidencias de RFC-007 (capturas del CI y protección de ramas) y capturas de RFC-015 desde `/asistente`.
-- [ ] Release de `v0.1.0` y etiquetas `v0.3.0`, `v1.0.0-rc.1` y `v1.0.0`.
-- [ ] Auditoría física y métricas finales sobre `v1.0.0-rc.1`.
-- [ ] Cerrar los Issues #3, #5, #7 y #8, ya resueltos.
-- [ ] Exportar este informe a PDF si la entrega lo exige.
+## Anexo: pendientes al cerrar el informe
+
+Pendientes que no bloquean la versión final; cada uno tiene su responsable.
+
+- [x] Issues de RFC-018 (#56) y RFC-019 (#59); trazabilidad de RFC-013 y RFC-015.
+- [x] Etiquetas `v0.3.0` y `v1.0.0-rc.1`; auditoría física y métricas sobre la candidata.
+- [x] Este informe en PDF: [`informe-final-scm.pdf`](informe-final-scm.pdf).
+- [ ] `v1.0.0`, BL-002 y su registro en `develop` (RFC-017, Tomás).
+- [ ] Tablas de trazabilidad dentro de RFC-003, 004 y 016 (Elian) y RFC-007 (Tomás).
+- [ ] Capturas de RFC-007 (CI y protección de ramas) y del asistente desde `/asistente` (RFC-015, Rachel).
+- [ ] Release manual de `v0.1.0` y aprobación de BL-001 en el Issue #40 (Rachel).
+- [ ] Ensayo general de la demo sobre `v1.0.0` (RFC-019, los tres).
+- [ ] Cerrar los Issues #7, #8, #40, #56 y #59.
