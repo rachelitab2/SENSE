@@ -9,6 +9,23 @@ la sección de cada versión en las notas de su GitHub Release.
 
 ## [Sin publicar]
 
+## [1.0.0-rc.1] - 2026-12-11
+
+Candidata de la versión final. Se congela en `release/1.0.0`: a partir de aquí solo entran
+correcciones con su RFC o Issue.
+
+### Agregado
+- Datos de demostración en `database/seed/datos_demo.sql`: negocio de ejemplo con 30 productos y 60 días de ventas, que se cargan con un comando (RFC-019, #60).
+- Archivos `productos-demo.csv` y `productos-demo-con-errores.csv` para demostrar la importación (RFC-019, #60).
+- Guion de la demostración, contenido de las diapositivas y presentación en PDF (RFC-019, #60).
+
+### Cambiado
+- `docs/instalacion.md` y `database/README.md` explican cómo cargar los datos de demostración y el acceso de prueba (RFC-019, #60).
+- El CI también valida los push y Pull Requests de `release/**` (RFC-017).
+
+### Notas
+- Registro de `v0.3.0`: commit, run de `release.yml` y evidencias (RFC-017).
+
 ## [0.3.0] - 2026-12-11
 
 MVP funcional: productos e inventario, ventas, importación, dashboard con alertas y asistente
@@ -72,7 +89,8 @@ Línea base BL-001: inicialización del proyecto.
 - Configuración inicial: `docker-compose.yml`, `.env.example` y `.gitignore` (#9).
 - RFC-001 aprobada y registro de líneas base `docs/lineas-base-001.md` (RFC-001, #11).
 
-[Sin publicar]: https://github.com/rachelitab2/SENSE/compare/v0.3.0...develop
+[Sin publicar]: https://github.com/rachelitab2/SENSE/compare/v1.0.0-rc.1...release/1.0.0
+[1.0.0-rc.1]: https://github.com/rachelitab2/SENSE/compare/v0.3.0...v1.0.0-rc.1
 [0.3.0]: https://github.com/rachelitab2/SENSE/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/rachelitab2/SENSE/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/rachelitab2/SENSE/releases/tag/v0.1.0

@@ -128,6 +128,19 @@ Decisiones tomadas durante la implementación:
 - **El orden final cambia:** `v0.3.0` → RFC-019 en `develop` → `release/1.0.0` y
   `v1.0.0-rc.1` → RFC-018 (PR 2) → `v1.0.0`. Así los datos de demo forman parte de BL-002.
 
+Resultado de `v0.3.0` (2026-12-11): etiqueta sobre `5657a10` (merge del PR #58),
+[run de `release.yml`](https://github.com/rachelitab2/SENSE/actions/runs/48712376650) en verde y
+[Release](https://github.com/rachelitab2/SENSE/releases/tag/v0.3.0) con `sense-frontend-dist-0.3.0.zip`.
+
+### PR 3: candidata v1.0.0-rc.1 (2026-12-11)
+| Punto del alcance | Resultado |
+|---|---|
+| Congelamiento | Rama `release/1.0.0` creada desde `develop` tras integrar RFC-019 (#60) |
+| `CHANGELOG.md` | Sección `[1.0.0-rc.1]` |
+| Registro de `v0.3.0` | `historial-versiones.md` y `docs/evidencias/release/` |
+| Etiqueta `v1.0.0-rc.1` | Sobre el merge de este PR en `release/1.0.0`; `release.yml` la publica como *prerelease* |
+| `ci.yml` | También se ejecuta con push y PR en `release/**`: sin esto, las correcciones del congelamiento no pasaban por el CI |
+
 ## Pruebas y criterios de aceptación
 - [ ] Existen las etiquetas `v0.1.0`, `v0.2.0`, `v0.3.0` y `v1.0.0` en GitHub.
 - [ ] Cada etiqueta tiene su GitHub Release con notas, generado por `release.yml`.

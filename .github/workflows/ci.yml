@@ -8,9 +8,10 @@ name: CI
 
 on:
   push:
-    branches: [main, develop, "feature/**"]
+    branches: [main, develop, "feature/**", "release/**"]
   pull_request:
-    branches: [main, develop]
+    # release/** : el congelamiento de la versión final también se valida (RFC-017)
+    branches: [main, develop, "release/**"]
   workflow_dispatch:
   # Lo reutiliza release.yml para validar cada versión (RFC-017)
   workflow_call:

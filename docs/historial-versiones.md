@@ -12,13 +12,13 @@ etiqueta y una vez generado su GitHub Release.
 |---|---|---|---|---|---|---|
 | `v0.1.0` | 2026-11-28 | `0e5a483` (merge del PR #11) | `develop` | BL-001 | RFC-001 | [v0.1.0](https://github.com/rachelitab2/SENSE/releases/tag/v0.1.0) |
 | `v0.2.0` | 2026-12-09 | `f82950d` | `develop` | — | RFC-002 a RFC-010; RFC-015 (PR 1); RFC-017 (PR 1) | [v0.2.0](https://github.com/rachelitab2/SENSE/releases/tag/v0.2.0) |
-| `v0.3.0` | 2026-12-11 | _merge del PR 2 de RFC-017; se completa al congelar_ | `develop` | — | RFC-011 a RFC-015; RFC-016 (documentación); RFC-018 (PR 1) | [v0.3.0](https://github.com/rachelitab2/SENSE/releases/tag/v0.3.0) |
+| `v0.3.0` | 2026-12-11 | `5657a10` (merge del PR #58) | `develop` | — | RFC-011 a RFC-015; RFC-016 (documentación); RFC-018 (PR 1) | [v0.3.0](https://github.com/rachelitab2/SENSE/releases/tag/v0.3.0) |
 
 ## Versiones planificadas
 
 | Versión | Contenido | Cuándo |
 |---|---|---|
-| `v1.0.0-rc.1` | Candidata: datos de demo (RFC-019) y cierre de la documentación (RFC-016) | Al congelar en `release/1.0.0` (2026-12-11) |
+| `v1.0.0-rc.1` | Candidata: datos de demo y presentación (RFC-019) | Al congelar en `release/1.0.0` (2026-12-11), sobre el merge del PR que registra la candidata |
 | `v1.0.0` | Versión final; establece BL-002 | Tras aprobar el PR `release/1.0.0` → `main` |
 
 ## Notas por versión
@@ -46,6 +46,8 @@ etiqueta y una vez generado su GitHub Release.
 - Además de las RFC funcionales incluye la documentación de RFC-016 y el primer PR de RFC-018,
   integrados en `develop` antes de etiquetar. Por eso la candidata `v1.0.0-rc.1` ya no se
   define por la documentación, sino por el congelamiento con los datos de demo (RFC-019).
+- [Run de `release.yml`](https://github.com/rachelitab2/SENSE/actions/runs/48712376650) en verde (3 min 21 s) y
+  Release creado por `github-actions` con `sense-frontend-dist-0.3.0.zip`.
 - Contiene commits integrados sin Pull Request: el backend del dashboard y las correcciones del
   asistente (ver las notas de la versión en el `CHANGELOG.md`).
 
