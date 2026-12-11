@@ -27,6 +27,14 @@ Cada tarea debe desarrollarse en una rama independiente.
 
 Las descripciones deben ser breves, claras y utilizar minúsculas separadas por guiones.
 
+La rama se crea desde `develop` actualizado y **sin seguir a `develop`**, para que `git push` no envíe los commits directamente a esa rama:
+
+```bash
+git fetch origin
+git switch -c feature/SENSE-XX-descripcion --no-track origin/develop
+git push -u origin feature/SENSE-XX-descripcion
+```
+
 ## 4. Convención de commits
 
 Los mensajes deben seguir este formato:

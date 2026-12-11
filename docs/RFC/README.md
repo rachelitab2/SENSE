@@ -27,7 +27,7 @@ Formato y campos: [Plantilla-rfc.md](Plantilla-rfc.md) · Convenciones: `CONTRIB
 | [RFC-015](RFC-015-asistente-ia.md) | AI Agent y asistente inteligente | Funcional | L | Integrada | Sin issue (PRs #38, #53) | #38, #53 | v0.3.0 |
 | [RFC-016](RFC-016-documentacion-instalacion.md) | Documentación técnica e instalación | Documentación | M | Propuesta | #37 | | v1.0.0 |
 | [RFC-017](RFC-017-versionado-release-v1.md) | Versionado, historial y release v1.0.0 | Proceso | M | En implementación | #40 | Sin PR (PR 1 integrado directamente) | v1.0.0 |
-| [RFC-018](RFC-018-evidencias-informe-scm.md) | Evidencias e informe final de SCM | Documentación | M | Propuesta | | | v1.0.0 |
+| [RFC-018](RFC-018-evidencias-informe-scm.md) | Evidencias e informe final de SCM | Documentación | M | En implementación | #56 | | v1.0.0 |
 | [RFC-019](RFC-019-presentacion-demo.md) | Datos de demo, presentación y demo | Documentación | M | Propuesta | | | v1.0.0 |
 
 Tamaños: S ≤ 4 h · M ≈ 1 día · L = 2–3 días.
