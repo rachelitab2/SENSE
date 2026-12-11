@@ -30,7 +30,7 @@ conservan su nombre original.
 | RFC-012 | [`pruebas/RFC-012_*`](pruebas/README.md): inventario antes y después, venta e historial | ✅ |
 | RFC-013 | [`pruebas/RFC-013-validacion.md`](pruebas/RFC-013-validacion.md), [`RFC-013-dashboard.png`](pruebas/RFC-013-dashboard.png) (sin datos) y [dashboard con datos](pruebas/RFC-018_dashboard-con-datos-1_2026-12-10.jpg) | ✅ |
 | RFC-014 | [`pruebas/importacion-correcta.jpg`](pruebas/importacion-correcta.jpg), [`importacion-errores.jpg`](pruebas/importacion-errores.jpg) | ✅ |
-| RFC-015 | Captura de dos o tres consultas al asistente con el modelo real | ⏳ Pendiente |
+| RFC-015 | [`pruebas/RFC-015-validacion.md`](pruebas/RFC-015-validacion.md): 7 consultas al modelo real | 🟡 Faltan las capturas desde `/asistente` (con RFC-019) |
 | RFC-016 | [`instalacion.md`](instalacion.md) | 🟡 Realizada con asistencia; falta una validación independiente |
 | RFC-017 | [`release/`](release/README.md): `v0.1.0`, `v0.2.0` y su run | 🟡 Faltan `v0.3.0`, `v1.0.0-rc.1` y `v1.0.0` |
 | RFC-018 | [`reporte-pruebas.md`](reporte-pruebas.md), [`scm/auditoria-trazabilidad_2026-12-10.txt`](scm/auditoria-trazabilidad_2026-12-10.txt) | 🟡 Se cierra sobre `v1.0.0-rc.1` |

@@ -7,7 +7,7 @@
 | Equipo | Tomás (líder, SCM), Rachel (frontend y documentación), Elian (backend y base de datos) |
 | Periodo | 2026-11-27 a 2026-12-12 |
 | RFC | RFC-018 |
-| Estado del informe | **Borrador** sobre `develop` en `e057196` (2026-12-10). Se cierra sobre `v1.0.0-rc.1` |
+| Estado del informe | **Borrador** sobre `develop` en `e6c65c6` (2026-12-10). Se cierra sobre `v1.0.0-rc.1` |
 
 ## 1. Introducción y alcance
 
@@ -109,16 +109,16 @@ otra cosa, se indica en "Observaciones".
 | RFC-010 | Autenticación | Tomás | #34 | #35, #39 | Integrada (`v0.2.0`) | |
 | RFC-011 | Productos e inventario | Elian | #36 | #41, #48 | Integrada | |
 | RFC-012 | Ventas | Elian | #42 | #44, #48, #49 | Integrada | |
-| RFC-013 | Dashboard, reportes y alertas | Rachel | #50 | #51 | Integrada | Índice y RFC: "Propuesta", sin Issue ni PR |
+| RFC-013 | Dashboard, reportes y alertas | Rachel | #50 | #51 | Integrada | Trazabilidad completada después del merge (`a9a32b9`) |
 | RFC-014 | Importación CSV y Excel | Elian | #45 | #46, #48 | Integrada | |
-| RFC-015 | AI Agent y asistente | Rachel | — | #38, #53 | Integrada; **evidencia pendiente** | Sin Issue; índice y RFC: "Propuesta" |
+| RFC-015 | AI Agent y asistente | Rachel | — | #38, #53 | Integrada | Sin Issue, registrado en la RFC. Ajustes del prompt con commits directos (sección 5.3). Faltan las capturas de la interfaz |
 | RFC-016 | Documentación e instalación | Elian | #37 | #47, #52, #54, #55 | Integrada | Índice y RFC: "Propuesta" |
 | RFC-017 | Versionado y release | Tomás | #40 | Commits directos, #43 | En curso | PR 1 integrado sin PR |
-| RFC-018 | Evidencias e informe de SCM | Tomás | _por crear_ | _este PR_ | En curso | |
+| RFC-018 | Evidencias e informe de SCM | Tomás | #56 | _este PR_ | En curso | |
 | RFC-019 | Datos de demo y presentación | _sin asignar_ | — | — | Sin empezar | |
 
-Resumen: 16 RFC integradas, 2 en curso, 1 sin empezar y 1 retirada. Seis RFC integradas
-(003, 004, 007, 013, 015 y 016) no tienen actualizado su estado o su tabla de trazabilidad.
+Resumen: 16 RFC integradas, 2 en curso, 1 sin empezar y 1 retirada. Cuatro RFC integradas
+(003, 004, 007 y 016) no tienen actualizado su estado o su tabla de trazabilidad en el índice.
 
 ### 3.3 Revisión e integración
 
@@ -163,7 +163,7 @@ Detalle: [`historial-versiones.md`](historial-versiones.md) y [`CHANGELOG.md`](.
 
 ### 5.1 Auditoría funcional
 
-Se comparó `develop` (`e057196`) con los criterios de aceptación del MVP
+Se comparó `develop` (`e057196`, y `e6c65c6` para el asistente) con los criterios de aceptación del MVP
 (`alcance-mvp.md` §6). Detalle, pasos y capturas en el [reporte de pruebas](evidencias/reporte-pruebas.md).
 
 | Criterio del MVP | Resultado |
@@ -173,7 +173,7 @@ Se comparó `develop` (`e057196`) con los criterios de aceptación del MVP
 | Registrar ventas | ✅ |
 | Incorporar información (manual e importación) | ✅ |
 | Dashboard con información registrada | ✅ |
-| Asistente con información del negocio | ⏳ Falta la prueba manual con el modelo real |
+| Asistente con información del negocio | ✅ Validado con el modelo real contra el AI Agent; faltan las capturas de la interfaz |
 | Ejecución con Docker Compose | ✅ Con observaciones de la prueba de instalación |
 
 Pruebas automatizadas: **180 de 180 superadas** (119 del backend, 8 del AI Agent y 53 del
@@ -213,7 +213,8 @@ Excepciones:
 | #24 | Sin RFC | Agregó las RFC 009 a 019; es la propia documentación del proceso. Se justifica aquí |
 | #9, #11, #15 a #25 | Ramas sin `SENSE-XX` | Anteriores a RFC-009 (2026-12-08), que fijó la convención |
 | #32, #35 | Título `Feature/...` sin RFC en el título | La RFC está en la descripción; no siguieron la plantilla de título |
-| #38, #53 | Sin Issue | RFC-015 no tiene Issue; debe crearse y enlazarse |
+| #38, #53 | Sin Issue | RFC-015 se implementó sin Issue dedicado; la RFC lo registra como desviación |
+| `43044f3` a `e6c65c6` (6 commits) | Commits directos en `develop`, sin PR, con formato `fix(ai-agent): …` en lugar de `SENSE-XX: … (RFC-NNN)` | Ajustes del prompt de RFC-015 y trazabilidad de RFC-013 y RFC-015, hechos tras la validación con el modelo real. El CI los validó en `develop`; quedan registrados aquí |
 | RFC-017 (PR 1) | Commits directos en `develop` | La rama local seguía a `origin/develop`; registrado en RFC-017 y `historial-versiones.md` |
 
 ## 6. Herramientas
@@ -257,6 +258,7 @@ _Se actualizan sobre `v1.0.0`._
 | Commits de RFC-017 directos en `develop` | Sin revisión | La rama se creó siguiendo `origin/develop`. `CONTRIBUTING.md` §3 indica crear las ramas con `--no-track` |
 | `.gitignore` ocultaba `docs/evidencias/release/` | Evidencias sin versionar | Excepción en `.gitignore` (PR #43) |
 | Modelo `deepseek-r1:1.5b` mezclaba español e inglés | Respuestas del asistente inservibles | Cambio a `qwen2.5:3b` (RFC-015) |
+| Montos con formato `RD$1,500.00` en el contexto del asistente | El modelo respondía 500.00 | El backend envía los montos sin formato (`0a653ba`); encontrado en la validación con el modelo real |
 | Instalación en un equipo con otra copia de SENSE | Contenedores y volúmenes compartidos | Nombres de recursos y puertos configurables (PR #55) |
 
 ## 9. Lecciones aprendidas y conclusiones
@@ -272,14 +274,18 @@ _Borrador; se cierra con el equipo sobre `v1.0.0`._
   rama, PR integrados antes de tiempo. El script de auditoría los hace visibles, pero conviene
   ejecutarlo a mitad del proyecto y no solo al final.
 - **Las evidencias hay que capturarlas al terminar cada RFC.** Las que se dejaron para después
-  (CI de RFC-007, asistente de RFC-015) son las que siguen pendientes.
+  (CI de RFC-007, capturas del asistente de RFC-015) son las que siguen pendientes.
 - **Proteger `main` y `develop` en GitHub** habría evitado el PR #22 en `main` y los commits
-  directos en `develop`.
+  directos en `develop` (RFC-017 y los ajustes del asistente).
+- **Probar con el modelo real encuentra defectos que las pruebas con un modelo simulado no ven:**
+  el formato de los montos confundía al modelo y solo apareció al validar con `qwen2.5:3b`.
 
 ## Anexo: pendientes para cerrar este informe
 
-- [ ] Crear el Issue de RFC-018 y el de RFC-015, y actualizar el estado y la trazabilidad de RFC-003, 004, 007, 013, 015 y 016.
-- [ ] Evidencias de RFC-007 (capturas del CI y protección de ramas) y de RFC-015 (consultas al asistente).
+- [x] Crear el Issue de RFC-018 (#56).
+- [x] Trazabilidad de RFC-013 y RFC-015 (Rachel, `a9a32b9`).
+- [ ] Actualizar el estado y la trazabilidad de RFC-003, 004, 007 y 016.
+- [ ] Evidencias de RFC-007 (capturas del CI y protección de ramas) y capturas de RFC-015 desde `/asistente`.
 - [ ] Release de `v0.1.0` y etiquetas `v0.3.0`, `v1.0.0-rc.1` y `v1.0.0`.
 - [ ] Auditoría física y métricas finales sobre `v1.0.0-rc.1`.
 - [ ] Cerrar los Issues #3, #5, #7 y #8, ya resueltos.

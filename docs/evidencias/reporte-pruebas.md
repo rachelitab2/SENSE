@@ -4,7 +4,7 @@ RFC: RFC-018 · Estrategia de pruebas: [`docs/pruebas.md`](../pruebas.md) (RFC-0
 
 | Dato | Valor |
 |---|---|
-| Versión probada | `develop` en `e057196` (merge del PR #55), 2026-12-10 |
+| Versión probada | `develop` en `e057196` (merge del PR #55), 2026-12-10. El asistente se validó además sobre `e6c65c6`, con los ajustes del prompt (ver nota 2) |
 | Run del CI sobre ese commit | [48602832367](https://github.com/rachelitab2/SENSE/actions/runs/48602832367): en verde |
 | Elaborado por | Tomás |
 
@@ -62,7 +62,7 @@ Criterios de [`docs/alcance-mvp.md`](../alcance-mvp.md) §6.
 | 3 | Se pueden registrar ventas | Armar una venta con varios productos y registrarla; revisar el inventario y el historial | Se guarda la venta, baja el inventario y aparece en el historial | ✅ Correcto | [Inventario antes](pruebas/RFC-012_1-inventario-antes.jpg) · [Venta](pruebas/RFC-012_2-venta-armada.jpg) · [Registrada](pruebas/RFC-012_3-venta-registrada.jpg) · [Inventario después](pruebas/RFC-012_4-inventario-despues.jpg) · [Historial](pruebas/RFC-012_5-historial.jpg) |
 | 4 | Se puede incorporar información por los mecanismos previstos | Registro manual (criterios 2 y 3) e importación de la plantilla CSV y de un archivo con errores | Los datos válidos se guardan; los errores se muestran por fila sin guardar nada | ✅ Correcto | [Importación correcta](pruebas/importacion-correcta.jpg) · [Importación con errores](pruebas/importacion-errores.jpg) |
 | 5 | El dashboard muestra información registrada | Con 10 productos y 12 ventas registradas, abrir el dashboard | Indicadores, ventas por día, más vendidos y alertas de bajo inventario con esos datos | ✅ Correcto (ver nota 1) | [Dashboard 1](pruebas/RFC-018_dashboard-con-datos-1_2026-12-10.jpg) · [Dashboard 2](pruebas/RFC-018_dashboard-con-datos-2_2026-12-10.jpg) · [Validación de la API](pruebas/RFC-013-validacion.md) |
-| 6 | El asistente responde con información del negocio | Preguntar por las ventas y los productos con bajo inventario | Respuesta en español basada solo en los datos del negocio | ⏳ **Pendiente de evidencia** (ver nota 2) | — |
+| 6 | El asistente responde con información del negocio | Preguntar por las ventas y los productos con bajo inventario | Respuesta en español basada solo en los datos del negocio; si falta el dato, lo dice sin inventarlo | ✅ Correcto contra el AI Agent; faltan las capturas de la interfaz (ver nota 2) | [Validación del asistente](pruebas/RFC-015-validacion.md) |
 | 7 | Los componentes se ejecutan con Docker Compose | Instalación en limpio siguiendo `docs/instalacion.md` | Los cinco servicios en `healthy` y la aplicación accesible | ✅ Correcto con observaciones (ver nota 3) | [Prueba de instalación](instalacion.md) · [Docker](docker/README.md) |
 
 **Notas**
@@ -73,9 +73,15 @@ Criterios de [`docs/alcance-mvp.md`](../alcance-mvp.md) §6.
    Para que la gráfica mostrara varios días, se cambió en la base de datos la fecha de 10 de
    esas ventas a días anteriores. Observación para RFC-013: con anchos de 1280 a 1440 px los
    importes largos (por ejemplo `RD$16,759.00`) se parten en dos líneas dentro de las tarjetas.
-2. **Asistente.** Las pruebas automáticas cubren el contexto y el endpoint, pero falta la prueba
-   manual con el modelo real (`qwen2.5:3b` en Ollama) y su captura. Debe hacerla quien tenga
-   Ollama instalado y guardarla como `pruebas/RFC-015_asistente-respuesta_<fecha>.png`.
+2. **Asistente.** Rachel lo validó el 2026-12-10 con Docker Compose y el modelo real (`qwen2.5:3b`):
+   7 consultas enviadas directamente al AI Agent con contextos del formato que genera el backend.
+   El asistente respondió en español con los datos del contexto y, cuando el dato no existía,
+   respondió que no tenía información suficiente. La validación encontró y corrigió un defecto:
+   con montos como `RD$1,500.00` el modelo respondía 500.00, y desde `0a653ba` el backend envía
+   los montos sin formato. Limitación conocida: con la lista vacía, el modelo no responde bien a
+   "¿qué productos tienen poco inventario?", así que la pregunta sugerida usa "stock mínimo".
+   Falta la captura desde `/asistente`, que se tomará con la demo de RFC-019; se guardará como
+   `pruebas/RFC-015_asistente-respuesta_<fecha>.png`.
 3. **Docker Compose.** La prueba de instalación (Rachel, 2026-12-10, commit `7b350ed`) funcionó,
    pero con asistencia y tras ajustar puertos y nombres de recursos; RFC-016 los documentó
    (PR #55). Falta una validación independiente que siga solo la guía.
@@ -85,5 +91,5 @@ Criterios de [`docs/alcance-mvp.md`](../alcance-mvp.md) §6.
 | Tipo | Resultado |
 |---|---|
 | Pruebas automatizadas | 180 de 180 superadas; CI en verde sobre `e057196` |
-| Criterios del MVP | 6 de 7 con evidencia; falta la del asistente |
-| Defectos abiertos | Importes que se parten en las tarjetas del dashboard (visual, menor) |
+| Criterios del MVP | 7 de 7 con evidencia; al asistente le faltan las capturas de la interfaz |
+| Defectos abiertos | Importes que se parten en las tarjetas del dashboard (visual, menor). Respuesta del asistente a "poco inventario" con la lista vacía (limitación del modelo, mitigada) |
