@@ -7,6 +7,7 @@
 | `v0.1.0` | `0e5a483` | 2026-12-09 | Pendiente de crear a mano (el commit no contiene `release.yml`) |
 | `v0.2.0` | `f82950d` | 2026-12-09 | [SENSE v0.2.0](https://github.com/rachelitab2/SENSE/releases/tag/v0.2.0), creado por `release.yml` |
 | `v0.3.0` | `5657a10` (merge del PR #58) | 2026-12-11 | [SENSE v0.3.0](https://github.com/rachelitab2/SENSE/releases/tag/v0.3.0), creado por `release.yml` |
+| `v1.0.0-rc.1` | `af48efc` (merge del PR #62, en `release/1.0.0`) | 2026-12-11 | [SENSE v1.0.0-rc.1](https://github.com/rachelitab2/SENSE/releases/tag/v1.0.0-rc.1), *prerelease* creado por `release.yml` |
 
 ![Etiquetas v0.1.0 y v0.2.0 en GitHub](etiquetas.jpg)
 
@@ -47,6 +48,15 @@
 
 Archivo adjunto: `sense-frontend-dist-0.3.0.zip` (95,5 KB), sha256
 `84a0269a0c3787b10c667f7fdd578793e5fa7c13aa3efd8c14f4ab67962d29a5`. Datos tomados de la API de GitHub.
+
+## v1.0.0-rc.1
+
+[Run de `release.yml`](https://github.com/rachelitab2/SENSE/actions/runs/48717313129): en verde, 3 min 13 s
+(2026-12-11 04:59 a 05:02 UTC), sobre `af48efc`. Los cuatro jobs (preparar, validar con `ci.yml`,
+imágenes `sense/*:1.0.0-rc.1` y publicar) terminaron correctamente; el Release quedó marcado como *prerelease*.
+
+Archivo adjunto: `sense-frontend-dist-1.0.0-rc.1.zip` (95,5 KB), sha256
+`4df2cdda2d3e9e0d5034a3a0f9fcd33e3a3ea06b4ee85c9442c9587ceef70a33`.
 
 ## Nota sobre v0.2.0
 

@@ -141,6 +141,22 @@ Resultado de `v0.3.0` (2026-12-11): etiqueta sobre `5657a10` (merge del PR #58),
 | Etiqueta `v1.0.0-rc.1` | Sobre el merge de este PR en `release/1.0.0`; `release.yml` la publica como *prerelease* |
 | `ci.yml` | También se ejecuta con push y PR en `release/**`: sin esto, las correcciones del congelamiento no pasaban por el CI |
 
+Resultado de `v1.0.0-rc.1` (2026-12-11): etiqueta sobre `af48efc` (merge del PR #62),
+[run de `release.yml`](https://github.com/rachelitab2/SENSE/actions/runs/48717313129) en verde y
+[Release](https://github.com/rachelitab2/SENSE/releases/tag/v1.0.0-rc.1) publicado como *prerelease*.
+
+### PR 4: versión final v1.0.0 (2026-12-11)
+| Punto del alcance | Resultado |
+|---|---|
+| `CHANGELOG.md` | Sección `[1.0.0]`; corregida la referencia de RFC-019 en `[1.0.0-rc.1]` (#61) |
+| `docs/historial-versiones.md` | `v1.0.0-rc.1` registrada; `v1.0.0` se etiqueta sobre el merge en `main` |
+| BL-002 | Elementos, candidata auditada y estado del procedimiento en `docs/lineas-base-001.md` |
+| Publicación | PR `release/1.0.0` → `main`, etiqueta `v1.0.0` y PR `main` → `develop` |
+
+Desviación registrada: el PR #60 (RFC-019) se integró en `main` en lugar de `develop`. Integrar
+`release/1.0.0` en `main` no tiene conflictos y deja exactamente el contenido de la candidata, así
+que no se reescribió `main`.
+
 ## Pruebas y criterios de aceptación
 - [ ] Existen las etiquetas `v0.1.0`, `v0.2.0`, `v0.3.0` y `v1.0.0` en GitHub.
 - [ ] Cada etiqueta tiene su GitHub Release con notas, generado por `release.yml`.

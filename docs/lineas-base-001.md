@@ -92,7 +92,7 @@ Para comparar el repositorio con esta línea base:
 | Campo | Valor |
 |---|---|
 | **Identificador** | BL-002 |
-| **Estado** | Planificada |
+| **Estado** | Aprobada para establecer: se establece al crear `v1.0.0` |
 | **Versión / etiqueta** | `v1.0.0` |
 | **Rama de referencia** | `main` |
 | **Commit aprobado** | _Merge del PR `release/1.0.0` → `main`_ |
@@ -101,6 +101,7 @@ Para comparar el repositorio con esta línea base:
 | **Aprobada por** | _Se registra tras la revisión del Pull Request_ |
 | **RFC asociada** | [RFC-017](RFC/RFC-017-versionado-release-v1.md) |
 | **Pull Request de integración** | _`release/1.0.0` → `main`_ |
+| **Candidata auditada** | `v1.0.0-rc.1` (`af48efc`): auditoría física en `docs/informe-final-scm.md` §5.2 |
 
 ### Alcance
 Versión final funcional del MVP: los componentes `frontend`, `backend`, `ai-agent` y
@@ -115,5 +116,28 @@ documentación técnica y de instalación (RFC-002 a RFC-019).
 5. Registrar aquí el commit, la fecha y los aprobadores; el estado pasa a **Establecida**.
 6. Integrar `main` en `develop`.
 
-Los elementos de configuración concretos se listan al congelar, a partir de
-`git ls-files` en `release/1.0.0`.
+### Elementos incluidos
+Los 221 archivos de `v1.0.0-rc.1` ([lista](evidencias/scm/elementos-v1.0.0-rc.1.txt)), más la
+documentación que se agrega al cerrar la versión (informe final de SCM y registro de la versión).
+
+| Elemento | Ruta | RFC |
+|---|---|---|
+| Frontend | `frontend/` | RFC-002, 005, 010 a 015 |
+| Backend | `backend/` | RFC-004, 008, 010 a 015 |
+| AI Agent | `ai-agent/` | RFC-015 |
+| Base de datos y datos de demostración | `database/init/`, `database/seed/` | RFC-003, 019 |
+| Orquestación | `docker-compose.yml`, `.env.example` | RFC-006 |
+| CI y release | `.github/workflows/` | RFC-007, 017 |
+| Plantillas del proceso | `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | RFC-009 |
+| Documentación | `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `docs/` | RFC-001, 009, 016 a 019 |
+| Script de auditoría | `scripts/` | RFC-018 |
+
+### Estado del procedimiento
+| Paso | Estado |
+|---|---|
+| 1. Congelar en `release/1.0.0` y etiquetar `v1.0.0-rc.1` | ✅ 2026-12-11 (`af48efc`) |
+| 2. Correcciones con RFC o Issue | ✅ Solo documentación de RFC-017 y RFC-018 |
+| 3. PR `release/1.0.0` → `main` aprobado con el CI en verde | Pendiente |
+| 4. Merge commit y etiqueta `v1.0.0` | Pendiente |
+| 5. Registro del commit, la fecha y los aprobadores | Se registra en `develop` tras publicar |
+| 6. Integrar `main` en `develop` | Pendiente |
