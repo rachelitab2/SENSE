@@ -32,5 +32,6 @@ conservan su nombre original.
 | RFC-014 | [`pruebas/importacion-correcta.jpg`](pruebas/importacion-correcta.jpg), [`importacion-errores.jpg`](pruebas/importacion-errores.jpg) | ✅ |
 | RFC-015 | [`pruebas/RFC-015-validacion.md`](pruebas/RFC-015-validacion.md): 7 consultas al modelo real | 🟡 Faltan las capturas desde `/asistente` (con RFC-019) |
 | RFC-016 | [`instalacion.md`](instalacion.md) | 🟡 Realizada con asistencia; falta una validación independiente |
-| RFC-017 | [`release/`](release/README.md): `v0.1.0`, `v0.2.0` y su run | 🟡 Faltan `v0.3.0`, `v1.0.0-rc.1` y `v1.0.0` |
-| RFC-018 | [`reporte-pruebas.md`](reporte-pruebas.md), [`scm/auditoria-trazabilidad_2026-12-10.txt`](scm/auditoria-trazabilidad_2026-12-10.txt) | 🟡 Se cierra sobre `v1.0.0-rc.1` |
+| RFC-017 | [`release/`](release/README.md): `v0.2.0`, `v0.3.0` y `v1.0.0-rc.1` con sus runs | 🟡 Falta `v1.0.0` |
+| RFC-018 | [`reporte-pruebas.md`](reporte-pruebas.md), auditorías de trazabilidad del [2026-12-10](scm/auditoria-trazabilidad_2026-12-10.txt) y del [2026-12-11](scm/auditoria-trazabilidad_2026-12-11_v1.0.0-rc.1.txt), [elementos de `v1.0.0-rc.1`](scm/elementos-v1.0.0-rc.1.txt) | ✅ |
+| RFC-019 | [`demo.md`](demo.md) y [dashboard con los datos de demo](pruebas/RFC-019_dashboard-datos-demo-1_2026-12-11.jpg) | 🟡 Falta el ensayo general |

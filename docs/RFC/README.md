@@ -10,13 +10,13 @@ Formato y campos: [Plantilla-rfc.md](Plantilla-rfc.md) · Convenciones: `CONTRIB
 
 | RFC | Título | Tipo | Tamaño | Estado | Issue | PR | Versión |
 |---|---|---|---|---|---|---|---|
-| [RFC-001](RFC-001-inicializacion-proyecto.md) | Inicialización del proyecto | Proceso | — | Autorizada | | | v0.1.0 |
+| [RFC-001](RFC-001-inicializacion-proyecto.md) | Inicialización del proyecto | Proceso | — | Integrada | #10 | #9, #11 | v0.1.0 |
 | RFC-002 | Propuesta no formalizada en el repositorio; retirada del registro activo | — | — | Retirada | — | — | — |
-| [RFC-003](RFC-003-modelo-datos.md) | Modelo inicial de datos | Funcional | — | Autorizada | #16 / SENSE-04 | | v0.2.0 |
-| [RFC-004](RFC-004-backend-api.md) | Proyecto base de la API | Funcional | — | Autorizada | #17 / SENSE-06 | | v0.2.0 |
+| [RFC-003](RFC-003-modelo-datos.md) | Modelo inicial de datos | Funcional | — | Integrada | #16 / SENSE-04 | #19 | v0.2.0 |
+| [RFC-004](RFC-004-backend-api.md) | Proyecto base de la API | Funcional | — | Integrada | #17 / SENSE-06 | #20 | v0.2.0 |
 | [RFC-005](RFC-005-frontend-base-dockerfile.md) | Frontend base y Dockerfile (regularización) | Regularización | S | Integrada | #12 / SENSE-10 | #25 | Pendiente |
 | [RFC-006](RFC-006-contenedorizacion.md) | Contenedorización completa | Infraestructura | M | Integrada | SENSE-07, SENSE-11 | #21 (SENSE-07); sin PR identificado (SENSE-11) | v0.2.0 |
-| [RFC-007](RFC-007-integracion-continua.md) | Integración continua (GitHub Actions) | Infraestructura | M | Propuesta | SENSE-08 | | v0.2.0 |
+| [RFC-007](RFC-007-integracion-continua.md) | Integración continua (GitHub Actions) | Infraestructura | M | Integrada | #8 / SENSE-08 | #22, #23, #32 | v0.2.0 |
 | [RFC-008](RFC-008-pruebas-automatizadas.md) | Pruebas automatizadas | Infraestructura | M | Integrada | #29 | #30 | Pendiente |
 | [RFC-009](RFC-009-proceso-cambios-trazabilidad.md) | Proceso de cambios y trazabilidad | Proceso | S | Integrada | #26 | #27 | Pendiente |
 | [RFC-010](RFC-010-autenticacion-usuarios-negocios.md) | Autenticación, usuarios y negocios | Funcional | L | Integrada | #34 | #35, #39 | v0.2.0 |
@@ -25,10 +25,10 @@ Formato y campos: [Plantilla-rfc.md](Plantilla-rfc.md) · Convenciones: `CONTRIB
 | [RFC-013](RFC-013-dashboard-reportes-alertas.md) | Dashboard, reportes y alertas | Funcional | M | Integrada | #50 | #51 | v0.3.0 |
 | [RFC-014](RFC-014-importacion-csv-excel.md) | Importación CSV y Excel | Funcional | M | Integrada | #45 | #46 | v0.3.0 |
 | [RFC-015](RFC-015-asistente-ia.md) | AI Agent y asistente inteligente | Funcional | L | Integrada | Sin issue (PRs #38, #53) | #38, #53 | v0.3.0 |
-| [RFC-016](RFC-016-documentacion-instalacion.md) | Documentación técnica e instalación | Documentación | M | Propuesta | #37 | | v1.0.0 |
+| [RFC-016](RFC-016-documentacion-instalacion.md) | Documentación técnica e instalación | Documentación | M | Integrada | #37 | #47, #52, #54, #55 | v1.0.0 |
 | [RFC-017](RFC-017-versionado-release-v1.md) | Versionado, historial y release v1.0.0 | Proceso | M | En implementación | #40 | #43, #58 (PR 1 integrado sin PR) | v1.0.0 |
-| [RFC-018](RFC-018-evidencias-informe-scm.md) | Evidencias e informe final de SCM | Documentación | M | En implementación | #56 | | v1.0.0 |
-| [RFC-019](RFC-019-presentacion-demo.md) | Datos de demo, presentación y demo | Documentación | M | En implementación | #59 | | v1.0.0 |
+| [RFC-018](RFC-018-evidencias-informe-scm.md) | Evidencias e informe final de SCM | Documentación | M | En implementación | #56 | #57 | v1.0.0 |
+| [RFC-019](RFC-019-presentacion-demo.md) | Datos de demo, presentación y demo | Documentación | M | En implementación | #59 | #61 (#60 en `main` por error) | v1.0.0 |
 
 Tamaños: S ≤ 4 h · M ≈ 1 día · L = 2–3 días.
 

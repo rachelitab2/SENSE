@@ -104,6 +104,23 @@ Hallazgos que deben resolver otras RFC (detalle en el informe, anexo):
 - Seis commits de RFC-013 y RFC-015 entraron directamente en `develop`, sin PR (registrado en el informe, sección 5.3).
 - PR #24 sin RFC (justificado en el informe).
 
+### PR 2: auditoría final sobre v1.0.0-rc.1 (2026-12-11)
+| Punto del alcance | Resultado |
+|---|---|
+| Auditoría física | `v1.0.0-rc.1` (`af48efc`): 221 archivos, sin artefactos ni secretos, igual a `release/1.0.0`; lista en `docs/evidencias/scm/elementos-v1.0.0-rc.1.txt` |
+| Auditoría de trazabilidad | 36 PR: 35 citan una RFC (excepción justificada: #24), 21 enlazan un Issue y 18 siguen la convención de ramas; salida en `docs/evidencias/scm/` |
+| Auditoría funcional | 180 pruebas superadas sobre la candidata; 7 de 7 criterios del MVP con evidencia |
+| Métricas | Calculadas sobre la candidata con git y la API de GitHub (informe, sección 7) |
+| Informe final | `docs/informe-final-scm.md` cerrado y exportado a `docs/informe-final-scm.pdf` |
+| Índice de RFC | Estado y PR de RFC-001, 003, 004, 007, 016, 018 y 019 corregidos según la auditoría |
+
+Decisiones tomadas durante la implementación:
+- **El script revisa también `release/*`**, porque las correcciones del congelamiento forman parte de la versión.
+- **La auditoría se hace sobre la candidata y no sobre `v1.0.0`:** entre las dos solo entra este
+  informe y el registro de la versión, que es documentación (se comprueba al publicar con
+  `git diff --stat v1.0.0-rc.1 v1.0.0`).
+- **El informe se exporta a PDF con Microsoft Edge** a partir del Markdown, para entregarlo sin depender de GitHub.
+
 ## Pruebas y criterios de aceptación
 - [ ] Cada criterio de aceptación del MVP tiene una prueba manual con resultado y captura.
 - [ ] El script de auditoría no encuentra PR integrados sin RFC (o el informe justifica cada excepción).
